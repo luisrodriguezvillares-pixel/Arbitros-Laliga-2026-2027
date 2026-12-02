@@ -152,20 +152,122 @@ function opcionesPrendaKit(
   return opciones;
 }
 
-function ImagenPrendaKit({ opcion, nombre }: { opcion: OpcionKit; nombre: string }) {
+
+function ImagenPrendaKit({
+  opcion, nombre, equipo
+}: {
+  opcion: OpcionKit; nombre: string; equipo?: string
+}) {
   const [recorte, setRecorte] = useState<string | null>(null);
+
   useEffect(() => {
     let cancelado = false;
     setRecorte(null);
     const original = new window.Image();
+
     original.onload = () => {
       if (cancelado) return;
       const ancho = original.naturalWidth;
       const alto = original.naturalHeight;
+      if (!ancho || !alto) return;
+
+      // Analizar el espacio entre las prendas de CADA fotografía,
+      // ya que camiseta, pantalón y medias no terminan a la misma altura.
+      const mw = 200;
+      const mh = Math.max(100, Math.round(alto / ancho * mw));
+      const muestra = document.createElement("canvas");
+      muestra.width = mw;
+      muestra.height = mh;
+      const ctx = muestra.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(original, 0, 0, mw, mh);
+      const data = ctx.getImageData(0, 0, mw, mh).data;
+      const xA = Math.floor(opcion.izquierda * mw);
+      const xB = Math.ceil(opcion.derecha * mw);
+      const xMin = Math.min(xB - 2, xA + Math.max(2, Math.floor((xB - xA) * 0.12)));
+      const xMax = Math.max(xMin + 1, xB - Math.max(2, Math.floor((xB - xA) * 0.12)));
+      const ocupacion = new Array<number>(mh).fill(1);
+      const transicion = new Array<number>(mh).fill(0);
+
+      for (let y = 1; y < mh - 1; y++) {
+        const base = y * mw * 4;
+        const previo = (y - 1) * mw * 4;
+        const iz = base + xA * 4;
+        const de = base + (xB - 1) * 4;
+        const fondoR = (data[iz] + data[de]) / 2;
+        const fondoG = (data[iz + 1] + data[de + 1]) / 2;
+        const fondoB = (data[iz + 2] + data[de + 2]) / 2;
+        let activos = 0;
+        let diferencia = 0;
+        let cantidad = 0;
+        for (let x = xMin; x < xMax; x += 2) {
+          const i = base + x * 4, anterior = previo + x * 4;
+          const contraste = Math.max(
+            Math.abs(data[i] - fondoR),
+            Math.abs(data[i + 1] - fondoG),
+            Math.abs(data[i + 2] - fondoB)
+          );
+          if (contraste > 28) activos++;
+          diferencia += (
+            Math.abs(data[i] - data[anterior]) +
+            Math.abs(data[i + 1] - data[anterior + 1]) +
+            Math.abs(data[i + 2] - data[anterior + 2])
+          ) / 3;
+          cantidad++;
+        }
+        if (cantidad) {
+          ocupacion[y] = activos / cantidad;
+          transicion[y] = diferencia / cantidad;
+        }
+      }
+
+      function buscarSeparacion(desde: number, hasta: number): number {
+        const inicio = Math.floor(desde * mh);
+        const final = Math.min(mh - 3, Math.ceil(hasta * mh));
+        let valle = inicio, minimo = Infinity;
+        let salto = inicio, maximo = -Infinity;
+        for (let y = inicio; y <= final; y++) {
+          let mediaOcupacion = 0, mediaCambio = 0;
+          for (let k = -2; k <= 2; k++) {
+            const j = Math.max(1, Math.min(mh - 2, y + k));
+            mediaOcupacion += ocupacion[j];
+            mediaCambio += transicion[j];
+          }
+          mediaOcupacion /= 5;
+          mediaCambio /= 5;
+          if (mediaOcupacion < minimo) { minimo = mediaOcupacion; valle = y; }
+          if (mediaCambio > maximo) { maximo = mediaCambio; salto = y; }
+        }
+        return (minimo < 0.14 ? valle : salto) / mh;
+      }
+
+      let corteSuperior = buscarSeparacion(0.403, 0.466);
+      const corteInferior = buscarSeparacion(0.63, 0.724);
+      if (equipo === "real-betis" && opcion.variante === "local") {
+        corteSuperior = Math.max(0.454, corteSuperior);
+      }
+
+      let arriba = 0, abajo = 1;
+      if (nombre === "Camiseta") {
+        abajo = corteSuperior - 0.004;
+      } else if (nombre === "Pantalón") {
+        arriba = corteSuperior + 0.007;
+        abajo = corteInferior - 0.009;
+      } else {
+        arriba = corteInferior + 0.009;
+      }
+
+      // Variante especial del Betis: la lámina contiene únicamente medias.
+      if (equipo === "real-betis" &&
+          opcion.variante === "alternativa" && nombre === "Medias") {
+        arriba = 0;
+        abajo = 1;
+      }
+
       const x = Math.round(opcion.izquierda * ancho);
-      const y = Math.round(opcion.arriba * alto);
+      const y = Math.max(0, Math.round(arriba * alto));
       const w = Math.max(1, Math.round(opcion.derecha * ancho) - x);
-      const h = Math.max(1, Math.round(opcion.abajo * alto) - y);
+      const h = Math.max(1, Math.min(alto, Math.round(abajo * alto)) - y);
       const lienzo = document.createElement("canvas");
       lienzo.width = w;
       lienzo.height = h;
@@ -174,16 +276,23 @@ function ImagenPrendaKit({ opcion, nombre }: { opcion: OpcionKit; nombre: string
       contexto.drawImage(original, x, y, w, h, 0, 0, w, h);
       if (!cancelado) setRecorte(lienzo.toDataURL("image/webp", 0.92));
     };
+
     original.src = opcion.imagen;
     return () => { cancelado = true; };
-  }, [opcion.imagen, opcion.izquierda, opcion.derecha, opcion.arriba, opcion.abajo]);
+  }, [
+    opcion.imagen, opcion.izquierda, opcion.derecha,
+    opcion.variante, nombre, equipo
+  ]);
 
   return (
-    <img
-      src={recorte ?? opcion.imagen}
-      alt={nombre + " " + opcion.nombre}
-      className="max-h-full max-w-full object-contain"
-    />
+    <div className="flex h-full w-full items-center justify-center">
+      {recorte ? (
+        <img src={recorte} alt={nombre + " " + opcion.nombre}
+          className="max-h-full max-w-full object-contain" />
+      ) : (
+        <span className="text-xs font-medium text-slate-400">Cargando prenda…</span>
+      )}
+    </div>
   );
 }
 
@@ -263,7 +372,7 @@ function KitPartesSelector({
                   className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-3xl font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-20 sm:w-10"
                 >‹</button>
                 <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-white">
-                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} />
+                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} />
                 </div>
                 <button
                   type="button"
