@@ -134,7 +134,7 @@ function opcionesPrendaKit(
       if (prenda === "medias" &&
           ((equipo === "elche-cf" && variante === "alternativa") ||
            (equipo === "valencia-cf" && variante === "visitante"))) partes = 2;
-      if (prenda === "medias" && equipo === "sevilla-fc" && variante === "local") partes = 3;
+      if (prenda === "medias" && equipo === "sevilla-fc" && variante === "local") partes = 2;
     }
     for (let parte = 0; parte < partes; parte++) {
       const nombre = partes === 1 ? nombreBase : nombreBase + " " + (parte + 1);
@@ -153,130 +153,71 @@ function opcionesPrendaKit(
 }
 
 
+// Cortes revisados con las imágenes 2026/27: camiseta, pantalón y medias.
+// Cada variante usa sus propios límites; no se detecta nada en el navegador.
+const limitesKitVerificados: Record<string, Record<string, [number, number]>> = {"athletic-club":{"alternativa":[0.4486,0.6622],"local":[0.4405,0.6595],"portero-alternativa":[0.4459,0.673],"portero-cuarta":[0.4514,0.673],"portero-local":[0.4514,0.673],"portero-visitante":[0.4514,0.673],"visitante":[0.4405,0.6595]},"atletico-de-madrid":{"alternativa":[0.4568,0.6784],"local":[0.4568,0.6784],"portero-alternativa":[0.4568,0.6703],"portero-local":[0.4459,0.6703],"portero-visitante":[0.4568,0.6703],"visitante":[0.4568,0.6784]},"ca-osasuna":{"alternativa":[0.4297,0.6811],"local":[0.4243,0.6757],"portero-alternativa":[0.4541,0.6892],"portero-cuarta":[0.4486,0.6892],"portero-local":[0.4486,0.6865],"portero-visitante":[0.4486,0.6892],"visitante":[0.4297,0.6784]},"celta":{"alternativa":[0.4541,0.6757],"local":[0.4541,0.6757],"portero-alternativa":[0.4459,0.6892],"portero-cuarta":[0.4459,0.6892],"portero-local":[0.4459,0.6892],"portero-visitante":[0.4459,0.6892],"visitante":[0.4514,0.6784]},"deportivo-alaves":{"alternativa":[0.4892,0.7081],"local-2":[0.4351,0.6811],"local":[0.4324,0.6811],"portero-alternativa":[0.4297,0.673],"portero-cuarta":[0.4297,0.673],"portero-local":[0.4378,0.673],"portero-visitante":[0.4297,0.673],"visitante":[0.4892,0.7108]},"elche-cf":{"alternativa":[0.4378,0.6892],"local":[0.4216,0.673],"portero-alternativa":[0.4541,0.6676],"portero-local":[0.4541,0.6649],"portero-visitante":[0.4595,0.6676],"visitante":[0.427,0.6703]},"fc-barcelona":{"alternativa":[0.4486,0.6432],"local-2":[0.4432,0.6432],"local":[0.4405,0.6432],"portero-alternativa":[0.4649,0.6486],"portero-local":[0.4649,0.6486],"portero-visitante":[0.4649,0.6459],"visitante":[0.4459,0.6432]},"getafe-cf":{"alternativa":[0.4432,0.6919],"local":[0.4432,0.6973],"portero-alternativa":[0.4595,0.6514],"portero-cuarta":[0.4568,0.6514],"portero-local":[0.4432,0.6865],"portero-visitante":[0.4432,0.6865],"visitante":[0.4432,0.6973]},"levante-ud":{"alternativa":[0.4459,0.7],"cuarta":[0.4432,0.6946],"local":[0.4189,0.673],"portero-alternativa":[0.4649,0.6703],"portero-cuarta":[0.4703,0.673],"portero-local":[0.4676,0.673],"portero-quinta":[0.4432,0.673],"portero-visitante":[0.4676,0.673],"visitante":[0.4459,0.7]},"malaga-cf":{"alternativa":[0.4351,0.6946],"local":[0.4351,0.6946],"portero-alternativa":[0.4757,0.6649],"portero-local":[0.4757,0.6649],"portero-visitante":[0.4541,0.6514],"visitante":[0.4351,0.6973]},"r-racing-club":{"alternativa":[0.4486,0.6459],"local-2":[0.473,0.6811],"local":[0.4703,0.6811],"portero-alternativa":[0.4811,0.6676],"portero-local":[0.4811,0.6676],"portero-visitante":[0.4811,0.6676],"visitante":[0.4703,0.6811]},"rayo-vallecano":{"alternativa":[0.4405,0.6865],"local":[0.4405,0.6865],"portero-alternativa":[0.4378,0.6811],"portero-local":[0.4378,0.6784],"portero-visitante":[0.4378,0.6811],"visitante":[0.4405,0.6865]},"rc-deportivo":{"alternativa":[0.4432,0.6757],"local":[0.4351,0.6757],"portero-alternativa":[0.4703,0.6595],"portero-cuarta":[0.473,0.6595],"portero-local":[0.4838,0.6838],"portero-visitante":[0.4243,0.6838],"visitante":[0.4351,0.6757]},"rcd-espanyol-de-barcelona":{"alternativa":[0.4297,0.6676],"local":[0.4297,0.6676],"portero-alternativa":[0.4432,0.6676],"portero-local":[0.4378,0.6676],"portero-visitante":[0.4108,0.6676],"visitante":[0.4297,0.6676]},"real-betis":{"local":[0.4514,0.6919],"portero-alternativa":[0.4649,0.6838],"portero-cuarta":[0.4622,0.6838],"portero-local":[0.4649,0.6838],"portero-visitante":[0.4622,0.6838],"visitante":[0.4514,0.6919]},"real-madrid":{"alternativa":[0.4351,0.673],"local":[0.427,0.6514],"portero-alternativa":[0.4378,0.6649],"portero-cuarta":[0.4378,0.6649],"portero-local":[0.4378,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.427,0.6514]},"real-sociedad":{"alternativa":[0.4378,0.673],"local":[0.4351,0.673],"portero-alternativa":[0.4405,0.6676],"portero-local":[0.4405,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.4324,0.6757]},"sevilla-fc":{"alternativa":[0.4351,0.6568],"local":[0.4324,0.6541],"portero-alternativa":[0.4324,0.6486],"portero-cuarta":[0.427,0.6459],"portero-local":[0.4216,0.6459],"portero-visitante":[0.4324,0.6486],"visitante":[0.4324,0.6541]},"valencia-cf":{"alternativa":[0.4432,0.6703],"local":[0.4324,0.6676],"portero-alternativa":[0.427,0.6541],"portero-cuarta":[0.427,0.6541],"portero-local":[0.427,0.6541],"portero-visitante":[0.427,0.6541],"visitante":[0.4459,0.673]},"villarreal-cf":{"alternativa":[0.4514,0.6838],"local":[0.4459,0.6811],"portero-alternativa":[0.4514,0.6622],"portero-local":[0.4486,0.6622],"portero-visitante":[0.4486,0.6622],"visitante":[0.4459,0.6838]}};
+
 function ImagenPrendaKit({
   opcion, nombre, equipo
 }: {
-  opcion: OpcionKit; nombre: string; equipo?: string
+  opcion: OpcionKit; nombre: string; equipo?: string;
 }) {
   const [recorte, setRecorte] = useState<string | null>(null);
+  const [errorImagen, setErrorImagen] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
     setRecorte(null);
+    setErrorImagen(false);
     const original = new window.Image();
 
     original.onload = () => {
-      if (cancelado) return;
+      if (cancelado || !original.naturalWidth || !original.naturalHeight) return;
       const ancho = original.naturalWidth;
       const alto = original.naturalHeight;
-      if (!ancho || !alto) return;
+      const nombreArchivo = opcion.imagen.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+      const [limiteCamiseta, limitePantalon] =
+        limitesKitVerificados[equipo ?? ""]?.[nombreArchivo] ?? [0.444, 0.675];
 
-      // Analizar el espacio entre las prendas de CADA fotografía,
-      // ya que camiseta, pantalón y medias no terminan a la misma altura.
-      const mw = 200;
-      const mh = Math.max(100, Math.round(alto / ancho * mw));
-      const muestra = document.createElement("canvas");
-      muestra.width = mw;
-      muestra.height = mh;
-      const ctx = muestra.getContext("2d", { willReadFrequently: true });
-      if (!ctx) return;
-      ctx.drawImage(original, 0, 0, mw, mh);
-      const data = ctx.getImageData(0, 0, mw, mh).data;
-      const xA = Math.floor(opcion.izquierda * mw);
-      const xB = Math.ceil(opcion.derecha * mw);
-      const xMin = Math.min(xB - 2, xA + Math.max(2, Math.floor((xB - xA) * 0.12)));
-      const xMax = Math.max(xMin + 1, xB - Math.max(2, Math.floor((xB - xA) * 0.12)));
-      const ocupacion = new Array<number>(mh).fill(1);
-      const transicion = new Array<number>(mh).fill(0);
+      // Evitar restos de las prendas vecinas dejando márgenes de separación.
+      let inicio = 0;
+      let fin = 1;
+      if (nombre === "Camiseta") fin = limiteCamiseta - 0.006;
+      else if (nombre === "Pantalón") {
+        inicio = limiteCamiseta + 0.008;
+        fin = limitePantalon - 0.008;
+      } else if (nombre === "Medias") inicio = limitePantalon + 0.008;
 
-      for (let y = 1; y < mh - 1; y++) {
-        const base = y * mw * 4;
-        const previo = (y - 1) * mw * 4;
-        const iz = base + xA * 4;
-        const de = base + (xB - 1) * 4;
-        const fondoR = (data[iz] + data[de]) / 2;
-        const fondoG = (data[iz + 1] + data[de + 1]) / 2;
-        const fondoB = (data[iz + 2] + data[de + 2]) / 2;
-        let activos = 0;
-        let diferencia = 0;
-        let cantidad = 0;
-        for (let x = xMin; x < xMax; x += 2) {
-          const i = base + x * 4, anterior = previo + x * 4;
-          const contraste = Math.max(
-            Math.abs(data[i] - fondoR),
-            Math.abs(data[i + 1] - fondoG),
-            Math.abs(data[i + 2] - fondoB)
-          );
-          if (contraste > 28) activos++;
-          diferencia += (
-            Math.abs(data[i] - data[anterior]) +
-            Math.abs(data[i + 1] - data[anterior + 1]) +
-            Math.abs(data[i + 2] - data[anterior + 2])
-          ) / 3;
-          cantidad++;
-        }
-        if (cantidad) {
-          ocupacion[y] = activos / cantidad;
-          transicion[y] = diferencia / cantidad;
-        }
+      // Única imagen excepcional: la alternativa del Betis contiene
+      // solamente las medias, sin camiseta ni pantalón.
+      if (equipo === "real-betis" && nombreArchivo === "alternativa" && nombre === "Medias") {
+        inicio = 0;
+        fin = 1;
       }
 
-      function buscarSeparacion(desde: number, hasta: number): number {
-        const inicio = Math.floor(desde * mh);
-        const final = Math.min(mh - 3, Math.ceil(hasta * mh));
-        let valle = inicio, minimo = Infinity;
-        let salto = inicio, maximo = -Infinity;
-        for (let y = inicio; y <= final; y++) {
-          let mediaOcupacion = 0, mediaCambio = 0;
-          for (let k = -2; k <= 2; k++) {
-            const j = Math.max(1, Math.min(mh - 2, y + k));
-            mediaOcupacion += ocupacion[j];
-            mediaCambio += transicion[j];
-          }
-          mediaOcupacion /= 5;
-          mediaCambio /= 5;
-          if (mediaOcupacion < minimo) { minimo = mediaOcupacion; valle = y; }
-          if (mediaCambio > maximo) { maximo = mediaCambio; salto = y; }
-        }
-        return (minimo < 0.14 ? valle : salto) / mh;
-      }
+      const margenHorizontal = (opcion.derecha - opcion.izquierda) * 0.008;
+      const izquierda = Math.max(0, Math.round((opcion.izquierda + margenHorizontal) * ancho));
+      const derecha = Math.min(ancho, Math.round((opcion.derecha - margenHorizontal) * ancho));
+      const arriba = Math.max(0, Math.floor(inicio * alto));
+      const abajo = Math.min(alto, Math.ceil(fin * alto));
+      const w = Math.max(1, derecha - izquierda);
+      const h = Math.max(1, abajo - arriba);
 
-      let corteSuperior = buscarSeparacion(0.403, 0.466);
-      const corteInferior = buscarSeparacion(0.63, 0.724);
-      if (equipo === "real-betis" && opcion.variante === "local") {
-        corteSuperior = Math.max(0.454, corteSuperior);
-      }
-
-      let arriba = 0, abajo = 1;
-      if (nombre === "Camiseta") {
-        abajo = corteSuperior - 0.004;
-      } else if (nombre === "Pantalón") {
-        arriba = corteSuperior + 0.007;
-        abajo = corteInferior - 0.009;
-      } else {
-        arriba = corteInferior + 0.009;
-      }
-
-      // Variante especial del Betis: la lámina contiene únicamente medias.
-      if (equipo === "real-betis" &&
-          opcion.variante === "alternativa" && nombre === "Medias") {
-        arriba = 0;
-        abajo = 1;
-      }
-
-      const x = Math.round(opcion.izquierda * ancho);
-      const y = Math.max(0, Math.round(arriba * alto));
-      const w = Math.max(1, Math.round(opcion.derecha * ancho) - x);
-      const h = Math.max(1, Math.min(alto, Math.round(abajo * alto)) - y);
       const lienzo = document.createElement("canvas");
       lienzo.width = w;
       lienzo.height = h;
       const contexto = lienzo.getContext("2d");
-      if (!contexto) return;
-      contexto.drawImage(original, x, y, w, h, 0, 0, w, h);
-      if (!cancelado) setRecorte(lienzo.toDataURL("image/webp", 0.92));
+      if (!contexto) { setErrorImagen(true); return; }
+      contexto.drawImage(original, izquierda, arriba, w, h, 0, 0, w, h);
+      if (!cancelado) {
+        try {
+          setRecorte(lienzo.toDataURL("image/webp", 0.94));
+        } catch {
+          setErrorImagen(true);
+        }
+      }
     };
-
+    original.onerror = () => { if (!cancelado) setErrorImagen(true); };
     original.src = opcion.imagen;
     return () => { cancelado = true; };
   }, [
@@ -290,7 +231,9 @@ function ImagenPrendaKit({
         <img src={recorte} alt={nombre + " " + opcion.nombre}
           className="max-h-full max-w-full object-contain" />
       ) : (
-        <span className="text-xs font-medium text-slate-400">Cargando prenda…</span>
+        <span className="text-xs font-medium text-slate-400">
+          {errorImagen ? "Imagen no disponible" : "Cargando prenda…"}
+        </span>
       )}
     </div>
   );
