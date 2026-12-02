@@ -5,6 +5,7 @@ import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { matches } from "../data/matches";
 import { teams } from "../data/teams";
+import { imagenKit2027, variantesKit2027 } from "../data/kits2027";
 
 const teamSlugByMatchName: Record<string, string> = {
   "Deportivo Alavés": "deportivo-alaves",
@@ -34,6 +35,8 @@ const variantNames: Record<string, string> = {
   visitante: "Visitante",
   alternativa: "Alternativa",
   cuarta: "Cuarta",
+  "local-2": "Local 2",
+  quinta: "Quinta",
 };
 
 const refereeKits = [
@@ -87,22 +90,22 @@ function KitSelectorContent() {
   const awayTeam = match ? getTeamData(match.awayTeam) : undefined;
 
   const homeVariants = useMemo(
-    () => Object.keys(homeTeam?.kits?.field ?? {}),
+    () => variantesKit2027(homeTeam?.slug, "field", homeTeam?.kits?.field ?? {}),
     [homeTeam]
   );
 
   const awayVariants = useMemo(
-    () => Object.keys(awayTeam?.kits?.field ?? {}),
+    () => variantesKit2027(awayTeam?.slug, "field", awayTeam?.kits?.field ?? {}),
     [awayTeam]
   );
 
   const homeGoalkeeperVariants = useMemo(
-    () => Object.keys(homeTeam?.kits?.goalkeeper ?? {}),
+    () => variantesKit2027(homeTeam?.slug, "goalkeeper", homeTeam?.kits?.goalkeeper ?? {}),
     [homeTeam]
   );
 
   const awayGoalkeeperVariants = useMemo(
-    () => Object.keys(awayTeam?.kits?.goalkeeper ?? {}),
+    () => variantesKit2027(awayTeam?.slug, "goalkeeper", awayTeam?.kits?.goalkeeper ?? {}),
     [awayTeam]
   );
 
@@ -271,7 +274,7 @@ function KitSelectorContent() {
               {realHomeVariant ? (
                 <div className="flex h-[430px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl">
                   <img
-                    src={`/kits/${homeTeam?.slug}/${realHomeVariant}.png`}
+                    src={imagenKit2027(homeTeam?.slug, "field", realHomeVariant, `/kits/${homeTeam?.slug}/${realHomeVariant}.png`)}
                     alt={`Equipación ${realHomeVariant} de ${match.homeTeam}`}
                     className="max-h-full max-w-full object-contain"
                   />
@@ -309,7 +312,7 @@ function KitSelectorContent() {
                   {realHomeGoalkeeper && (
                     <div className="flex min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white px-4 py-8 shadow-2xl">
                       <img
-                        src={`/kits/${homeTeam?.slug}/portero-${realHomeGoalkeeper}.png`}
+                        src={imagenKit2027(homeTeam?.slug, "goalkeeper", realHomeGoalkeeper, `/kits/${homeTeam?.slug}/portero-${realHomeGoalkeeper}.png`)}
                         alt={`Equipación portero ${match.homeTeam}`}
                         className="max-h-[470px] w-full object-contain"
                       />
@@ -425,7 +428,7 @@ function KitSelectorContent() {
               {realAwayVariant ? (
                 <div className="flex h-[430px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl">
                   <img
-                    src={`/kits/${awayTeam?.slug}/${realAwayVariant}.png`}
+                    src={imagenKit2027(awayTeam?.slug, "field", realAwayVariant, `/kits/${awayTeam?.slug}/${realAwayVariant}.png`)}
                     alt={`Equipación ${realAwayVariant} de ${match.awayTeam}`}
                     className="max-h-full max-w-full object-contain"
                   />
@@ -463,7 +466,7 @@ function KitSelectorContent() {
                   {realAwayGoalkeeper && (
                     <div className="flex min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white px-4 py-8 shadow-2xl">
                       <img
-                        src={`/kits/${awayTeam?.slug}/portero-${realAwayGoalkeeper}.png`}
+                        src={imagenKit2027(awayTeam?.slug, "goalkeeper", realAwayGoalkeeper, `/kits/${awayTeam?.slug}/portero-${realAwayGoalkeeper}.png`)}
                         alt={`Equipación portero ${match.awayTeam}`}
                         className="max-h-[470px] w-full object-contain"
                       />
