@@ -412,7 +412,7 @@ function KitSelectorContent() {
         </header>
 
         {/* 3 COLUMNAS */}
-        <section className="mt-10 grid gap-5 xl:grid-cols-[1fr_0.7fr_1fr]">
+        <section className="mt-10 grid gap-5 xl:grid-cols-[1fr_1fr_1fr]">
           {/* ================= LOCAL ================= */}
           <article className="rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-4">

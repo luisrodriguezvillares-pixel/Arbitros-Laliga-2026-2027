@@ -75,9 +75,9 @@ export default function KitArbitroFlechas() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-2 py-4 shadow-2xl">
+      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-1 py-3 shadow-2xl">
         <p className="mb-1 text-center text-xs font-bold text-slate-600">Camiseta · {camiseta.titulo} · Manga {manga}</p>
-        <div className="flex h-64 items-center justify-center gap-1 sm:h-72">
+        <div className="flex h-72 items-center justify-center gap-1 sm:h-80">
           <Flechas nombre="camiseta arbitral"
             anterior={() => moverCamiseta(-1)} siguiente={() => moverCamiseta(1)} >
             <img key={camiseta.key + manga} src={`${base}${camiseta.key}-${manga}.webp`}
@@ -86,12 +86,12 @@ export default function KitArbitroFlechas() {
           </Flechas>
         </div>
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Pantalón · Negro</p>
-        <div className="flex h-36 items-center justify-center sm:h-40">
+        <div className="flex h-40 items-center justify-center sm:h-44">
           <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
             className="h-full w-full object-contain" />
         </div>
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Medias · {medias.titulo}</p>
-        <div className="flex h-44 items-center justify-center gap-1 sm:h-48">
+        <div className="flex h-48 items-center justify-center gap-1 sm:h-52">
           <Flechas nombre="medias arbitrales"
             anterior={() => rotar(setIndiceMedias, -1)} siguiente={() => rotar(setIndiceMedias, 1)} >
             <img key={medias.key} src={`${base}${medias.key}-medias.webp`}
