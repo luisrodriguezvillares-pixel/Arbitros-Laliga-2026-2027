@@ -47,11 +47,13 @@ export function obtenerDetalleArbitral(
       (accion) => accion.decision === "incorrecta"
     ).length;
 
-  const correccionVAR =
-    cantidad("correccion_tras_var") > 0 ||
-    lista.some(
+  const totalCorreccionesVAR = Math.max(
+    cantidad("correccion_tras_var"),
+    lista.filter(
       (accion) => accion.correccionTrasVAR === true
-    );
+    ).length
+  );
+  const correccionVAR = totalCorreccionesVAR > 0;
 
   const topeGraves =
     graves === 0 ? 10 :
@@ -59,7 +61,7 @@ export function obtenerDetalleArbitral(
     graves === 2 ? 7 : 4.5;
 
   const reduccionLeves = Math.floor(leves / 5) * 0.5;
-  const reduccionVAR = correccionVAR ? 1 : 0;
+  const reduccionVAR = totalCorreccionesVAR;
 
   const maximo = Math.max(
     0,
