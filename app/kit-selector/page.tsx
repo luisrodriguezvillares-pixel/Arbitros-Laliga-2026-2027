@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import KitArbitroFlechas from "../components/KitArbitroFlechas";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { matches } from "../data/matches";
 import { teams } from "../data/teams";
@@ -41,12 +41,266 @@ const variantNames: Record<string, string> = {
 };
 
 
+
 function getTeamData(teamName: string) {
   const slug = teamSlugByMatchName[teamName];
 
   if (!slug) return undefined;
 
   return teams.find((team) => team.slug === slug);
+}
+
+
+type PrendaKit = "camiseta" | "pantalon" | "medias";
+type GrupoKit = "field" | "goalkeeper";
+type OpcionKit = {
+  variante: string;
+  nombre: string;
+  imagen: string;
+  izquierda: number;
+  derecha: number;
+  arriba: number;
+  abajo: number;
+};
+
+const prendasKit: { id: PrendaKit; nombre: string; alto: string; arriba: number; abajo: number }[] = [
+  { id: "camiseta", nombre: "Camiseta", alto: "h-60 sm:h-64", arriba: 0, abajo: 0.455 },
+  { id: "pantalon", nombre: "Pantalón", alto: "h-36 sm:h-40", arriba: 0.445, abajo: 0.71 },
+  { id: "medias", nombre: "Medias", alto: "h-44 sm:h-48", arriba: 0.695, abajo: 1 },
+];
+
+// La imagen de origen incluye las tres prendas. Se recorta cada una
+// en el navegador; no se necesitan imágenes nuevas ni descargas.
+function opcionesPrendaKit(
+  equipo: string | undefined,
+  grupo: GrupoKit,
+  prenda: PrendaKit,
+  variantes: string[]
+): OpcionKit[] {
+  if (!equipo) return [];
+  const definicion = prendasKit.find((item) => item.id === prenda)!;
+  const opciones: OpcionKit[] = [];
+  for (const variante of variantes) {
+    const imagen = imagenKit2027(
+      equipo,
+      grupo,
+      variante,
+      "/kits/" + equipo + "/" + (grupo === "goalkeeper" ? "portero-" : "") + variante + ".png"
+    );
+    const nombreBase = variantNames[variante] ?? variante;
+    // Algunos originales incluyen varios pantalones o medias.
+    if (equipo === "real-betis" && grupo === "field" && variante === "alternativa") {
+      if (prenda === "medias") {
+        opciones.push({ variante, nombre: nombreBase, imagen, izquierda: 0, derecha: 1, arriba: 0, abajo: 1 });
+      }
+      continue;
+    }
+    let partes = 1;
+    if (grupo === "field") {
+      if (equipo === "rcd-espanyol-de-barcelona" && variante === "local") partes = 2;
+      if (prenda !== "camiseta" &&
+          ((equipo === "ca-osasuna" && variante === "local") ||
+           (equipo === "celta" && variante === "alternativa"))) partes = 2;
+      if (prenda === "medias" &&
+          ((equipo === "elche-cf" && variante === "alternativa") ||
+           (equipo === "valencia-cf" && variante === "visitante"))) partes = 2;
+      if (prenda === "medias" && equipo === "sevilla-fc" && variante === "local") partes = 2;
+    }
+    for (let parte = 0; parte < partes; parte++) {
+      const nombre = partes === 1 ? nombreBase : nombreBase + " " + (parte + 1);
+      opciones.push({
+        variante,
+        nombre,
+        imagen,
+        izquierda: parte / partes,
+        derecha: (parte + 1) / partes,
+        arriba: definicion.arriba,
+        abajo: definicion.abajo,
+      });
+    }
+  }
+  return opciones;
+}
+
+
+// Cortes revisados con las imágenes 2026/27: camiseta, pantalón y medias.
+// Cada variante usa sus propios límites; no se detecta nada en el navegador.
+const limitesKitVerificados: Record<string, Record<string, [number, number]>> = {"athletic-club":{"alternativa":[0.4486,0.6622],"local":[0.4405,0.6595],"portero-alternativa":[0.4459,0.673],"portero-cuarta":[0.4514,0.673],"portero-local":[0.4514,0.673],"portero-visitante":[0.4514,0.673],"visitante":[0.4405,0.6595]},"atletico-de-madrid":{"alternativa":[0.4568,0.6784],"local":[0.4568,0.6784],"portero-alternativa":[0.4568,0.6703],"portero-local":[0.4459,0.6703],"portero-visitante":[0.4568,0.6703],"visitante":[0.4568,0.6784]},"ca-osasuna":{"alternativa":[0.4297,0.6811],"local":[0.4243,0.6757],"portero-alternativa":[0.4541,0.6892],"portero-cuarta":[0.4486,0.6892],"portero-local":[0.4486,0.6865],"portero-visitante":[0.4486,0.6892],"visitante":[0.4297,0.6784]},"celta":{"alternativa":[0.4541,0.6757],"local":[0.4541,0.6757],"portero-alternativa":[0.4459,0.6892],"portero-cuarta":[0.4459,0.6892],"portero-local":[0.4459,0.6892],"portero-visitante":[0.4459,0.6892],"visitante":[0.4514,0.6784]},"deportivo-alaves":{"alternativa":[0.4892,0.7081],"local-2":[0.4351,0.6811],"local":[0.4324,0.6811],"portero-alternativa":[0.4297,0.673],"portero-cuarta":[0.4297,0.673],"portero-local":[0.4378,0.673],"portero-visitante":[0.4297,0.673],"visitante":[0.4892,0.7108]},"elche-cf":{"alternativa":[0.4378,0.6892],"local":[0.4216,0.673],"portero-alternativa":[0.4541,0.6676],"portero-local":[0.4541,0.6649],"portero-visitante":[0.4595,0.6676],"visitante":[0.427,0.6703]},"fc-barcelona":{"alternativa":[0.4486,0.6432],"local-2":[0.4432,0.6432],"local":[0.4405,0.6432],"portero-alternativa":[0.4649,0.6486],"portero-local":[0.4649,0.6486],"portero-visitante":[0.4649,0.6459],"visitante":[0.4459,0.6432]},"getafe-cf":{"alternativa":[0.4432,0.6919],"local":[0.4432,0.6973],"portero-alternativa":[0.4595,0.6514],"portero-cuarta":[0.4568,0.6514],"portero-local":[0.4432,0.6865],"portero-visitante":[0.4432,0.6865],"visitante":[0.4432,0.6973]},"levante-ud":{"alternativa":[0.4459,0.7],"cuarta":[0.4432,0.6946],"local":[0.4189,0.673],"portero-alternativa":[0.4649,0.6703],"portero-cuarta":[0.4703,0.673],"portero-local":[0.4676,0.673],"portero-quinta":[0.4432,0.673],"portero-visitante":[0.4676,0.673],"visitante":[0.4459,0.7]},"malaga-cf":{"alternativa":[0.4351,0.6946],"local":[0.4351,0.6946],"portero-alternativa":[0.4757,0.6649],"portero-local":[0.4757,0.6649],"portero-visitante":[0.4541,0.6514],"visitante":[0.4351,0.6973]},"r-racing-club":{"alternativa":[0.4486,0.6459],"local-2":[0.473,0.6811],"local":[0.4703,0.6811],"portero-alternativa":[0.4811,0.6676],"portero-local":[0.4811,0.6676],"portero-visitante":[0.4811,0.6676],"visitante":[0.4703,0.6811]},"rayo-vallecano":{"alternativa":[0.4405,0.6865],"local":[0.4405,0.6865],"portero-alternativa":[0.4378,0.6811],"portero-local":[0.4378,0.6784],"portero-visitante":[0.4378,0.6811],"visitante":[0.4405,0.6865]},"rc-deportivo":{"alternativa":[0.4432,0.6757],"local":[0.4351,0.6757],"portero-alternativa":[0.4703,0.6595],"portero-cuarta":[0.473,0.6595],"portero-local":[0.4838,0.6838],"portero-visitante":[0.4243,0.6838],"visitante":[0.4351,0.6757]},"rcd-espanyol-de-barcelona":{"alternativa":[0.4297,0.6676],"local":[0.4297,0.6676],"portero-alternativa":[0.4432,0.6676],"portero-local":[0.4378,0.6676],"portero-visitante":[0.4108,0.6676],"visitante":[0.4297,0.6676]},"real-betis":{"local":[0.4514,0.6919],"portero-alternativa":[0.4649,0.6838],"portero-cuarta":[0.4622,0.6838],"portero-local":[0.4649,0.6838],"portero-visitante":[0.4622,0.6838],"visitante":[0.4514,0.6919]},"real-madrid":{"alternativa":[0.4351,0.673],"local":[0.427,0.6514],"portero-alternativa":[0.4378,0.6649],"portero-cuarta":[0.4378,0.6649],"portero-local":[0.4378,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.427,0.6514]},"real-sociedad":{"alternativa":[0.4378,0.673],"local":[0.4351,0.673],"portero-alternativa":[0.4405,0.6676],"portero-local":[0.4405,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.4324,0.6757]},"sevilla-fc":{"alternativa":[0.4351,0.6568],"local":[0.4324,0.6541],"portero-alternativa":[0.4324,0.6486],"portero-cuarta":[0.427,0.6459],"portero-local":[0.4216,0.6459],"portero-visitante":[0.4324,0.6486],"visitante":[0.4324,0.6541]},"valencia-cf":{"alternativa":[0.4432,0.6703],"local":[0.4324,0.6676],"portero-alternativa":[0.427,0.6541],"portero-cuarta":[0.427,0.6541],"portero-local":[0.427,0.6541],"portero-visitante":[0.427,0.6541],"visitante":[0.4459,0.673]},"villarreal-cf":{"alternativa":[0.4514,0.6838],"local":[0.4459,0.6811],"portero-alternativa":[0.4514,0.6622],"portero-local":[0.4486,0.6622],"portero-visitante":[0.4486,0.6622],"visitante":[0.4459,0.6838]}};
+
+function ImagenPrendaKit({
+  opcion, nombre, equipo
+}: {
+  opcion: OpcionKit; nombre: string; equipo?: string;
+}) {
+  const [recorte, setRecorte] = useState<string | null>(null);
+  const [errorImagen, setErrorImagen] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    setRecorte(null);
+    setErrorImagen(false);
+    const original = new window.Image();
+
+    original.onload = () => {
+      if (cancelado || !original.naturalWidth || !original.naturalHeight) return;
+      const ancho = original.naturalWidth;
+      const alto = original.naturalHeight;
+      const nombreArchivo = opcion.imagen.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
+      const [limiteCamiseta, limitePantalon] =
+        limitesKitVerificados[equipo ?? ""]?.[nombreArchivo] ?? [0.444, 0.675];
+
+      // Evitar restos de las prendas vecinas dejando márgenes de separación.
+      let inicio = 0;
+      let fin = 1;
+      if (nombre === "Camiseta") fin = limiteCamiseta - 0.006;
+      else if (nombre === "Pantalón") {
+        inicio = limiteCamiseta + 0.008;
+        fin = limitePantalon - 0.008;
+      } else if (nombre === "Medias") inicio = limitePantalon + 0.008;
+
+      // Única imagen excepcional: la alternativa del Betis contiene
+      // solamente las medias, sin camiseta ni pantalón.
+      if (equipo === "real-betis" && nombreArchivo === "alternativa" && nombre === "Medias") {
+        inicio = 0;
+        fin = 1;
+      }
+
+      const margenHorizontal = (opcion.derecha - opcion.izquierda) * 0.008;
+      const izquierda = Math.max(0, Math.round((opcion.izquierda + margenHorizontal) * ancho));
+      const derecha = Math.min(ancho, Math.round((opcion.derecha - margenHorizontal) * ancho));
+      const arriba = Math.max(0, Math.floor(inicio * alto));
+      const abajo = Math.min(alto, Math.ceil(fin * alto));
+      const w = Math.max(1, derecha - izquierda);
+      const h = Math.max(1, abajo - arriba);
+
+      const lienzo = document.createElement("canvas");
+      lienzo.width = w;
+      lienzo.height = h;
+      const contexto = lienzo.getContext("2d");
+      if (!contexto) { setErrorImagen(true); return; }
+      contexto.drawImage(original, izquierda, arriba, w, h, 0, 0, w, h);
+      if (!cancelado) {
+        try {
+          setRecorte(lienzo.toDataURL("image/webp", 0.94));
+        } catch {
+          setErrorImagen(true);
+        }
+      }
+    };
+    original.onerror = () => { if (!cancelado) setErrorImagen(true); };
+    original.src = opcion.imagen;
+    return () => { cancelado = true; };
+  }, [
+    opcion.imagen, opcion.izquierda, opcion.derecha,
+    opcion.variante, nombre, equipo
+  ]);
+
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      {recorte ? (
+        <img src={recorte} alt={nombre + " " + opcion.nombre}
+          className="max-h-full max-w-full object-contain" />
+      ) : (
+        <span className="text-xs font-medium text-slate-400">
+          {errorImagen ? "Imagen no disponible" : "Cargando prenda…"}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function KitPartesSelector({
+  equipo, grupo, titulo, variantes
+}: {
+  equipo: string | undefined;
+  grupo: GrupoKit;
+  titulo: string;
+  variantes: string[];
+}) {
+  const [indices, setIndices] = useState<Record<PrendaKit, number>>({
+    camiseta: 0, pantalon: 0, medias: 0
+  });
+  const opciones = useMemo(() => ({
+    camiseta: opcionesPrendaKit(equipo, grupo, "camiseta", variantes),
+    pantalon: opcionesPrendaKit(equipo, grupo, "pantalon", variantes),
+    medias: opcionesPrendaKit(equipo, grupo, "medias", variantes),
+  }), [equipo, grupo, variantes]);
+
+  if (!variantes.length) return null;
+  const mover = (prenda: PrendaKit, delta: number) => {
+    const total = opciones[prenda].length;
+    if (!total) return;
+    setIndices((anterior) => ({
+      ...anterior,
+      [prenda]: ((anterior[prenda] + delta) % total + total) % total
+    }));
+  };
+  const conjuntoCompleto = (variante: string) => {
+    setIndices({
+      camiseta: Math.max(0, opciones.camiseta.findIndex((opcion) => opcion.variante === variante)),
+      pantalon: Math.max(0, opciones.pantalon.findIndex((opcion) => opcion.variante === variante)),
+      medias: Math.max(0, opciones.medias.findIndex((opcion) => opcion.variante === variante)),
+    });
+  };
+
+  return (
+    <div className="mt-6">
+      <h3 className="mb-3 text-center text-sm font-black uppercase tracking-[0.18em] text-slate-200">
+        {titulo}
+      </h3>
+      <p className="mb-2 text-center text-xs text-slate-300">
+        Cambia por separado camiseta, pantalón y medias con las flechas.
+      </p>
+      <div className="mb-4 flex flex-wrap justify-center gap-2">
+        {variantes.map((variante) => (
+          <button
+            key={variante}
+            type="button"
+            onClick={() => conjuntoCompleto(variante)}
+            className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600"
+            title="Aplicar esta equipación completa"
+          >
+            {variantNames[variante] ?? variante}
+          </button>
+        ))}
+      </div>
+      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white p-3 shadow-2xl">
+        {prendasKit.map((prenda) => {
+          const lista = opciones[prenda.id];
+          if (!lista.length) return null;
+          const activo = indices[prenda.id] % lista.length;
+          const seleccionada = lista[activo];
+          return (
+            <div key={prenda.id} className="py-2 first:pt-1 last:pb-1">
+              <div className="mb-1 flex justify-between px-3 text-xs font-bold text-slate-500">
+                <span>{prenda.nombre}</span>
+                <span>{seleccionada.nombre} · {activo + 1}/{lista.length}</span>
+              </div>
+              <div className={"flex items-center gap-2 " + prenda.alto}>
+                <button
+                  type="button"
+                  disabled={lista.length < 2}
+                  onClick={() => mover(prenda.id, -1)}
+                  aria-label={"Anterior " + prenda.nombre.toLowerCase()}
+                  className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-3xl font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-20 sm:w-10"
+                >‹</button>
+                <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-white">
+                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} />
+                </div>
+                <button
+                  type="button"
+                  disabled={lista.length < 2}
+                  onClick={() => mover(prenda.id, 1)}
+                  aria-label={"Siguiente " + prenda.nombre.toLowerCase()}
+                  className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-3xl font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-20 sm:w-10"
+                >›</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function KitSelectorContent() {
@@ -78,17 +332,7 @@ function KitSelectorContent() {
     [awayTeam]
   );
 
-  const [selectedHomeVariant, setSelectedHomeVariant] =
-    useState<string>("local");
 
-  const [selectedAwayVariant, setSelectedAwayVariant] =
-    useState<string>("local");
-
-  const [selectedHomeGoalkeeper, setSelectedHomeGoalkeeper] =
-    useState<string>("local");
-
-  const [selectedAwayGoalkeeper, setSelectedAwayGoalkeeper] =
-    useState<string>("local");
 
   const [jornadaSeleccionada, setJornadaSeleccionada] = useState(1);
   if (!match) {
@@ -119,25 +363,7 @@ function KitSelectorContent() {
     );
   }
 
-  const realHomeVariant = homeVariants.includes(selectedHomeVariant)
-    ? selectedHomeVariant
-    : homeVariants[0];
 
-  const realAwayVariant = awayVariants.includes(selectedAwayVariant)
-    ? selectedAwayVariant
-    : awayVariants[0];
-
-  const realHomeGoalkeeper = homeGoalkeeperVariants.includes(
-    selectedHomeGoalkeeper
-  )
-    ? selectedHomeGoalkeeper
-    : homeGoalkeeperVariants[0];
-
-  const realAwayGoalkeeper = awayGoalkeeperVariants.includes(
-    selectedAwayGoalkeeper
-  )
-    ? selectedAwayGoalkeeper
-    : awayGoalkeeperVariants[0];
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
@@ -213,76 +439,8 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            {/* VARIANTES LOCAL */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {homeVariants.map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  onClick={() => setSelectedHomeVariant(variant)}
-                  className={`rounded-xl px-3 py-2 text-sm font-black transition ${
-                    realHomeVariant === variant
-                      ? "bg-blue-600 text-white"
-                      : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                  }`}
-                >
-                  {variantNames[variant] ?? variant}
-                </button>
-              ))}
-            </div>
-
-            {/* JUGADORES LOCAL */}
-            <div className="mt-6 flex min-h-[450px] items-center justify-center p-5">
-              {realHomeVariant ? (
-                <div className="flex h-[430px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl">
-                  <img
-                    src={imagenKit2027(homeTeam?.slug, "field", realHomeVariant, `/kits/${homeTeam?.slug}/${realHomeVariant}.png`)}
-                    alt={`Equipación ${realHomeVariant} de ${match.homeTeam}`}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ) : (
-                <span className="text-sm font-bold text-white/30">—</span>
-              )}
-            </div>
-
-            {/* PORTERO LOCAL */}
-            {homeGoalkeeperVariants.length > 0 && (
-              <div className="mt-5 rounded-3xl border border-white/10 bg-black/25 p-5">
-                <p className="text-center text-sm font-black uppercase tracking-[0.18em] text-green-300">
-                  Portero local
-                </p>
-
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {homeGoalkeeperVariants.map((variant) => (
-                    <button
-                      key={variant}
-                      type="button"
-                      onClick={() => setSelectedHomeGoalkeeper(variant)}
-                      className={`rounded-xl px-3 py-2 text-xs font-black transition ${
-                        realHomeGoalkeeper === variant
-                          ? "bg-green-600 text-white"
-                          : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                      }`}
-                    >
-                      {variantNames[variant] ?? variant}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mt-5">
-                  {realHomeGoalkeeper && (
-                    <div className="flex min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white px-4 py-8 shadow-2xl">
-                      <img
-                        src={imagenKit2027(homeTeam?.slug, "goalkeeper", realHomeGoalkeeper, `/kits/${homeTeam?.slug}/portero-${realHomeGoalkeeper}.png`)}
-                        alt={`Equipación portero ${match.homeTeam}`}
-                        className="max-h-[470px] w-full object-contain"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
+            <KitPartesSelector key={homeTeam?.slug + "-jugadores"} equipo={homeTeam?.slug} grupo="field" titulo="Jugadores" variantes={homeVariants} />
+            <KitPartesSelector key={homeTeam?.slug + "-porteros"} equipo={homeTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={homeGoalkeeperVariants} />
           </article>
 
           {/* ================= ÁRBITRO ================= */}
@@ -319,76 +477,8 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            {/* VARIANTES VISITANTE */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {awayVariants.map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  onClick={() => setSelectedAwayVariant(variant)}
-                  className={`rounded-xl px-3 py-2 text-sm font-black transition ${
-                    realAwayVariant === variant
-                      ? "bg-blue-600 text-white"
-                      : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                  }`}
-                >
-                  {variantNames[variant] ?? variant}
-                </button>
-              ))}
-            </div>
-
-            {/* JUGADORES VISITANTE */}
-            <div className="mt-6 flex min-h-[450px] items-center justify-center p-5">
-              {realAwayVariant ? (
-                <div className="flex h-[430px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl">
-                  <img
-                    src={imagenKit2027(awayTeam?.slug, "field", realAwayVariant, `/kits/${awayTeam?.slug}/${realAwayVariant}.png`)}
-                    alt={`Equipación ${realAwayVariant} de ${match.awayTeam}`}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ) : (
-                <span className="text-sm font-bold text-white/30">—</span>
-              )}
-            </div>
-
-            {/* PORTERO VISITANTE */}
-            {awayGoalkeeperVariants.length > 0 && (
-              <div className="mt-5 rounded-3xl border border-white/10 bg-black/25 p-5">
-                <p className="text-center text-sm font-black uppercase tracking-[0.18em] text-green-300">
-                  Portero visitante
-                </p>
-
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {awayGoalkeeperVariants.map((variant) => (
-                    <button
-                      key={variant}
-                      type="button"
-                      onClick={() => setSelectedAwayGoalkeeper(variant)}
-                      className={`rounded-xl px-3 py-2 text-xs font-black transition ${
-                        realAwayGoalkeeper === variant
-                          ? "bg-green-600 text-white"
-                          : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                      }`}
-                    >
-                      {variantNames[variant] ?? variant}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mt-5">
-                  {realAwayGoalkeeper && (
-                    <div className="flex min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[28px] bg-white px-4 py-8 shadow-2xl">
-                      <img
-                        src={imagenKit2027(awayTeam?.slug, "goalkeeper", realAwayGoalkeeper, `/kits/${awayTeam?.slug}/portero-${realAwayGoalkeeper}.png`)}
-                        alt={`Equipación portero ${match.awayTeam}`}
-                        className="max-h-[470px] w-full object-contain"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
+            <KitPartesSelector key={awayTeam?.slug + "-jugadores"} equipo={awayTeam?.slug} grupo="field" titulo="Jugadores" variantes={awayVariants} />
+            <KitPartesSelector key={awayTeam?.slug + "-porteros"} equipo={awayTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={awayGoalkeeperVariants} />
           </article>
         </section>
       </div>
