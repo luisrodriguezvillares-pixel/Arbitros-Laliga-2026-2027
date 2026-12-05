@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import KitArbitroFlechas from "../components/KitArbitroFlechas";
 import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { matches } from "../data/matches";
@@ -39,38 +40,6 @@ const variantNames: Record<string, string> = {
   quinta: "Quinta",
 };
 
-const refereeKits = [
-  {
-    key: "amarilla",
-    label: "Amarillo",
-    shirt: "camiseta_amarilla.png",
-    socks: "/referee-kits/medias-amarillas.jpeg",
-  },
-  {
-    key: "roja",
-    label: "Rojo",
-    shirt: "camiseta_roja.png",
-    socks: "/referee-kits/medias-rojas.jpeg",
-  },
-  {
-    key: "negra",
-    label: "Negro",
-    shirt: "camiseta_negra.png",
-    socks: "/referee-kits/medias-negras.jpeg",
-  },
-  {
-    key: "turquesa",
-    label: "Turquesa",
-    shirt: "camiseta_turquesa.png",
-    socks: "/referee-kits/medias-turquesas.jpeg",
-  },
-  {
-    key: "azul",
-    label: "Azul",
-    shirt: "camiseta_azul.png",
-    socks: "/referee-kits/medias-azules.jpeg",
-  },
-];
 
 function getTeamData(teamName: string) {
   const slug = teamSlugByMatchName[teamName];
@@ -121,9 +90,6 @@ function KitSelectorContent() {
   const [selectedAwayGoalkeeper, setSelectedAwayGoalkeeper] =
     useState<string>("local");
 
-  const [selectedRefereeKit, setSelectedRefereeKit] =
-    useState<string>("amarilla");
-
   const [jornadaSeleccionada, setJornadaSeleccionada] = useState(1);
   if (!match) {
     const partidosDeJornada = matches
@@ -172,10 +138,6 @@ function KitSelectorContent() {
   )
     ? selectedAwayGoalkeeper
     : awayGoalkeeperVariants[0];
-
-  const currentRefereeKit =
-    refereeKits.find((kit) => kit.key === selectedRefereeKit) ??
-    refereeKits[0];
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
@@ -326,59 +288,11 @@ function KitSelectorContent() {
           {/* ================= ÁRBITRO ================= */}
           <article className="self-start rounded-[32px] border border-yellow-400/30 bg-black/45 p-6 shadow-2xl backdrop-blur-md">
             <div className="text-center">
-              <p className="text-xs font-black uppercase tracking-[0.22em] text-yellow-300">
-                Equipo arbitral
-              </p>
-
-              <h2 className="mt-2 text-3xl font-black">
-                Árbitro
-              </h2>
-
-              <p className="mt-2 text-sm text-slate-300">
-                {match.refereeId ?? "Pendiente de designación"}
-              </p>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-yellow-300">Equipo arbitral</p>
+              <h2 className="mt-2 text-3xl font-black">Árbitro</h2>
+              <p className="mt-2 text-sm text-slate-300">{match.refereeId ?? "Pendiente de designación"}</p>
             </div>
-
-            {/* COLORES */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {refereeKits.map((kit) => (
-                <button
-                  key={kit.key}
-                  type="button"
-                  onClick={() => setSelectedRefereeKit(kit.key)}
-                  className={`rounded-xl px-3 py-2 text-xs font-black transition ${
-                    selectedRefereeKit === kit.key
-                      ? "bg-yellow-400 text-slate-950"
-                      : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                  }`}
-                >
-                  {kit.label}
-                </button>
-              ))}
-            </div>
-
-            {/* EQUIPACIÓN ÁRBITRO */}
-            <div className="mt-7 flex min-h-[720px] items-center justify-center p-3">
-              <div className="flex min-h-[690px] w-full flex-col items-center justify-center overflow-hidden rounded-[28px] bg-white px-4 py-8 shadow-2xl">
-                <img
-                  src={`/referee-kits/${currentRefereeKit.shirt}`}
-                  alt={`Camiseta arbitral ${currentRefereeKit.label}`}
-                  className="h-72 w-full -translate-x-2 object-contain"
-                />
-
-                <img
-  src="/referee-kits/pantalon_negro.png"
-  alt="Pantalón arbitral negro"
-  className="mt-2 h-40 w-[132%] max-w-none -translate-x-2 object-contain"
-/>
-
-                <img
-  src={currentRefereeKit.socks}
-  alt={`Medias arbitrales ${currentRefereeKit.label}`}
-  className="mt-7 h-48 w-full max-w-none -translate-x-2 object-contain"
-/>
-              </div>
-            </div>
+            <KitArbitroFlechas />
           </article>
 
           {/* ================= VISITANTE ================= */}
