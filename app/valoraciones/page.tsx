@@ -1263,35 +1263,19 @@ valorador_nombre:
           <h2 className="mt-2 text-3xl font-black">
             Acciones relevantes
           </h2>
-          <label className="mt-5 mb-3 flex items-center gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 font-bold text-white">
-            <input
-              id="accion-cambio-var"
-              type="checkbox"
-              checked={
-                (criterios.correccion_tras_var ?? 0) > 0 ||
-                accionesRelevantes.some(
-                  (accion) => accion.correccionTrasVAR === true
-                )
-              }
-              onChange={(e) => {
-                const marcado = e.target.checked;
+          <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 font-bold text-white">
+            <span>El árbitro cambió su decisión después de revisar el VAR</span>
+            <ContadorCompacto
+              valor={criterios.correccion_tras_var ?? 0}
+              etiqueta="Rectificaciones tras revisión VAR"
+              alCambiar={(nuevo) =>
                 setCriterios((actual) => ({
                   ...actual,
-                  correccion_tras_var: marcado ? 1 : 0,
-                }));
-                if (!marcado) {
-                  setAccionesRelevantes((actual) =>
-                    actual.map((accion) => ({
-                      ...accion,
-                      correccionTrasVAR: false,
-                    }))
-                  );
-                }
-              }}
-              className="h-5 w-5 accent-amber-400"
+                  correccion_tras_var: nuevo,
+                }))
+              }
             />
-            El árbitro cambió su decisión después de revisar el VAR
-          </label>
+          </div>
 
           <div className="mt-6 rounded-[28px] border border-white/10 bg-white/5 p-6">
   <div className="grid gap-4 md:grid-cols-[110px_1fr_150px_160px_auto]">
@@ -1326,6 +1310,12 @@ valorador_nombre:
       <option value="incorrecta">Incorrecta</option>
     </select>
 
+    <label className="flex items-center gap-2 text-sm font-bold text-white">
+      <input id="accion-var-individual" type="checkbox"
+        className="h-5 w-5 accent-amber-400" />
+      Corregida tras VAR
+    </label>
+
     <button
       type="button"
       onClick={() => {
@@ -1350,7 +1340,7 @@ valorador_nombre:
         const valorTexto = valorInput.value.trim();
         const valor = Number(valorTexto.replace(",", "."));
         const marcaVAR = document.getElementById(
-          "accion-cambio-var"
+          "accion-var-individual"
         ) as HTMLInputElement | null;
 
         const corregidaTrasVAR = marcaVAR?.checked === true;
@@ -1377,7 +1367,7 @@ valorador_nombre:
         minutoInput.value = "";
         accionInput.value = "";
         valorInput.value = "";
-        // La corrección VAR permanece marcada y guardada.
+        if (marcaVAR) marcaVAR.checked = false;
       }}
       className="rounded-2xl bg-blue-600 px-6 py-3 font-black text-white shadow-lg transition hover:bg-blue-500"
     >
