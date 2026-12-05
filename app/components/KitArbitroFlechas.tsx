@@ -45,19 +45,16 @@ export default function KitArbitroFlechas() {
   const rotar = (actualizar: Dispatch<SetStateAction<number>>, delta: number) =>
     actualizar((n) => (n + delta + colores.length) % colores.length);
 
-  // Las flechas de la camiseta pasan por las 10 combinaciones:
-  // 5 colores × manga corta/larga. No afectan a las medias.
+  // Las flechas cambian únicamente el color.
+  // El tipo de manga se mantiene hasta que el usuario lo cambie.
   const moverCamiseta = (delta: number) => {
-    const actual = indiceCamiseta * 2 + (manga === "larga" ? 1 : 0);
-    const nuevo = (actual + delta + colores.length * 2) % (colores.length * 2);
-    setIndiceCamiseta(Math.floor(nuevo / 2));
-    setManga(nuevo % 2 === 0 ? "corta" : "larga");
+    rotar(setIndiceCamiseta, delta);
   };
 
   return (
     <div className="mt-6 space-y-3">
       <p className="text-center text-xs text-slate-300">
-        Flechas de camiseta: cambian color y manga. Las medias se cambian por separado.
+        Las flechas cambian el color manteniendo la manga seleccionada. Las medias son independientes.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {colores.map((c, i) => (
@@ -86,7 +83,7 @@ export default function KitArbitroFlechas() {
           </Flechas>
         </div>
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Pantalón · Negro</p>
-        <div className="flex h-40 items-center justify-center sm:h-44">
+        <div className="flex h-52 items-center justify-center sm:h-60">
           <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
             className="h-full w-full object-contain" />
         </div>
