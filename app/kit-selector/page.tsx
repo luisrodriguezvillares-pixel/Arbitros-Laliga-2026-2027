@@ -65,8 +65,8 @@ type OpcionKit = {
 
 const prendasKit: { id: PrendaKit; nombre: string; alto: string; arriba: number; abajo: number }[] = [
   { id: "camiseta", nombre: "Camiseta", alto: "h-60 sm:h-64", arriba: 0, abajo: 0.455 },
-  { id: "pantalon", nombre: "Pantalón", alto: "h-36 sm:h-40", arriba: 0.445, abajo: 0.71 },
-  { id: "medias", nombre: "Medias", alto: "h-44 sm:h-48", arriba: 0.695, abajo: 1 },
+  { id: "pantalon", nombre: "Pantalón", alto: "h-28 sm:h-32", arriba: 0.445, abajo: 0.71 },
+  { id: "medias", nombre: "Medias", alto: "h-36 sm:h-40", arriba: 0.695, abajo: 1 },
 ];
 
 // La imagen de origen incluye las tres prendas. Se recorta cada una
@@ -199,7 +199,9 @@ function ImagenPrendaKit({
     <div className="flex h-full w-full items-center justify-center">
       {recorte ? (
         <img src={recorte} alt={nombre + " " + opcion.nombre}
-          className="max-h-full max-w-full object-contain" />
+          className={nombre === "Pantalón"
+            ? "max-h-[90%] max-w-[65%] object-contain"
+            : "max-h-full max-w-full object-contain"} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
           {errorImagen ? "Imagen no disponible" : "Cargando prenda…"}
@@ -264,18 +266,14 @@ function KitPartesSelector({
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white p-3 shadow-2xl">
+      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-3 py-2 shadow-2xl">
         {prendasKit.map((prenda) => {
           const lista = opciones[prenda.id];
           if (!lista.length) return null;
           const activo = indices[prenda.id] % lista.length;
           const seleccionada = lista[activo];
           return (
-            <div key={prenda.id} className="py-2 first:pt-1 last:pb-1">
-              <div className="mb-1 flex justify-between px-3 text-xs font-bold text-slate-500">
-                <span>{prenda.nombre}</span>
-                <span>{seleccionada.nombre} · {activo + 1}/{lista.length}</span>
-              </div>
+            <div key={prenda.id} className="py-0.5">
               <div className={"flex items-center gap-2 " + prenda.alto}>
                 <button
                   type="button"
