@@ -99,14 +99,14 @@ function ContadorCompacto({
 function ValoracionesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [alturaKit, setAlturaKit] = useState(1850);
+  const [alturaKit, setAlturaKit] = useState(900);
   useEffect(() => {
     const recibir = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       const dato = event.data;
       if (dato?.tipo !== "altura-kit-selector" || dato.partido !== searchParams.get("partido")) return;
       if (typeof dato.altura === "number" && Number.isFinite(dato.altura)) {
-        setAlturaKit(Math.max(600, Math.min(8500, dato.altura + 20)));
+        setAlturaKit(Math.max(200, Math.min(8500, dato.altura + 2)));
       }
     };
     window.addEventListener("message", recibir);
@@ -934,32 +934,6 @@ valorador_nombre:
             className="w-full rounded-xl border-0 bg-slate-950"
             style={{ height: alturaKit }} />
         </section>
-
-        {/* COLOR */}
-        <section className="mb-8 rounded-[28px] border-2 border-indigo-400/40 bg-indigo-950/15 p-6">
-          <label
-            htmlFor="color-valoracion"
-            className="mb-3 block text-lg font-black text-white"
-          >
-            Color
-          </label>
-
-          <select
-            id="color-valoracion"
-            value={colorValoracion}
-            onChange={(e) => setColorValoracion(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 font-bold text-white outline-none sm:max-w-xs"
-          >
-            <option value="" disabled>Seleccionar color</option>
-            <option value="amarillo">Amarillo</option>
-            <option value="azul">Azul</option>
-            <option value="negro">Negro</option>
-            <option value="rojo">Rojo</option>
-            <option value="turquesa">Turquesa</option>
-          </select>
-        </section>
-
-        
 
         {/* CRITERIOS */}
         <section className="mt-10">

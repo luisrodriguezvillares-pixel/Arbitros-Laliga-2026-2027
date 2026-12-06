@@ -355,12 +355,17 @@ function KitSelectorContent() {
 
   useEffect(() => {
     if (!integrado || !matchId) return;
-    const publicarAltura = () => window.parent.postMessage({
-      tipo: "altura-kit-selector", partido: matchId,
-      altura: document.documentElement.scrollHeight
-    }, window.location.origin);
+    const contenido = document.querySelector("main");
+    if (!contenido) return;
+    const publicarAltura = () => {
+      const altura = Math.ceil(contenido.getBoundingClientRect().height);
+      window.parent.postMessage({
+        tipo: "altura-kit-selector", partido: matchId,
+        altura
+      }, window.location.origin);
+    };
     const observador = new ResizeObserver(publicarAltura);
-    observador.observe(document.body);
+    observador.observe(contenido);
     publicarAltura();
     return () => observador.disconnect();
   }, [integrado, matchId]);
