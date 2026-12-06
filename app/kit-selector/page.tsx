@@ -129,9 +129,9 @@ function opcionesPrendaKit(
 const limitesKitVerificados: Record<string, Record<string, [number, number]>> = {"athletic-club":{"alternativa":[0.4486,0.6622],"local":[0.4405,0.6595],"portero-alternativa":[0.4459,0.673],"portero-cuarta":[0.4514,0.673],"portero-local":[0.4514,0.673],"portero-visitante":[0.4514,0.673],"visitante":[0.4405,0.6595]},"atletico-de-madrid":{"alternativa":[0.4568,0.6784],"local":[0.4568,0.6784],"portero-alternativa":[0.4568,0.6703],"portero-local":[0.4459,0.6703],"portero-visitante":[0.4568,0.6703],"visitante":[0.4568,0.6784]},"ca-osasuna":{"alternativa":[0.4297,0.6811],"local":[0.4243,0.6757],"portero-alternativa":[0.4541,0.6892],"portero-cuarta":[0.4486,0.6892],"portero-local":[0.4486,0.6865],"portero-visitante":[0.4486,0.6892],"visitante":[0.4297,0.6784]},"celta":{"alternativa":[0.4541,0.6757],"local":[0.4541,0.6757],"portero-alternativa":[0.4459,0.6892],"portero-cuarta":[0.4459,0.6892],"portero-local":[0.4459,0.6892],"portero-visitante":[0.4459,0.6892],"visitante":[0.4514,0.6784]},"deportivo-alaves":{"alternativa":[0.4892,0.7081],"local-2":[0.4351,0.6811],"local":[0.4324,0.6811],"portero-alternativa":[0.4297,0.673],"portero-cuarta":[0.4297,0.673],"portero-local":[0.4378,0.673],"portero-visitante":[0.4297,0.673],"visitante":[0.4892,0.7108]},"elche-cf":{"alternativa":[0.4378,0.6892],"local":[0.4216,0.673],"portero-alternativa":[0.4541,0.6676],"portero-local":[0.4541,0.6649],"portero-visitante":[0.4595,0.6676],"visitante":[0.427,0.6703]},"fc-barcelona":{"alternativa":[0.4486,0.6432],"local-2":[0.4432,0.6432],"local":[0.4405,0.6432],"portero-alternativa":[0.4649,0.6486],"portero-local":[0.4649,0.6486],"portero-visitante":[0.4649,0.6459],"visitante":[0.4459,0.6432]},"getafe-cf":{"alternativa":[0.4432,0.6919],"local":[0.4432,0.6973],"portero-alternativa":[0.4595,0.6514],"portero-cuarta":[0.4568,0.6514],"portero-local":[0.4432,0.6865],"portero-visitante":[0.4432,0.6865],"visitante":[0.4432,0.6973]},"levante-ud":{"alternativa":[0.4459,0.7],"cuarta":[0.4432,0.6946],"local":[0.4189,0.673],"portero-alternativa":[0.4649,0.6703],"portero-cuarta":[0.4703,0.673],"portero-local":[0.4676,0.673],"portero-quinta":[0.4432,0.673],"portero-visitante":[0.4676,0.673],"visitante":[0.4459,0.7]},"malaga-cf":{"alternativa":[0.4351,0.6946],"local":[0.4351,0.6946],"portero-alternativa":[0.4757,0.6649],"portero-local":[0.4757,0.6649],"portero-visitante":[0.4541,0.6514],"visitante":[0.4351,0.6973]},"r-racing-club":{"alternativa":[0.4486,0.6459],"local-2":[0.473,0.6811],"local":[0.4703,0.6811],"portero-alternativa":[0.4811,0.6676],"portero-local":[0.4811,0.6676],"portero-visitante":[0.4811,0.6676],"visitante":[0.4703,0.6811]},"rayo-vallecano":{"alternativa":[0.4405,0.6865],"local":[0.4405,0.6865],"portero-alternativa":[0.4378,0.6811],"portero-local":[0.4378,0.6784],"portero-visitante":[0.4378,0.6811],"visitante":[0.4405,0.6865]},"rc-deportivo":{"alternativa":[0.4432,0.6757],"local":[0.4351,0.6757],"portero-alternativa":[0.4703,0.6595],"portero-cuarta":[0.473,0.6595],"portero-local":[0.4838,0.6838],"portero-visitante":[0.4243,0.6838],"visitante":[0.4351,0.6757]},"rcd-espanyol-de-barcelona":{"alternativa":[0.4297,0.6676],"local":[0.4297,0.6676],"portero-alternativa":[0.4432,0.6676],"portero-local":[0.4378,0.6676],"portero-visitante":[0.4108,0.6676],"visitante":[0.4297,0.6676]},"real-betis":{"local":[0.4514,0.6919],"portero-alternativa":[0.4649,0.6838],"portero-cuarta":[0.4622,0.6838],"portero-local":[0.4649,0.6838],"portero-visitante":[0.4622,0.6838],"visitante":[0.4514,0.6919]},"real-madrid":{"alternativa":[0.4351,0.673],"local":[0.427,0.6514],"portero-alternativa":[0.4378,0.6649],"portero-cuarta":[0.4378,0.6649],"portero-local":[0.4378,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.427,0.6514]},"real-sociedad":{"alternativa":[0.4378,0.673],"local":[0.4351,0.673],"portero-alternativa":[0.4405,0.6676],"portero-local":[0.4405,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.4324,0.6757]},"sevilla-fc":{"alternativa":[0.4351,0.6568],"local":[0.4324,0.6541],"portero-alternativa":[0.4324,0.6486],"portero-cuarta":[0.427,0.6459],"portero-local":[0.4216,0.6459],"portero-visitante":[0.4324,0.6486],"visitante":[0.4324,0.6541]},"valencia-cf":{"alternativa":[0.4432,0.6703],"local":[0.4324,0.6676],"portero-alternativa":[0.427,0.6541],"portero-cuarta":[0.427,0.6541],"portero-local":[0.427,0.6541],"portero-visitante":[0.427,0.6541],"visitante":[0.4459,0.673]},"villarreal-cf":{"alternativa":[0.4514,0.6838],"local":[0.4459,0.6811],"portero-alternativa":[0.4514,0.6622],"portero-local":[0.4486,0.6622],"portero-visitante":[0.4486,0.6622],"visitante":[0.4459,0.6838]}};
 
 function ImagenPrendaKit({
-  opcion, nombre, equipo
+  opcion, nombre, equipo, compacto = false
 }: {
-  opcion: OpcionKit; nombre: string; equipo?: string;
+  opcion: OpcionKit; nombre: string; equipo?: string; compacto?: boolean;
 }) {
   const [recorte, setRecorte] = useState<string | null>(null);
   const [errorImagen, setErrorImagen] = useState(false);
@@ -201,7 +201,7 @@ function ImagenPrendaKit({
       {recorte ? (
         <img src={recorte} alt={nombre + " " + opcion.nombre}
           className={nombre === "Pantalón"
-            ? "max-h-[85%] max-w-[60%] object-contain"
+            ? (compacto ? "max-h-[80%] max-w-[56%] object-contain" : "max-h-[85%] max-w-[60%] object-contain")
             : "max-h-full max-w-full object-contain"} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
@@ -284,7 +284,7 @@ function KitPartesSelector({
             <div key={prenda.id} className="py-0.5">
               <div className={"flex items-center gap-2 " + (
                 compacto
-                  ? ({camiseta:"h-32", pantalon:"h-20", medias:"h-24"}[prenda.id])
+                  ? ({camiseta:"h-32", pantalon:"h-[72px]", medias:"h-24"}[prenda.id])
                   : prenda.alto
               )}>
                 <button
@@ -295,7 +295,7 @@ function KitPartesSelector({
                   className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-3xl font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-20 sm:w-10"
                 >‹</button>
                 <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-white">
-                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} />
+                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} compacto={compacto} />
                 </div>
                 <button
                   type="button"
