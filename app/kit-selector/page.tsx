@@ -215,14 +215,6 @@ function ImagenPrendaKit({
         fin = limitePantalon - 0.008;
       } else if (nombre === "Medias") inicio = limitePantalon + 0.008;
 
-      // La cintura naranja empieza antes que en los otros tres porteros.
-      // Recortar únicamente ese pantalón sin incluir camiseta ni medias.
-      if (equipo === "atletico-de-madrid" &&
-          nombreArchivo === "portero-cuarta" && nombre === "Pantalón") {
-        inicio = 0.423;
-        fin = 0.645;
-      }
-
       // Única imagen excepcional: la alternativa del Betis contiene
       // solamente las medias, sin camiseta ni pantalón.
       if (equipo === "real-betis" && nombreArchivo === "alternativa" && nombre === "Medias") {
@@ -235,11 +227,25 @@ function ImagenPrendaKit({
         fin = 1;
       }
 
+      // Pantalón naranja (cuarta equipación del Atlético):
+      // recorte verificado sobre el archivo original de 418 x 917 px.
+      // Este rectángulo excluye completamente la camiseta y las medias,
+      // y centra la prenda real, que está desplazada en la foto de origen.
+      const esPantalonNaranja = equipo === "atletico-de-madrid" &&
+        nombreArchivo === "portero-cuarta" && nombre === "Pantalón";
       const margenHorizontal = (opcion.derecha - opcion.izquierda) * 0.008;
-      const izquierda = Math.max(0, Math.round((opcion.izquierda + margenHorizontal) * ancho));
-      const derecha = Math.min(ancho, Math.round((opcion.derecha - margenHorizontal) * ancho));
-      const arriba = Math.max(0, Math.floor(inicio * alto));
-      const abajo = Math.min(alto, Math.ceil(fin * alto));
+      const izquierda = esPantalonNaranja
+        ? Math.round((80 / 418) * ancho)
+        : Math.max(0, Math.round((opcion.izquierda + margenHorizontal) * ancho));
+      const derecha = esPantalonNaranja
+        ? Math.round((370 / 418) * ancho)
+        : Math.min(ancho, Math.round((opcion.derecha - margenHorizontal) * ancho));
+      const arriba = esPantalonNaranja
+        ? Math.round((402 / 917) * alto)
+        : Math.max(0, Math.floor(inicio * alto));
+      const abajo = esPantalonNaranja
+        ? Math.round((613 / 917) * alto)
+        : Math.min(alto, Math.ceil(fin * alto));
       const w = Math.max(1, derecha - izquierda);
       const h = Math.max(1, abajo - arriba);
 
