@@ -201,7 +201,7 @@ function ImagenPrendaKit({
       {recorte ? (
         <img src={recorte} alt={nombre + " " + opcion.nombre}
           className={nombre === "Pantalón"
-            ? "max-h-[90%] max-w-[65%] object-contain"
+            ? "max-h-[78%] max-w-[54%] object-contain"
             : "max-h-full max-w-full object-contain"} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
@@ -284,7 +284,7 @@ function KitPartesSelector({
             <div key={prenda.id} className="py-0.5">
               <div className={"flex items-center gap-2 " + (
                 compacto
-                  ? ({camiseta:"h-32", pantalon:"h-20", medias:"h-24"}[prenda.id])
+                  ? ({camiseta:"h-32", pantalon:"h-16", medias:"h-24"}[prenda.id])
                   : prenda.alto
               )}>
                 <button
