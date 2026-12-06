@@ -106,7 +106,7 @@ function ValoracionesContent() {
       const dato = event.data;
       if (dato?.tipo !== "altura-kit-selector" || dato.partido !== searchParams.get("partido")) return;
       if (typeof dato.altura === "number" && Number.isFinite(dato.altura)) {
-        setAlturaKit(Math.max(200, Math.min(8500, dato.altura + 2)));
+        setAlturaKit(Math.max(90, Math.min(8500, dato.altura + 2)));
       }
     };
     window.addEventListener("message", recibir);

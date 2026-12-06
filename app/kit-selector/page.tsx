@@ -384,6 +384,7 @@ function KitSelectorContent() {
   const [version, setVersion] = useState(0);
   const [confirmado, setConfirmado] = useState(false);
   const [editando, setEditando] = useState(false);
+  const [ocultoKit, setOcultoKit] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [mensaje, setMensaje] = useState("");
@@ -507,6 +508,7 @@ function KitSelectorContent() {
 
   return (
     <main className={`relative overflow-hidden bg-slate-950 text-white ${integrado ? "min-h-0" : "min-h-screen"}`}>
+      {integrado && <style>{`body > header { display: none !important; }`}</style>}
       {/* ESTADIO */}
       {homeTeam?.stadiumImage && (
         <img
@@ -554,26 +556,44 @@ function KitSelectorContent() {
         </header>
 
         {integrado && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-yellow-400/30 bg-yellow-500/10 p-4">
+          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-yellow-400/30 bg-yellow-500/10 ${ocultoKit ? "mb-1 p-2" : "mb-4 p-4"}`}>
             <div>
-              <h2 className="text-lg font-black">Kit Selector del partido</h2>
-              <p className="text-xs text-slate-300">{confirmado && !editando ? "Equipaciones confirmadas" : "Selecciona jugadores, porteros y árbitro"}</p>
+              <h2 className={ocultoKit ? "text-sm font-bold" : "text-lg font-black"}>Kit Selector del partido</h2>
+              {!ocultoKit && <p className="text-xs text-slate-300">{confirmado && !editando ? "Equipaciones confirmadas" : "Selecciona jugadores, porteros y árbitro"}</p>}
             </div>
-            {confirmado && !editando ? (
-              <button type="button" className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white" onClick={() => setEditando(true)}>
-                Editar equipaciones
+            <div className="flex flex-wrap items-center gap-2">
+              {confirmado && !editando ? (
+                <button type="button"
+                  className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white"
+                  onClick={() => {
+                    setEditando(true);
+                    setOcultoKit(false);
+                  }}>
+                  Editar equipaciones
+                </button>
+              ) : (
+                <button type="button"
+                  className="rounded-lg bg-yellow-300 px-3 py-2 text-sm font-bold text-slate-950 disabled:opacity-40"
+                  onClick={guardarEquipaciones}
+                  disabled={guardando || cargando}>
+                  {guardando ? "Guardando…" : "Guardar equipaciones"}
+                </button>
+              )}
+              <button type="button"
+                aria-expanded={!ocultoKit}
+                aria-controls="kit-equipaciones-detalle"
+                onClick={() => setOcultoKit(actual => !actual)}
+                className="rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-bold text-white hover:bg-white/20">
+                {ocultoKit ? "Mostrar" : "Ocultar"}
               </button>
-            ) : (
-              <button type="button" className="rounded-lg bg-yellow-300 px-3 py-2 text-sm font-bold text-slate-950 disabled:opacity-40"
-                onClick={guardarEquipaciones} disabled={guardando || cargando}>
-                {guardando ? "Guardando…" : "Guardar equipaciones"}
-              </button>
-            )}
+            </div>
             {mensaje && <p role="status" className="w-full text-xs text-amber-200">{mensaje}</p>}
           </div>
         )}
         {/* 3 COLUMNAS */}
-        <fieldset disabled={integrado && (cargando || (confirmado && !editando))} className="min-w-0 border-0 p-0">
+        <fieldset id="kit-equipaciones-detalle"
+          disabled={integrado && (cargando || (confirmado && !editando))}
+          className={integrado && ocultoKit ? "hidden" : "min-w-0 border-0 p-0"}>
         <section className={`${integrado ? "mt-2 md:grid-cols-3" : "mt-10 xl:grid-cols-[1fr_1fr_1fr]"} grid gap-3`}>
           {/* ================= LOCAL ================= */}
           <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-black/35 p-3" : "rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md"}>
