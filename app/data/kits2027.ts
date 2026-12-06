@@ -191,7 +191,8 @@ export const kits2027: Kits2027 = {
     "field": {
       "local": "/kits-2026-27/real-betis/local.webp",
       "visitante": "/kits-2026-27/real-betis/visitante.webp",
-      "alternativa": "/kits-2026-27/real-betis/alternativa.webp"
+      "visitante-2": "/kits-2026-27/real-betis/visitante.webp",
+      "alternativa": "/kits-2026-27/real-betis/alternativa-completa.webp"
     },
     "goalkeeper": {
       "local": "/kits-2026-27/real-betis/portero-local.webp",

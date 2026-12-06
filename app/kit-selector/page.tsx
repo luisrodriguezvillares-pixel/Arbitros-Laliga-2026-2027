@@ -35,6 +35,7 @@ const teamSlugByMatchName: Record<string, string> = {
 const variantNames: Record<string, string> = {
   local: "Local",
   visitante: "Visitante",
+  "visitante-2": "Visitante 2",
   alternativa: "Alternativa",
   cuarta: "Cuarta",
   "local-2": "Local 2",
@@ -82,20 +83,19 @@ function opcionesPrendaKit(
   const definicion = prendasKit.find((item) => item.id === prenda)!;
   const opciones: OpcionKit[] = [];
   for (const variante of variantes) {
-    const imagen = imagenKit2027(
+    let imagen = imagenKit2027(
       equipo,
       grupo,
       variante,
       "/kits/" + equipo + "/" + (grupo === "goalkeeper" ? "portero-" : "") + variante + ".png"
     );
+    // Betis: dos combinaciones reales de la segunda equipación.
+    if (equipo === "real-betis" && grupo === "field" && variante === "visitante-2") {
+      if (prenda === "pantalon") imagen = "/kits-2026-27/real-betis/local.webp";
+      if (prenda === "medias") imagen = "/kits-2026-27/real-betis/alternativa.webp";
+    }
     const nombreBase = variantNames[variante] ?? variante;
     // Algunos originales incluyen varios pantalones o medias.
-    if (equipo === "real-betis" && grupo === "field" && variante === "alternativa") {
-      if (prenda === "medias") {
-        opciones.push({ variante, nombre: nombreBase, imagen, izquierda: 0, derecha: 1, arriba: 0, abajo: 1 });
-      }
-      continue;
-    }
     let partes = 1;
     if (grupo === "field") {
       if (equipo === "rcd-espanyol-de-barcelona" && variante === "local") partes = 2;
@@ -127,6 +127,54 @@ function opcionesPrendaKit(
 // Cortes revisados con las imágenes 2026/27: camiseta, pantalón y medias.
 // Cada variante usa sus propios límites; no se detecta nada en el navegador.
 const limitesKitVerificados: Record<string, Record<string, [number, number]>> = {"athletic-club":{"alternativa":[0.4486,0.6622],"local":[0.4405,0.6595],"portero-alternativa":[0.4459,0.673],"portero-cuarta":[0.4514,0.673],"portero-local":[0.4514,0.673],"portero-visitante":[0.4514,0.673],"visitante":[0.4405,0.6595]},"atletico-de-madrid":{"alternativa":[0.4568,0.6784],"local":[0.4568,0.6784],"portero-alternativa":[0.4568,0.6703],"portero-local":[0.4459,0.6703],"portero-visitante":[0.4568,0.6703],"visitante":[0.4568,0.6784]},"ca-osasuna":{"alternativa":[0.4297,0.6811],"local":[0.4243,0.6757],"portero-alternativa":[0.4541,0.6892],"portero-cuarta":[0.4486,0.6892],"portero-local":[0.4486,0.6865],"portero-visitante":[0.4486,0.6892],"visitante":[0.4297,0.6784]},"celta":{"alternativa":[0.4541,0.6757],"local":[0.4541,0.6757],"portero-alternativa":[0.4459,0.6892],"portero-cuarta":[0.4459,0.6892],"portero-local":[0.4459,0.6892],"portero-visitante":[0.4459,0.6892],"visitante":[0.4514,0.6784]},"deportivo-alaves":{"alternativa":[0.4892,0.7081],"local-2":[0.4351,0.6811],"local":[0.4324,0.6811],"portero-alternativa":[0.4297,0.673],"portero-cuarta":[0.4297,0.673],"portero-local":[0.4378,0.673],"portero-visitante":[0.4297,0.673],"visitante":[0.4892,0.7108]},"elche-cf":{"alternativa":[0.4378,0.6892],"local":[0.4216,0.673],"portero-alternativa":[0.4541,0.6676],"portero-local":[0.4541,0.6649],"portero-visitante":[0.4595,0.6676],"visitante":[0.427,0.6703]},"fc-barcelona":{"alternativa":[0.4486,0.6432],"local-2":[0.4432,0.6432],"local":[0.4405,0.6432],"portero-alternativa":[0.4649,0.6486],"portero-local":[0.4649,0.6486],"portero-visitante":[0.4649,0.6459],"visitante":[0.4459,0.6432]},"getafe-cf":{"alternativa":[0.4432,0.6919],"local":[0.4432,0.6973],"portero-alternativa":[0.4595,0.6514],"portero-cuarta":[0.4568,0.6514],"portero-local":[0.4432,0.6865],"portero-visitante":[0.4432,0.6865],"visitante":[0.4432,0.6973]},"levante-ud":{"alternativa":[0.4459,0.7],"cuarta":[0.4432,0.6946],"local":[0.4189,0.673],"portero-alternativa":[0.4649,0.6703],"portero-cuarta":[0.4703,0.673],"portero-local":[0.4676,0.673],"portero-quinta":[0.4432,0.673],"portero-visitante":[0.4676,0.673],"visitante":[0.4459,0.7]},"malaga-cf":{"alternativa":[0.4351,0.6946],"local":[0.4351,0.6946],"portero-alternativa":[0.4757,0.6649],"portero-local":[0.4757,0.6649],"portero-visitante":[0.4541,0.6514],"visitante":[0.4351,0.6973]},"r-racing-club":{"alternativa":[0.4486,0.6459],"local-2":[0.473,0.6811],"local":[0.4703,0.6811],"portero-alternativa":[0.4811,0.6676],"portero-local":[0.4811,0.6676],"portero-visitante":[0.4811,0.6676],"visitante":[0.4703,0.6811]},"rayo-vallecano":{"alternativa":[0.4405,0.6865],"local":[0.4405,0.6865],"portero-alternativa":[0.4378,0.6811],"portero-local":[0.4378,0.6784],"portero-visitante":[0.4378,0.6811],"visitante":[0.4405,0.6865]},"rc-deportivo":{"alternativa":[0.4432,0.6757],"local":[0.4351,0.6757],"portero-alternativa":[0.4703,0.6595],"portero-cuarta":[0.473,0.6595],"portero-local":[0.4838,0.6838],"portero-visitante":[0.4243,0.6838],"visitante":[0.4351,0.6757]},"rcd-espanyol-de-barcelona":{"alternativa":[0.4297,0.6676],"local":[0.4297,0.6676],"portero-alternativa":[0.4432,0.6676],"portero-local":[0.4378,0.6676],"portero-visitante":[0.4108,0.6676],"visitante":[0.4297,0.6676]},"real-betis":{"local":[0.4514,0.6919],"portero-alternativa":[0.4649,0.6838],"portero-cuarta":[0.4622,0.6838],"portero-local":[0.4649,0.6838],"portero-visitante":[0.4622,0.6838],"visitante":[0.4514,0.6919]},"real-madrid":{"alternativa":[0.4351,0.673],"local":[0.427,0.6514],"portero-alternativa":[0.4378,0.6649],"portero-cuarta":[0.4378,0.6649],"portero-local":[0.4378,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.427,0.6514]},"real-sociedad":{"alternativa":[0.4378,0.673],"local":[0.4351,0.673],"portero-alternativa":[0.4405,0.6676],"portero-local":[0.4405,0.6649],"portero-visitante":[0.4378,0.6649],"visitante":[0.4324,0.6757]},"sevilla-fc":{"alternativa":[0.4351,0.6568],"local":[0.4324,0.6541],"portero-alternativa":[0.4324,0.6486],"portero-cuarta":[0.427,0.6459],"portero-local":[0.4216,0.6459],"portero-visitante":[0.4324,0.6486],"visitante":[0.4324,0.6541]},"valencia-cf":{"alternativa":[0.4432,0.6703],"local":[0.4324,0.6676],"portero-alternativa":[0.427,0.6541],"portero-cuarta":[0.427,0.6541],"portero-local":[0.427,0.6541],"portero-visitante":[0.427,0.6541],"visitante":[0.4459,0.673]},"villarreal-cf":{"alternativa":[0.4514,0.6838],"local":[0.4459,0.6811],"portero-alternativa":[0.4514,0.6622],"portero-local":[0.4486,0.6622],"portero-visitante":[0.4486,0.6622],"visitante":[0.4459,0.6838]}};
+
+// Reduce los márgenes de fondo del PANTALÓN de cada club.
+// Si no se distingue el fondo (por ejemplo pantalón blanco sobre blanco),
+// conserva el recorte verificado original sin arriesgar la imagen.
+function recortarSiluetaPantalon(origen: HTMLCanvasElement): HTMLCanvasElement {
+  const w = origen.width;
+  const h = origen.height;
+  if (w < 20 || h < 20) return origen;
+  const contexto = origen.getContext("2d", { willReadFrequently: true });
+  if (!contexto) return origen;
+  const pixeles = contexto.getImageData(0, 0, w, h).data;
+  const rgb = (x: number, y: number) => {
+    const i = (y * w + x) * 4;
+    return [pixeles[i], pixeles[i + 1], pixeles[i + 2]];
+  };
+  const esquina = [rgb(2, 2), rgb(w - 3, 2), rgb(2, h - 3), rgb(w - 3, h - 3)];
+  const fondo = [0, 1, 2].map(c => esquina.reduce((suma, p) => suma + p[c], 0) / 4);
+  let izq = w, der = -1, sup = h, inf = -1;
+  for (let y = 0; y < h; y += 2) {
+    for (let x = 0; x < w; x += 2) {
+      const i = (y * w + x) * 4;
+      const diferencia = Math.abs(pixeles[i] - fondo[0]) +
+        Math.abs(pixeles[i + 1] - fondo[1]) + Math.abs(pixeles[i + 2] - fondo[2]);
+      if (pixeles[i + 3] < 180 || diferencia < 65) continue;
+      izq = Math.min(izq, x);
+      der = Math.max(der, x);
+      sup = Math.min(sup, y);
+      inf = Math.max(inf, y);
+    }
+  }
+  const ancho = der - izq;
+  const alto = inf - sup;
+  if (ancho < w * 0.22 || alto < h * 0.20 || ancho > w * 0.97) return origen;
+  const mx = Math.max(3, Math.round(w * 0.03));
+  const my = Math.max(2, Math.round(h * 0.025));
+  const x = Math.max(0, izq - mx);
+  const y = Math.max(0, sup - my);
+  const x2 = Math.min(w, der + mx + 2);
+  const y2 = Math.min(h, inf + my + 2);
+  const destino = document.createElement("canvas");
+  destino.width = x2 - x;
+  destino.height = y2 - y;
+  const ctx = destino.getContext("2d");
+  if (!ctx || destino.width < 5 || destino.height < 5) return origen;
+  ctx.drawImage(origen, x, y, destino.width, destino.height,
+    0, 0, destino.width, destino.height);
+  return destino;
+}
 
 function ImagenPrendaKit({
   opcion, nombre, equipo, compacto = false
@@ -182,7 +230,8 @@ function ImagenPrendaKit({
       contexto.drawImage(original, izquierda, arriba, w, h, 0, 0, w, h);
       if (!cancelado) {
         try {
-          setRecorte(lienzo.toDataURL("image/webp", 0.94));
+          const salida = nombre === "Pantalón" ? recortarSiluetaPantalon(lienzo) : lienzo;
+          setRecorte(salida.toDataURL("image/webp", 0.94));
         } catch {
           setErrorImagen(true);
         }
@@ -205,14 +254,14 @@ function ImagenPrendaKit({
             : nombre === "Camiseta"
             ? "block h-[94%] w-[88%] object-contain"
             : nombre === "Pantalón"
-            ? "block h-[88%] w-[90%] object-contain scale-[0.84]"
+            ? "mx-auto block h-auto w-auto max-h-[120px] max-w-[75%] object-contain"
             : "block h-[92%] w-[70%] object-contain"}
           style={compacto ? {
             maxWidth: nombre === "Camiseta" ? "min(180px, 100%)" :
-                      nombre === "Pantalón" ? "min(145px, 100%)" :
+                      nombre === "Pantalón" ? "min(136px, 100%)" :
                       "min(130px, 100%)",
             maxHeight: nombre === "Camiseta" ? 120 :
-                       nombre === "Pantalón" ? 76 : 88
+                       nombre === "Pantalón" ? 82 : 88
           } : undefined} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
