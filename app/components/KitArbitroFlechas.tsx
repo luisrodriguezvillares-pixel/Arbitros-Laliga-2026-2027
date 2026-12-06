@@ -168,8 +168,8 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               src={`${base}pantalon.webp`}
               alt="Pantalón negro arbitral"
               className={compacto
-                ? "mx-auto block h-[132px] max-h-full w-auto max-w-full object-contain"
-                : "mx-auto block h-full max-h-full w-auto max-w-full object-contain"}
+                ? "mx-auto block h-[132px] max-h-full w-auto max-w-full object-contain scale-[0.78]"
+                : "mx-auto block h-full max-h-full w-auto max-w-full object-contain scale-[0.78]"}
             />
           </div>
           <div />
