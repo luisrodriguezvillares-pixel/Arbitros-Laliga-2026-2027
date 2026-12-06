@@ -258,10 +258,10 @@ function ImagenPrendaKit({
             : "block h-[92%] w-[70%] object-contain"}
           style={compacto ? {
             maxWidth: nombre === "Camiseta" ? "min(180px, 100%)" :
-                      nombre === "Pantalón" ? "min(136px, 100%)" :
+                      nombre === "Pantalón" ? "min(106px, 100%)" :
                       "min(130px, 100%)",
             maxHeight: nombre === "Camiseta" ? 120 :
-                       nombre === "Pantalón" ? 82 : 88
+                       nombre === "Pantalón" ? 63 : 88
           } : undefined} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
