@@ -205,8 +205,8 @@ function ImagenPrendaKit({
               ? "block h-[94%] w-[88%] object-contain"
               : nombre === "Pantalón"
               ? (compacto
-                  ? "block h-[78%] w-[45%] object-contain"
-                  : "block h-[82%] w-[66%] object-contain")
+                  ? "block h-[92%] w-[68%] object-contain"
+                  : "block h-[96%] w-[78%] object-contain")
               : "block h-[92%] w-[70%] object-contain"
           } />
       ) : (
