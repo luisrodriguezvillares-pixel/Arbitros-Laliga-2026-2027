@@ -80,7 +80,7 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
       </div>
 
       <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-1 py-3 shadow-2xl">
-        <p className="mb-1 text-center text-xs font-bold text-slate-600">Camiseta · {camiseta.titulo} · Manga {manga}</p>
+        
         <div className={compacto ? "flex h-36 items-center justify-center gap-1" : "flex h-72 items-center justify-center gap-1 sm:h-80"}>
           <Flechas nombre="camiseta arbitral"
             anterior={() => moverCamiseta(-1)} siguiente={() => moverCamiseta(1)} >
@@ -89,12 +89,12 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               className="h-full w-full object-contain" />
           </Flechas>
         </div>
-        <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Pantalón · Negro</p>
+        
         <div className={compacto ? "flex h-28 items-center justify-center" : "flex h-52 items-center justify-center sm:h-60"}>
           <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
             className="h-full w-full object-contain" />
         </div>
-        <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Medias · {medias.titulo}</p>
+        
         <div className={compacto ? "flex h-28 items-center justify-center gap-1" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
           <Flechas nombre="medias arbitrales"
             anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
