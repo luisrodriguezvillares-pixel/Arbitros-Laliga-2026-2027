@@ -204,7 +204,7 @@ function ImagenPrendaKit({
             nombre === "Camiseta"
               ? "block h-[94%] w-[88%] object-contain"
               : nombre === "Pantalón"
-              ? "block h-full w-[92%] object-contain"
+              ? "block h-[88%] w-[90%] object-contain"
               : "block h-[92%] w-[70%] object-contain"
           } />
       ) : (

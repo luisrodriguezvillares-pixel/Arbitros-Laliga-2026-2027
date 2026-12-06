@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type Color = "amarilla" | "roja" | "negra" | "turquesa" | "azul";
 type Manga = "corta" | "larga";
@@ -33,6 +33,72 @@ function Flechas({
       >›</button>
     </div>
   );
+}
+
+// Centra la silueta real de cada prenda; los originales tienen márgenes asimétricos.
+function ImagenArbitroCentrada({ src, alt, className }: {
+  src: string; alt: string; className: string;
+}) {
+  const [imagenFinal, setImagenFinal] = useState(src);
+
+  useEffect(() => {
+    let cancelado = false;
+    setImagenFinal(src);
+    const original = new window.Image();
+    original.onload = () => {
+      try {
+        const escala = Math.min(1, 320 / Math.max(original.naturalWidth, original.naturalHeight));
+        const ancho = Math.max(1, Math.round(original.naturalWidth * escala));
+        const alto = Math.max(1, Math.round(original.naturalHeight * escala));
+        const prueba = document.createElement("canvas");
+        prueba.width = ancho;
+        prueba.height = alto;
+        const ctx = prueba.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(original, 0, 0, ancho, alto);
+        const px = ctx.getImageData(0, 0, ancho, alto).data;
+        const pixel = (x: number, y: number) => {
+          const i = (y * ancho + x) * 4;
+          return [px[i], px[i + 1], px[i + 2]];
+        };
+        const esquinas = [pixel(0, 0), pixel(ancho - 1, 0), pixel(0, alto - 1), pixel(ancho - 1, alto - 1)];
+        const fondo = [0, 1, 2].map(c => esquinas.reduce((sum, p) => sum + p[c], 0) / 4);
+        let izquierda = ancho, derecha = -1, arriba = alto, abajo = -1;
+        for (let y = 0; y < alto; y++) {
+          for (let x = 0; x < ancho; x++) {
+            const i = (y * ancho + x) * 4;
+            const diferencia = Math.abs(px[i] - fondo[0]) + Math.abs(px[i + 1] - fondo[1]) + Math.abs(px[i + 2] - fondo[2]);
+            // La pequeña diferencia entre fondo blanco y gris no cuenta como prenda.
+            if (px[i + 3] < 60 || diferencia < 100) continue;
+            izquierda = Math.min(izquierda, x);
+            derecha = Math.max(derecha, x);
+            arriba = Math.min(arriba, y);
+            abajo = Math.max(abajo, y);
+          }
+        }
+        if (derecha <= izquierda || abajo <= arriba) return;
+        const margen = Math.max(3, Math.round(Math.min(ancho, alto) * 0.015));
+        const x1 = Math.max(0, Math.floor((izquierda - margen) / escala));
+        const y1 = Math.max(0, Math.floor((arriba - margen) / escala));
+        const x2 = Math.min(original.naturalWidth, Math.ceil((derecha + margen + 1) / escala));
+        const y2 = Math.min(original.naturalHeight, Math.ceil((abajo + margen + 1) / escala));
+        const recorte = document.createElement("canvas");
+        recorte.width = x2 - x1;
+        recorte.height = y2 - y1;
+        const salida = recorte.getContext("2d");
+        if (!salida || recorte.width <= 0 || recorte.height <= 0) return;
+        salida.drawImage(original, x1, y1, recorte.width, recorte.height, 0, 0, recorte.width, recorte.height);
+        if (!cancelado) setImagenFinal(recorte.toDataURL("image/webp", 0.92));
+      } catch {
+        // Si un navegador no permite el recorte, usar imagen original.
+        if (!cancelado) setImagenFinal(src);
+      }
+    };
+    original.src = src;
+    return () => { cancelado = true; };
+  }, [src]);
+
+  return <img src={imagenFinal} alt={alt} className={className} />;
 }
 
 export type SeleccionArbitro = { indiceCamiseta: number; indiceMedias: number; manga: Manga };
@@ -84,11 +150,12 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
         <div className={compacto ? "flex h-52 min-h-0 items-center justify-center gap-1 overflow-hidden" : "flex h-72 items-center justify-center gap-1 sm:h-80"}>
           <Flechas nombre="camiseta arbitral"
             anterior={() => moverCamiseta(-1)} siguiente={() => moverCamiseta(1)} >
-            <img key={camiseta.key + manga} src={`${base}${camiseta.key}-${manga}.webp`}
+            <ImagenArbitroCentrada key={camiseta.key + manga}
+              src={`${base}${camiseta.key}-${manga}.webp`}
               alt={`Camiseta arbitral ${camiseta.titulo}, manga ${manga}`}
               className={compacto
-                ? "block h-[188px] w-auto max-w-full object-contain"
-                : "h-full w-full object-contain"} />
+                ? "mx-auto block h-[188px] max-h-full w-auto max-w-full object-contain"
+                : "mx-auto block h-full w-auto max-w-full object-contain"} />
           </Flechas>
         </div>
         
@@ -97,11 +164,11 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
           : "grid h-52 grid-cols-[40px_minmax(0,1fr)_40px] items-center sm:h-60"}>
           <div />
           <div className="flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
-            <img
+            <ImagenArbitroCentrada
               src={`${base}pantalon.webp`}
               alt="Pantalón negro arbitral"
               className={compacto
-                ? "mx-auto block h-[144px] max-h-full w-auto max-w-full object-contain"
+                ? "mx-auto block h-[132px] max-h-full w-auto max-w-full object-contain"
                 : "mx-auto block h-full max-h-full w-auto max-w-full object-contain"}
             />
           </div>
@@ -111,11 +178,12 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
         <div className={compacto ? "flex h-44 min-h-0 items-center justify-center gap-1 overflow-hidden" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
           <Flechas nombre="medias arbitrales"
             anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
-            <img key={medias.key} src={`${base}${medias.key}-medias.webp`}
+            <ImagenArbitroCentrada key={medias.key}
+              src={`${base}${medias.key}-medias.webp`}
               alt={`Medias arbitrales ${medias.titulo}`}
               className={compacto
-                ? "mx-auto block h-[156px] w-auto max-w-full object-contain"
-                : "h-full w-full object-contain"} />
+                ? "mx-auto block h-[156px] max-h-full w-auto max-w-full object-contain"
+                : "mx-auto block h-full w-auto max-w-full object-contain"} />
           </Flechas>
         </div>
       </div>
