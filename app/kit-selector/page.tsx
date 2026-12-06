@@ -215,6 +215,14 @@ function ImagenPrendaKit({
         fin = limitePantalon - 0.008;
       } else if (nombre === "Medias") inicio = limitePantalon + 0.008;
 
+      // La cintura naranja empieza antes que en los otros tres porteros.
+      // Recortar únicamente ese pantalón sin incluir camiseta ni medias.
+      if (equipo === "atletico-de-madrid" &&
+          nombreArchivo === "portero-cuarta" && nombre === "Pantalón") {
+        inicio = 0.423;
+        fin = 0.645;
+      }
+
       // Única imagen excepcional: la alternativa del Betis contiene
       // solamente las medias, sin camiseta ni pantalón.
       if (equipo === "real-betis" && nombreArchivo === "alternativa" && nombre === "Medias") {
@@ -326,17 +334,6 @@ function KitPartesSelector({
     });
   };
 
-  // Destacar las nuevas equipaciones en la vista integrada de Valoraciones.
-  // El orden original de opciones se conserva para no alterar índices guardados.
-  const nuevaVariante = equipo === "real-betis" && grupo === "field"
-    ? "alternativa-2"
-    : equipo === "atletico-de-madrid" && grupo === "goalkeeper"
-      ? "cuarta"
-      : null;
-  const variantesVisibles = compacto && nuevaVariante && variantes.includes(nuevaVariante)
-    ? [nuevaVariante, ...variantes.filter((variante) => variante !== nuevaVariante)]
-    : variantes;
-
   return (
     <div className={compacto ? "mt-3" : "mt-6"}>
       <h3 className="mb-3 text-center text-sm font-black uppercase tracking-[0.18em] text-slate-200">
@@ -346,14 +343,12 @@ function KitPartesSelector({
         Cambia por separado camiseta, pantalón y medias con las flechas.
       </p>
       <div className="mb-4 flex flex-wrap justify-center gap-2">
-        {variantesVisibles.map((variante) => (
+        {variantes.map((variante) => (
           <button
             key={variante}
             type="button"
             onClick={() => conjuntoCompleto(variante)}
-            className={compacto && variante === nuevaVariante
-              ? "rounded-lg border border-emerald-400/70 bg-emerald-500/25 px-2.5 py-1.5 text-xs font-black text-white transition hover:bg-emerald-600"
-              : "rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600"}
+            className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600"
             title="Aplicar esta equipación completa"
           >
             {variantNames[variante] ?? variante}
