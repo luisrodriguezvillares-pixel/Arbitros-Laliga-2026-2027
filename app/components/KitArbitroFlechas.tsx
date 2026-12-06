@@ -90,17 +90,20 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
           </Flechas>
         </div>
         
-        <div className={compacto ? "flex h-28 items-center justify-center" : "flex h-52 items-center justify-center sm:h-60"}>
-          <div className="w-10 shrink-0" />
-          <div className="flex h-full min-w-0 flex-1 items-center justify-center">
-            <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
-              className={compacto
-                ? "relative -translate-x-[17px] h-full w-full object-contain"
-                : "h-full w-full object-contain"} />
+        <div className={compacto
+          ? "grid h-28 grid-cols-[40px_minmax(0,1fr)_40px] items-center"
+          : "grid h-52 grid-cols-[40px_minmax(0,1fr)_40px] items-center sm:h-60"}>
+          <div />
+          <div className="flex h-full min-w-0 items-center justify-center">
+            <img
+              src={`${base}pantalon.webp`}
+              alt="Pantalón negro arbitral"
+              className="mx-auto block h-full max-w-full object-contain object-center"
+            />
           </div>
-          <div className="w-10 shrink-0" />
+          <div />
         </div>
-        
+
         <div className={compacto ? "flex h-28 items-center justify-center gap-1" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
           <Flechas nombre="medias arbitrales"
             anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
