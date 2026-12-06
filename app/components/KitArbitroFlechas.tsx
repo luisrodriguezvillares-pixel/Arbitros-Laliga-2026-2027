@@ -154,13 +154,13 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               src={`${base}${camiseta.key}-${manga}.webp`}
               alt={`Camiseta arbitral ${camiseta.titulo}, manga ${manga}`}
               className={compacto
-                ? "mx-auto block h-[188px] max-h-full w-auto max-w-full object-contain"
+                ? "mx-auto block h-auto w-auto max-h-[188px] max-w-[190px] object-contain"
                 : "mx-auto block h-full w-auto max-w-full object-contain"} />
           </Flechas>
         </div>
         
         <div className={compacto
-          ? "grid h-[116px] min-h-0 grid-cols-[40px_minmax(0,1fr)_40px] items-center overflow-hidden"
+          ? "grid h-[132px] min-h-0 grid-cols-[40px_minmax(0,1fr)_40px] items-center overflow-hidden"
           : "grid h-52 grid-cols-[40px_minmax(0,1fr)_40px] items-center sm:h-60"}>
           <div />
           <div className="flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
@@ -168,7 +168,7 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               src={`${base}pantalon.webp`}
               alt="Pantalón negro arbitral"
               className={compacto
-                ? "mx-auto block h-[105px] max-h-full w-auto max-w-full object-contain"
+                ? "mx-auto block h-auto w-auto max-h-[120px] max-w-[155px] object-contain"
                 : "mx-auto block h-full max-h-full w-auto max-w-full object-contain scale-[0.78]"}
             />
           </div>
@@ -182,7 +182,7 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               src={`${base}${medias.key}-medias.webp`}
               alt={`Medias arbitrales ${medias.titulo}`}
               className={compacto
-                ? "mx-auto block h-[156px] max-h-full w-auto max-w-full object-contain"
+                ? "mx-auto block h-auto w-auto max-h-[148px] max-w-[120px] object-contain"
                 : "mx-auto block h-full w-auto max-w-full object-contain"} />
           </Flechas>
         </div>
