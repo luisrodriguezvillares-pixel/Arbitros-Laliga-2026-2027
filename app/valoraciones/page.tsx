@@ -930,7 +930,7 @@ valorador_nombre:
         {/* KIT SELECTOR DEL PARTIDO */}
         <section className="mt-8 rounded-[28px] border border-yellow-400/35 bg-slate-950/50 p-3 sm:p-5">
           <iframe title="Kit Selector del partido" key={match?.id}
-            src={`/kit-selector?partido=${encodeURIComponent(match!.id)}&integrado=1`}
+            src={`/kit-selector?partido=${encodeURIComponent(match!.id)}&integrado=1&version=betis-alt2-atleti-portero4`}
             className="w-full rounded-xl border-0 bg-slate-950"
             style={{ height: alturaKit }} />
         </section>
