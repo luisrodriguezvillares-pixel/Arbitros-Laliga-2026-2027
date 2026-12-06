@@ -200,9 +200,13 @@ function ImagenPrendaKit({
     <div className="flex h-full w-full items-center justify-center">
       {recorte ? (
         <img src={recorte} alt={nombre + " " + opcion.nombre}
-          className={nombre === "Pantalón"
-            ? (compacto ? "max-h-[80%] max-w-[56%] object-contain" : "max-h-[85%] max-w-[60%] object-contain")
-            : "max-h-full max-w-full object-contain"} />
+          className={
+            nombre === "Camiseta"
+              ? "block h-[94%] w-[88%] object-contain"
+              : nombre === "Pantalón"
+              ? "block h-[82%] w-[66%] object-contain"
+              : "block h-[92%] w-[70%] object-contain"
+          } />
       ) : (
         <span className="text-xs font-medium text-slate-400">
           {errorImagen ? "Imagen no disponible" : "Cargando prenda…"}
@@ -284,7 +288,7 @@ function KitPartesSelector({
             <div key={prenda.id} className="py-0.5">
               <div className={"flex items-center gap-2 " + (
                 compacto
-                  ? ({camiseta:"h-32", pantalon:"h-[72px]", medias:"h-24"}[prenda.id])
+                  ? ({camiseta:"h-32", pantalon:"h-[88px]", medias:"h-24"}[prenda.id])
                   : prenda.alto
               )}>
                 <button
