@@ -95,7 +95,7 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
           <div className="flex h-full min-w-0 flex-1 items-center justify-center">
             <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
               className={compacto
-                ? "relative -translate-x-2 h-full w-full object-contain"
+                ? "relative -translate-x-[17px] h-full w-full object-contain"
                 : "h-full w-full object-contain"} />
           </div>
           <div className="w-10 shrink-0" />
