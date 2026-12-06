@@ -288,8 +288,14 @@ function ImagenPrendaKit({
                       nombre === "Pantalón" ? "min(106px, 100%)" :
                       "min(130px, 100%)",
             maxHeight: nombre === "Camiseta" ? 120 :
-                       nombre === "Pantalón" ? 63 : 88
-          } : undefined} />
+                       nombre === "Pantalón" ? 63 : 88,
+            // Centrado medido sobre la silueta de la cuarta equipación naranja.
+            transform: equipo === "atletico-de-madrid" &&
+              nombre === "Pantalón" && opcion.imagen.endsWith("/portero-cuarta.webp")
+                ? "translateX(10px)" : undefined
+          } : equipo === "atletico-de-madrid" &&
+                nombre === "Pantalón" && opcion.imagen.endsWith("/portero-cuarta.webp")
+              ? { transform: "translateX(10px)" } : undefined} />
       ) : (
         <span className="text-xs font-medium text-slate-400">
           {errorImagen ? "Imagen no disponible" : "Cargando prenda…"}
