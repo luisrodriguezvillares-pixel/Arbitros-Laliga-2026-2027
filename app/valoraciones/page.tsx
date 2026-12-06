@@ -914,6 +914,32 @@ valorador_nombre:
 
 </section>
 
+        {/* COLOR */}
+        <section className="mb-8 rounded-[28px] border-2 border-indigo-400/40 bg-indigo-950/15 p-6">
+          <label
+            htmlFor="color-valoracion"
+            className="mb-3 block text-lg font-black text-white"
+          >
+            Color
+          </label>
+
+          <select
+            id="color-valoracion"
+            value={colorValoracion}
+            onChange={(e) => setColorValoracion(e.target.value)}
+            className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 font-bold text-white outline-none sm:max-w-xs"
+          >
+            <option value="" disabled>Seleccionar color</option>
+            <option value="amarillo">Amarillo</option>
+            <option value="azul">Azul</option>
+            <option value="negro">Negro</option>
+            <option value="rojo">Rojo</option>
+            <option value="turquesa">Turquesa</option>
+          </select>
+        </section>
+
+        
+
         {/* CRITERIOS */}
         <section className="mt-10">
           <div>
@@ -927,49 +953,6 @@ valorador_nombre:
           </div>
 
           <div className="mt-6 grid gap-6">
-
-  {/* CONTROL Y COLOCACIÓN */}
-<div className="rounded-[28px] border-2 border-sky-400/40 bg-sky-950/15 p-6">
-  <h3 className="text-lg font-black text-blue-300">
-    Control y colocación
-  </h3>
-
-  {[
-    ["Control", "control"],
-    ["Colocación", "colocacion"],
-  ].map(([label, key]) => (
-    <div key={key} className="mt-5">
-      <p className="mb-3 font-black text-white">{label}</p>
-
-      <div className="overflow-x-auto pb-2">
-        <div className="flex min-w-max gap-2">
-          {[-0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5].map(
-            (valor) => (
-              <button
-                key={valor}
-                type="button"
-                onClick={() =>
-                  setCriterios((actual) => ({
-                    ...actual,
-                    [key]: valor,
-                  }))
-                }
-                className={`min-w-[64px] rounded-xl border px-3 py-3 text-sm font-black transition ${
-                  (criterios[key] ?? 0) === valor
-                    ? "border-blue-400 bg-blue-600 text-white"
-                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
-                }`}
-              >
-                {valor > 0 ? "+" : ""}
-                {valor === 0 ? "0" : valor.toFixed(1).replace(".", ",")}
-              </button>
-            )
-          )}
-        </div>
-      </div>
-    </div>
-  ))}
-</div>
 
   {/* TARJETAS */}
 <div className="rounded-[28px] border-2 border-yellow-400/35 bg-yellow-950/15 p-6">
@@ -1050,39 +1033,6 @@ valorador_nombre:
   </div>
 </div>
 
-  {/* PENALTIS */}
-<div className="rounded-[28px] border-2 border-orange-400/40 bg-orange-950/15 p-6">
-  <h3 className="text-lg font-black text-orange-300">
-    Penaltis
-  </h3>
-
-  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-    {[
-  ["penalti_correcto", "Penalti bien señalado"],
-  ["penalti_incorrecto", "Penalti mal señalado / no señalado"],
-].map(([key, label]) => (
-      <div
-        key={key}
-        className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 p-4"
-      >
-        <span className="font-bold">{label}</span>
-
-        <ContadorCompacto
-          valor={criterios[key] ?? 0}
-          etiqueta={label}
-          alCambiar={(nuevo) =>
-            setCriterios((actual) => ({
-              ...actual,
-              [key]: nuevo,
-            }))
-          }
-        />
-      </div>
-    ))}
-  </div>
-</div>
-
-  
   {/* FALTAS Y VENTAJA */}
 <div className="rounded-[28px] border-2 border-cyan-400/45 bg-cyan-950/15 p-6">
   <h3 className="text-lg font-black text-cyan-300">
@@ -1192,6 +1142,39 @@ valorador_nombre:
     </div>
   </div>
 
+  {/* PENALTIS */}
+<div className="rounded-[28px] border-2 border-orange-400/40 bg-orange-950/15 p-6">
+  <h3 className="text-lg font-black text-orange-300">
+    Penaltis
+  </h3>
+
+  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+    {[
+  ["penalti_correcto", "Penalti bien señalado"],
+  ["penalti_incorrecto", "Penalti mal señalado / no señalado"],
+].map(([key, label]) => (
+      <div
+        key={key}
+        className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 p-4"
+      >
+        <span className="font-bold">{label}</span>
+
+        <ContadorCompacto
+          valor={criterios[key] ?? 0}
+          etiqueta={label}
+          alCambiar={(nuevo) =>
+            setCriterios((actual) => ({
+              ...actual,
+              [key]: nuevo,
+            }))
+          }
+        />
+      </div>
+    ))}
+  </div>
+</div>
+
+  
   {/* TIEMPO AÑADIDO */}
   <div className="rounded-[28px] border-2 border-violet-400/40 bg-violet-950/15 p-6">
     <h3 className="text-lg font-black text-purple-300">
@@ -1227,32 +1210,6 @@ valorador_nombre:
 </div>
         </section>
 
-
-        {/* COLOR */}
-        <section className="mb-8 rounded-[28px] border-2 border-indigo-400/40 bg-indigo-950/15 p-6">
-          <label
-            htmlFor="color-valoracion"
-            className="mb-3 block text-lg font-black text-white"
-          >
-            Color
-          </label>
-
-          <select
-            id="color-valoracion"
-            value={colorValoracion}
-            onChange={(e) => setColorValoracion(e.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-900 px-4 py-3 font-bold text-white outline-none sm:max-w-xs"
-          >
-            <option value="" disabled>Seleccionar color</option>
-            <option value="amarillo">Amarillo</option>
-            <option value="azul">Azul</option>
-            <option value="negro">Negro</option>
-            <option value="rojo">Rojo</option>
-            <option value="turquesa">Turquesa</option>
-          </select>
-        </section>
-
-        
 
         {/* DECISIONES CLAVE */}
         <section className="mt-10 rounded-[28px] border-2 border-amber-400/40 bg-amber-950/15 p-6">
@@ -1442,6 +1399,53 @@ valorador_nombre:
 </div>
         </section>
       
+        <section className="mt-8">
+  {/* CONTROL Y COLOCACIÓN */}
+<div className="rounded-[28px] border-2 border-sky-400/40 bg-sky-950/15 p-6">
+  <h3 className="text-lg font-black text-blue-300">
+    Control y colocación
+  </h3>
+
+  {[
+    ["Control", "control"],
+    ["Colocación", "colocacion"],
+  ].map(([label, key]) => (
+    <div key={key} className="mt-5">
+      <p className="mb-3 font-black text-white">{label}</p>
+
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-max gap-2">
+          {[-0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5].map(
+            (valor) => (
+              <button
+                key={valor}
+                type="button"
+                onClick={() =>
+                  setCriterios((actual) => ({
+                    ...actual,
+                    [key]: valor,
+                  }))
+                }
+                className={`min-w-[64px] rounded-xl border px-3 py-3 text-sm font-black transition ${
+                  (criterios[key] ?? 0) === valor
+                    ? "border-blue-400 bg-blue-600 text-white"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                }`}
+              >
+                {valor > 0 ? "+" : ""}
+                {valor === 0 ? "0" : valor.toFixed(1).replace(".", ",")}
+              </button>
+            )
+          )}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+
+        </section>
+
 {/* COMENTARIO GENERAL DEL ARBITRAJE */}
         <section className="mb-8 rounded-[28px] border-2 border-blue-400/40 bg-blue-950/15 p-6">
           <label
