@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import KitArbitroFlechas from "../components/KitArbitroFlechas";
+import KitArbitroFlechas, { type SeleccionArbitro } from "../components/KitArbitroFlechas";
+import { supabase } from "../../lib/supabase";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { matches } from "../data/matches";
@@ -212,16 +213,22 @@ function ImagenPrendaKit({
 }
 
 function KitPartesSelector({
-  equipo, grupo, titulo, variantes
+  equipo, grupo, titulo, variantes, inicial, onChange
 }: {
   equipo: string | undefined;
   grupo: GrupoKit;
   titulo: string;
   variantes: string[];
+  inicial?: Record<PrendaKit, number>;
+  onChange?: (seleccion: Record<PrendaKit, number>) => void;
 }) {
-  const [indices, setIndices] = useState<Record<PrendaKit, number>>({
-    camiseta: 0, pantalon: 0, medias: 0
-  });
+  const [indices, setIndices] = useState<Record<PrendaKit, number>>(
+    inicial ?? { camiseta: 0, pantalon: 0, medias: 0 }
+  );
+  const actualizar = (seleccion: Record<PrendaKit, number>) => {
+    setIndices(seleccion);
+    onChange?.(seleccion);
+  };
   const opciones = useMemo(() => ({
     camiseta: opcionesPrendaKit(equipo, grupo, "camiseta", variantes),
     pantalon: opcionesPrendaKit(equipo, grupo, "pantalon", variantes),
@@ -232,13 +239,13 @@ function KitPartesSelector({
   const mover = (prenda: PrendaKit, delta: number) => {
     const total = opciones[prenda].length;
     if (!total) return;
-    setIndices((anterior) => ({
-      ...anterior,
-      [prenda]: ((anterior[prenda] + delta) % total + total) % total
-    }));
+    actualizar({
+      ...indices,
+      [prenda]: ((indices[prenda] + delta) % total + total) % total
+    });
   };
   const conjuntoCompleto = (variante: string) => {
-    setIndices({
+    actualizar({
       camiseta: Math.max(0, opciones.camiseta.findIndex((opcion) => opcion.variante === variante)),
       pantalon: Math.max(0, opciones.pantalon.findIndex((opcion) => opcion.variante === variante)),
       medias: Math.max(0, opciones.medias.findIndex((opcion) => opcion.variante === variante)),
@@ -304,6 +311,71 @@ function KitPartesSelector({
 function KitSelectorContent() {
   const searchParams = useSearchParams();
   const matchId = searchParams.get("partido");
+  // EQUIPACIONES INTEGRADAS CON GUARDADO
+  const integrado = searchParams.get("integrado") === "1";
+  type PrendasElegidas = Record<PrendaKit, number>;
+  const [equiposElegidos, setEquiposElegidos] = useState<Record<string, PrendasElegidas>>({});
+  const [arbitroElegido, setArbitroElegido] = useState<SeleccionArbitro>({ indiceCamiseta: 0, indiceMedias: 0, manga: "corta" });
+  const [version, setVersion] = useState(0);
+  const [confirmado, setConfirmado] = useState(false);
+  const [editando, setEditando] = useState(false);
+  const [cargando, setCargando] = useState(false);
+  const [guardando, setGuardando] = useState(false);
+  const [mensaje, setMensaje] = useState("");
+  useEffect(() => {
+    if (!integrado || !matchId) return;
+    let cancelado = false;
+    setCargando(true);
+    setConfirmado(false);
+    setEditando(false);
+    setMensaje("");
+    supabase.from("equipaciones_partido").select("seleccion").eq("match_id", matchId).maybeSingle()
+      .then(({ data, error }) => {
+        if (cancelado) return;
+        if (error) setMensaje("No se pudo consultar Supabase: " + error.message);
+        else if (data?.seleccion) {
+          const elegidas = data.seleccion as {
+            equipos?: Record<string, PrendasElegidas>;
+            arbitro?: SeleccionArbitro;
+          };
+          setEquiposElegidos(elegidas.equipos ?? {});
+          setArbitroElegido(elegidas.arbitro ?? { indiceCamiseta: 0, indiceMedias: 0, manga: "corta" });
+          setConfirmado(true);
+        }
+        setVersion(v => v + 1);
+        setCargando(false);
+      });
+    return () => { cancelado = true; };
+  }, [integrado, matchId]);
+
+  useEffect(() => {
+    if (!integrado || !matchId) return;
+    const publicarAltura = () => window.parent.postMessage({
+      tipo: "altura-kit-selector", partido: matchId,
+      altura: document.documentElement.scrollHeight
+    }, window.location.origin);
+    const observador = new ResizeObserver(publicarAltura);
+    observador.observe(document.body);
+    publicarAltura();
+    return () => observador.disconnect();
+  }, [integrado, matchId]);
+
+  async function guardarEquipaciones() {
+    if (!matchId || guardando || cargando) return;
+    setGuardando(true);
+    setMensaje("");
+    const { error } = await supabase.from("equipaciones_partido").upsert({
+      match_id: matchId,
+      seleccion: { equipos: equiposElegidos, arbitro: arbitroElegido },
+      updated_at: new Date().toISOString()
+    }, { onConflict: "match_id" });
+    setGuardando(false);
+    if (error) { setMensaje("Error al guardar: " + error.message); return; }
+    setConfirmado(true);
+    setEditando(false);
+    setMensaje("Equipaciones guardadas correctamente ✓");
+  }
+
 
   const match = matches.find((item) => item.id === matchId);
 
@@ -364,31 +436,31 @@ function KitSelectorContent() {
 
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
+    <main className={`relative overflow-hidden bg-slate-950 text-white ${integrado ? "min-h-0" : "min-h-screen"}`}>
       {/* ESTADIO */}
       {homeTeam?.stadiumImage && (
         <img
           src={homeTeam.stadiumImage}
           alt={homeTeam.stadium}
-          className="fixed inset-0 h-full w-full object-cover"
+          className={integrado ? "hidden" : "fixed inset-0 h-full w-full object-cover"}
         />
       )}
 
-      <div className="fixed inset-0 bg-slate-950/65" />
-      <div className="fixed inset-0 bg-gradient-to-b from-slate-950/10 via-transparent to-slate-950/70" />
+      <div className={integrado ? "hidden" : "fixed inset-0 bg-slate-950/65"} />
+      <div className={integrado ? "hidden" : "fixed inset-0 bg-gradient-to-b from-slate-950/10 via-transparent to-slate-950/70"} />
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-5 py-10 sm:px-8">
+      <div className={integrado ? "relative z-10 mx-auto max-w-[1600px] px-2 py-4" : "relative z-10 mx-auto max-w-[1600px] px-5 py-10 sm:px-8"}>
         {/* VOLVER */}
         <Link
           href={`/partidos/${match.id}`}
-          className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-2xl font-black text-white shadow-lg backdrop-blur-md transition hover:-translate-x-1 hover:bg-white/15"
+          className={`${integrado ? "hidden" : "inline-flex"} mb-6 h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-2xl font-black text-white shadow-lg backdrop-blur-md transition hover:-translate-x-1 hover:bg-white/15`}
           aria-label="Volver al partido"
         >
           ←
         </Link>
 
         {/* CABECERA */}
-        <header>
+        <header className={integrado ? "hidden" : ""}>
           <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-300">
             Kit Selector · Jornada {match.matchday}
           </p>
@@ -411,8 +483,28 @@ function KitSelectorContent() {
           </div>
         </header>
 
+        {integrado && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-yellow-400/30 bg-yellow-500/10 p-4">
+            <div>
+              <h2 className="text-lg font-black">Kit Selector del partido</h2>
+              <p className="text-xs text-slate-300">{confirmado && !editando ? "Equipaciones confirmadas" : "Selecciona jugadores, porteros y árbitro"}</p>
+            </div>
+            {confirmado && !editando ? (
+              <button type="button" className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white" onClick={() => setEditando(true)}>
+                Editar equipaciones
+              </button>
+            ) : (
+              <button type="button" className="rounded-lg bg-yellow-300 px-3 py-2 text-sm font-bold text-slate-950 disabled:opacity-40"
+                onClick={guardarEquipaciones} disabled={guardando || cargando}>
+                {guardando ? "Guardando…" : "Guardar equipaciones"}
+              </button>
+            )}
+            {mensaje && <p role="status" className="w-full text-xs text-amber-200">{mensaje}</p>}
+          </div>
+        )}
         {/* 3 COLUMNAS */}
-        <section className="mt-10 grid gap-5 xl:grid-cols-[1fr_1fr_1fr]">
+        <fieldset disabled={integrado && (cargando || (confirmado && !editando))} className="min-w-0 border-0 p-0">
+        <section className={`${integrado ? "mt-2" : "mt-10"} grid gap-5 xl:grid-cols-[1fr_1fr_1fr]`}>
           {/* ================= LOCAL ================= */}
           <article className="rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-4">
@@ -437,8 +529,8 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            <KitPartesSelector key={homeTeam?.slug + "-jugadores"} equipo={homeTeam?.slug} grupo="field" titulo="Jugadores" variantes={homeVariants} />
-            <KitPartesSelector key={homeTeam?.slug + "-porteros"} equipo={homeTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={homeGoalkeeperVariants} />
+            <KitPartesSelector key={homeTeam?.slug + "-jugadores-" + version} equipo={homeTeam?.slug} grupo="field" titulo="Jugadores" variantes={homeVariants} inicial={equiposElegidos["local-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-jugadores": x}))} />
+            <KitPartesSelector key={homeTeam?.slug + "-porteros-" + version} equipo={homeTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={homeGoalkeeperVariants} inicial={equiposElegidos["local-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-porteros": x}))} />
           </article>
 
           {/* ================= ÁRBITRO ================= */}
@@ -448,7 +540,7 @@ function KitSelectorContent() {
               <h2 className="mt-2 text-3xl font-black">Árbitro</h2>
               <p className="mt-2 text-sm text-slate-300">{match.refereeId ?? "Pendiente de designación"}</p>
             </div>
-            <KitArbitroFlechas />
+            <KitArbitroFlechas key={"arbitro-" + version} inicial={arbitroElegido} onChange={setArbitroElegido} />
           </article>
 
           {/* ================= VISITANTE ================= */}
@@ -475,10 +567,11 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            <KitPartesSelector key={awayTeam?.slug + "-jugadores"} equipo={awayTeam?.slug} grupo="field" titulo="Jugadores" variantes={awayVariants} />
-            <KitPartesSelector key={awayTeam?.slug + "-porteros"} equipo={awayTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={awayGoalkeeperVariants} />
+            <KitPartesSelector key={awayTeam?.slug + "-jugadores-" + version} equipo={awayTeam?.slug} grupo="field" titulo="Jugadores" variantes={awayVariants} inicial={equiposElegidos["visitante-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-jugadores": x}))} />
+            <KitPartesSelector key={awayTeam?.slug + "-porteros-" + version} equipo={awayTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={awayGoalkeeperVariants} inicial={equiposElegidos["visitante-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-porteros": x}))} />
           </article>
         </section>
+        </fieldset>
       </div>
     </main>
   );

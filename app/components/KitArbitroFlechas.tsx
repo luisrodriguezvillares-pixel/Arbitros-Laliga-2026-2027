@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode, type Dispatch, type SetStateAction } from "react";
+import { useState, type ReactNode } from "react";
 
 type Color = "amarilla" | "roja" | "negra" | "turquesa" | "azul";
 type Manga = "corta" | "larga";
@@ -35,20 +35,26 @@ function Flechas({
   );
 }
 
-export default function KitArbitroFlechas() {
-  const [indiceCamiseta, setIndiceCamiseta] = useState(0);
-  const [indiceMedias, setIndiceMedias] = useState(0);
-  const [manga, setManga] = useState<Manga>("corta");
+export type SeleccionArbitro = { indiceCamiseta: number; indiceMedias: number; manga: Manga };
+export default function KitArbitroFlechas({ inicial, onChange }: {
+  inicial?: SeleccionArbitro;
+  onChange?: (seleccion: SeleccionArbitro) => void;
+} = {}) {
+  const [indiceCamiseta, setIndiceCamiseta] = useState(inicial?.indiceCamiseta ?? 0);
+  const [indiceMedias, setIndiceMedias] = useState(inicial?.indiceMedias ?? 0);
+  const [manga, setManga] = useState<Manga>(inicial?.manga ?? "corta");
   const camiseta = colores[indiceCamiseta];
   const medias = colores[indiceMedias];
 
-  const rotar = (actualizar: Dispatch<SetStateAction<number>>, delta: number) =>
-    actualizar((n) => (n + delta + colores.length) % colores.length);
-
-  // Las flechas cambian únicamente el color.
-  // El tipo de manga se mantiene hasta que el usuario lo cambie.
+  const rotar = (n: number, delta: number) => (n + delta + colores.length) % colores.length;
+  const actualizar = (camiseta: number, medias: number, tipo: Manga) => {
+    setIndiceCamiseta(camiseta);
+    setIndiceMedias(medias);
+    setManga(tipo);
+    onChange?.({ indiceCamiseta: camiseta, indiceMedias: medias, manga: tipo });
+  };
   const moverCamiseta = (delta: number) => {
-    rotar(setIndiceCamiseta, delta);
+    actualizar(rotar(indiceCamiseta, delta), indiceMedias, manga);
   };
 
   return (
@@ -58,14 +64,14 @@ export default function KitArbitroFlechas() {
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {colores.map((c, i) => (
-          <button key={c.key} type="button" onClick={() => {setIndiceCamiseta(i); setIndiceMedias(i);}}
+          <button key={c.key} type="button" onClick={() => actualizar(i, i, manga)}
             className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${i === indiceCamiseta ? "border-yellow-300 bg-yellow-300 text-slate-950" : "border-white/25 bg-white/10 text-white hover:bg-white/20"}`}
           >{c.titulo}</button>
         ))}
       </div>
       <div className="flex justify-center gap-2" role="group" aria-label="Tipo de manga del árbitro">
         {(["corta", "larga"] as const).map((tipo) => (
-          <button key={tipo} type="button" onClick={() => setManga(tipo)}
+          <button key={tipo} type="button" onClick={() => actualizar(indiceCamiseta, indiceMedias, tipo)}
             aria-pressed={manga === tipo}
             className={`rounded-lg px-4 py-2 text-sm font-bold transition ${manga === tipo ? "bg-yellow-300 text-slate-950" : "border border-white/25 bg-white/10 text-white hover:bg-white/20"}`}
           >Manga {tipo}</button>
@@ -90,7 +96,7 @@ export default function KitArbitroFlechas() {
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Medias · {medias.titulo}</p>
         <div className="flex h-48 items-center justify-center gap-1 sm:h-52">
           <Flechas nombre="medias arbitrales"
-            anterior={() => rotar(setIndiceMedias, -1)} siguiente={() => rotar(setIndiceMedias, 1)} >
+            anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
             <img key={medias.key} src={`${base}${medias.key}-medias.webp`}
               alt={`Medias arbitrales ${medias.titulo}`}
               className="h-full w-full object-contain" />

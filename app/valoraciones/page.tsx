@@ -99,6 +99,19 @@ function ContadorCompacto({
 function ValoracionesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const [alturaKit, setAlturaKit] = useState(1850);
+  useEffect(() => {
+    const recibir = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const dato = event.data;
+      if (dato?.tipo !== "altura-kit-selector" || dato.partido !== searchParams.get("partido")) return;
+      if (typeof dato.altura === "number" && Number.isFinite(dato.altura)) {
+        setAlturaKit(Math.max(600, Math.min(8500, dato.altura + 20)));
+      }
+    };
+    window.addEventListener("message", recibir);
+    return () => window.removeEventListener("message", recibir);
+  }, [searchParams]);
 
 const [perfil, setPerfil] = useState<Perfil | null>(null);
 const [sesionComprobada, setSesionComprobada] = useState(false);
@@ -913,6 +926,14 @@ valorador_nombre:
   </article>
 
 </section>
+
+        {/* KIT SELECTOR DEL PARTIDO */}
+        <section className="mt-8 rounded-[28px] border border-yellow-400/35 bg-slate-950/50 p-3 sm:p-5">
+          <iframe title="Kit Selector del partido" key={match?.id}
+            src={`/kit-selector?partido=${encodeURIComponent(match!.id)}&integrado=1`}
+            className="w-full rounded-xl border-0 bg-slate-950"
+            style={{ height: alturaKit }} />
+        </section>
 
         {/* COLOR */}
         <section className="mb-8 rounded-[28px] border-2 border-indigo-400/40 bg-indigo-950/15 p-6">
