@@ -66,7 +66,7 @@ type OpcionKit = {
 
 const prendasKit: { id: PrendaKit; nombre: string; alto: string; arriba: number; abajo: number }[] = [
   { id: "camiseta", nombre: "Camiseta", alto: "h-60 sm:h-64", arriba: 0, abajo: 0.455 },
-  { id: "pantalon", nombre: "Pantalón", alto: "h-28 sm:h-32", arriba: 0.445, abajo: 0.71 },
+  { id: "pantalon", nombre: "Pantalón", alto: "h-36 sm:h-40", arriba: 0.445, abajo: 0.71 },
   { id: "medias", nombre: "Medias", alto: "h-36 sm:h-40", arriba: 0.695, abajo: 1 },
 ];
 
@@ -204,9 +204,7 @@ function ImagenPrendaKit({
             nombre === "Camiseta"
               ? "block h-[94%] w-[88%] object-contain"
               : nombre === "Pantalón"
-              ? (compacto
-                  ? "block h-[92%] w-[68%] object-contain"
-                  : "block h-[96%] w-[78%] object-contain")
+              ? "block h-full w-[92%] object-contain"
               : "block h-[92%] w-[70%] object-contain"
           } />
       ) : (
@@ -290,7 +288,7 @@ function KitPartesSelector({
             <div key={prenda.id} className="py-0.5">
               <div className={"flex items-center gap-2 " + (
                 compacto
-                  ? ({camiseta:"h-32", pantalon:"h-[88px]", medias:"h-24"}[prenda.id])
+                  ? ({camiseta:"h-32", pantalon:"h-28", medias:"h-24"}[prenda.id])
                   : prenda.alto
               )}>
                 <button

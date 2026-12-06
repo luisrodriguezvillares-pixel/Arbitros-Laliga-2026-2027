@@ -21,17 +21,17 @@ function Flechas({
   anterior: () => void; siguiente: () => void; nombre: string; children: ReactNode; disabled?: boolean;
 }) {
   return (
-    <>
+    <div className="grid h-full w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center">
       <button type="button" onClick={anterior} disabled={disabled}
         aria-label={`Anterior ${nombre}`}
         className="z-10 flex h-11 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-3xl font-bold text-slate-800 shadow-sm transition hover:bg-yellow-100 disabled:opacity-30"
       >‹</button>
-      <div className="flex h-full min-w-0 flex-1 items-center justify-center">{children}</div>
+      <div className="flex h-full min-w-0 items-center justify-center overflow-hidden">{children}</div>
       <button type="button" onClick={siguiente} disabled={disabled}
         aria-label={`Siguiente ${nombre}`}
         className="z-10 flex h-11 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-3xl font-bold text-slate-800 shadow-sm transition hover:bg-yellow-100 disabled:opacity-30"
       >›</button>
-    </>
+    </div>
   );
 }
 
@@ -101,8 +101,8 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
               src={`${base}pantalon.webp`}
               alt="Pantalón negro arbitral"
               className={compacto
-                ? "relative -translate-x-[9px] mx-auto block h-[144px] w-auto max-w-full object-contain"
-                : "relative -translate-x-[9px] mx-auto block h-full max-w-full object-contain object-center"}
+                ? "mx-auto block h-[144px] max-h-full w-auto max-w-full object-contain"
+                : "mx-auto block h-full max-h-full w-auto max-w-full object-contain"}
             />
           </div>
           <div />
