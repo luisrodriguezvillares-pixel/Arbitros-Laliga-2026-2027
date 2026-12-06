@@ -36,7 +36,8 @@ function Flechas({
 }
 
 export type SeleccionArbitro = { indiceCamiseta: number; indiceMedias: number; manga: Manga };
-export default function KitArbitroFlechas({ inicial, onChange }: {
+export default function KitArbitroFlechas({ inicial, onChange, compacto = false }: {
+  compacto?: boolean;
   inicial?: SeleccionArbitro;
   onChange?: (seleccion: SeleccionArbitro) => void;
 } = {}) {
@@ -58,7 +59,7 @@ export default function KitArbitroFlechas({ inicial, onChange }: {
   };
 
   return (
-    <div className="mt-6 space-y-3">
+    <div className={compacto ? "mt-3 space-y-2" : "mt-6 space-y-3"}>
       <p className="text-center text-xs text-slate-300">
         Las flechas cambian el color manteniendo la manga seleccionada. Las medias son independientes.
       </p>
@@ -80,7 +81,7 @@ export default function KitArbitroFlechas({ inicial, onChange }: {
 
       <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-1 py-3 shadow-2xl">
         <p className="mb-1 text-center text-xs font-bold text-slate-600">Camiseta · {camiseta.titulo} · Manga {manga}</p>
-        <div className="flex h-72 items-center justify-center gap-1 sm:h-80">
+        <div className={compacto ? "flex h-36 items-center justify-center gap-1" : "flex h-72 items-center justify-center gap-1 sm:h-80"}>
           <Flechas nombre="camiseta arbitral"
             anterior={() => moverCamiseta(-1)} siguiente={() => moverCamiseta(1)} >
             <img key={camiseta.key + manga} src={`${base}${camiseta.key}-${manga}.webp`}
@@ -89,12 +90,12 @@ export default function KitArbitroFlechas({ inicial, onChange }: {
           </Flechas>
         </div>
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Pantalón · Negro</p>
-        <div className="flex h-52 items-center justify-center sm:h-60">
+        <div className={compacto ? "flex h-28 items-center justify-center" : "flex h-52 items-center justify-center sm:h-60"}>
           <img src={`${base}pantalon.webp`} alt="Pantalón negro arbitral"
             className="h-full w-full object-contain" />
         </div>
         <p className="mt-3 mb-1 text-center text-xs font-bold text-slate-600">Medias · {medias.titulo}</p>
-        <div className="flex h-48 items-center justify-center gap-1 sm:h-52">
+        <div className={compacto ? "flex h-28 items-center justify-center gap-1" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
           <Flechas nombre="medias arbitrales"
             anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
             <img key={medias.key} src={`${base}${medias.key}-medias.webp`}

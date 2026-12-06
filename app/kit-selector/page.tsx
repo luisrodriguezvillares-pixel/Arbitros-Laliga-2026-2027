@@ -213,12 +213,13 @@ function ImagenPrendaKit({
 }
 
 function KitPartesSelector({
-  equipo, grupo, titulo, variantes, inicial, onChange
+  equipo, grupo, titulo, variantes, inicial, onChange, compacto = false
 }: {
   equipo: string | undefined;
   grupo: GrupoKit;
   titulo: string;
   variantes: string[];
+  compacto?: boolean;
   inicial?: Record<PrendaKit, number>;
   onChange?: (seleccion: Record<PrendaKit, number>) => void;
 }) {
@@ -253,7 +254,7 @@ function KitPartesSelector({
   };
 
   return (
-    <div className="mt-6">
+    <div className={compacto ? "mt-3" : "mt-6"}>
       <h3 className="mb-3 text-center text-sm font-black uppercase tracking-[0.18em] text-slate-200">
         {titulo}
       </h3>
@@ -281,7 +282,11 @@ function KitPartesSelector({
           const seleccionada = lista[activo];
           return (
             <div key={prenda.id} className="py-0.5">
-              <div className={"flex items-center gap-2 " + prenda.alto}>
+              <div className={"flex items-center gap-2 " + (
+                compacto
+                  ? ({camiseta:"h-32", pantalon:"h-20", medias:"h-24"}[prenda.id])
+                  : prenda.alto
+              )}>
                 <button
                   type="button"
                   disabled={lista.length < 2}
@@ -504,9 +509,9 @@ function KitSelectorContent() {
         )}
         {/* 3 COLUMNAS */}
         <fieldset disabled={integrado && (cargando || (confirmado && !editando))} className="min-w-0 border-0 p-0">
-        <section className={`${integrado ? "mt-2" : "mt-10"} grid gap-5 xl:grid-cols-[1fr_1fr_1fr]`}>
+        <section className={`${integrado ? "mt-2 md:grid-cols-3" : "mt-10 xl:grid-cols-[1fr_1fr_1fr]"} grid gap-3`}>
           {/* ================= LOCAL ================= */}
-          <article className="rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md">
+          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-black/35 p-3" : "rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="flex items-center gap-4">
               {homeTeam?.crest && (
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2">
@@ -529,22 +534,22 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            <KitPartesSelector key={homeTeam?.slug + "-jugadores-" + version} equipo={homeTeam?.slug} grupo="field" titulo="Jugadores" variantes={homeVariants} inicial={equiposElegidos["local-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-jugadores": x}))} />
-            <KitPartesSelector key={homeTeam?.slug + "-porteros-" + version} equipo={homeTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={homeGoalkeeperVariants} inicial={equiposElegidos["local-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-porteros": x}))} />
+            <KitPartesSelector compacto={integrado} key={homeTeam?.slug + "-jugadores-" + version} equipo={homeTeam?.slug} grupo="field" titulo="Jugadores" variantes={homeVariants} inicial={equiposElegidos["local-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-jugadores": x}))} />
+            <KitPartesSelector compacto={integrado} key={homeTeam?.slug + "-porteros-" + version} equipo={homeTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={homeGoalkeeperVariants} inicial={equiposElegidos["local-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "local-porteros": x}))} />
           </article>
 
           {/* ================= ÁRBITRO ================= */}
-          <article className="self-start rounded-[32px] border border-yellow-400/30 bg-black/45 p-6 shadow-2xl backdrop-blur-md">
+          <article className={integrado ? "min-w-0 self-start rounded-2xl border border-yellow-400/30 bg-black/45 p-3" : "self-start rounded-[32px] border border-yellow-400/30 bg-black/45 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="text-center">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-yellow-300">Equipo arbitral</p>
               <h2 className="mt-2 text-3xl font-black">Árbitro</h2>
               <p className="mt-2 text-sm text-slate-300">{match.refereeId ?? "Pendiente de designación"}</p>
             </div>
-            <KitArbitroFlechas key={"arbitro-" + version} inicial={arbitroElegido} onChange={setArbitroElegido} />
+            <KitArbitroFlechas compacto={integrado} key={"arbitro-" + version} inicial={arbitroElegido} onChange={setArbitroElegido} />
           </article>
 
           {/* ================= VISITANTE ================= */}
-          <article className="rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md">
+          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-black/35 p-3" : "rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="flex items-center gap-4">
               {awayTeam?.crest && (
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2">
@@ -567,8 +572,8 @@ function KitSelectorContent() {
               </div>
             </div>
 
-            <KitPartesSelector key={awayTeam?.slug + "-jugadores-" + version} equipo={awayTeam?.slug} grupo="field" titulo="Jugadores" variantes={awayVariants} inicial={equiposElegidos["visitante-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-jugadores": x}))} />
-            <KitPartesSelector key={awayTeam?.slug + "-porteros-" + version} equipo={awayTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={awayGoalkeeperVariants} inicial={equiposElegidos["visitante-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-porteros": x}))} />
+            <KitPartesSelector compacto={integrado} key={awayTeam?.slug + "-jugadores-" + version} equipo={awayTeam?.slug} grupo="field" titulo="Jugadores" variantes={awayVariants} inicial={equiposElegidos["visitante-jugadores"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-jugadores": x}))} />
+            <KitPartesSelector compacto={integrado} key={awayTeam?.slug + "-porteros-" + version} equipo={awayTeam?.slug} grupo="goalkeeper" titulo="Portero" variantes={awayGoalkeeperVariants} inicial={equiposElegidos["visitante-porteros"]} onChange={(x) => setEquiposElegidos(prev => ({...prev, "visitante-porteros": x}))} />
           </article>
         </section>
         </fieldset>
