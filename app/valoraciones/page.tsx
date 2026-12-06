@@ -1475,6 +1475,34 @@ valorador_nombre:
           </p>
         </section>
 
+        {/* NOTA FINAL */}
+        <section className="mt-10 rounded-[32px] border-2 border-emerald-400/40 bg-emerald-950/15 p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-300">
+                Resultado
+              </p>
+
+              <h2 className="mt-2 text-3xl font-black">
+                Nota final
+              </h2>
+            </div>
+
+           <p className="text-5xl font-black">
+  {notaEnDirecto} / 10
+</p>
+          </div>
+          <p className="mt-5 text-sm font-bold text-slate-200">
+            Errores graves: {detalleNota.graves} ·
+            Errores leves: {detalleNota.leves} ·
+            Corrección VAR: {detalleNota.correccionVAR ? "Sí" : "No"}
+          </p>
+          <p className="mt-2 text-sm font-bold text-amber-300">
+            Límite resultante: {detalleNota.maximo.toFixed(2)} / 10
+          </p>
+
+        </section>
+
       {/* LEYENDA DE EVALUACIÓN */}
 <section className="mt-10 rounded-[32px] border-2 border-slate-400/40 bg-black/30 p-6">
   <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-300">
@@ -1542,33 +1570,7 @@ valorador_nombre:
 </div>
 </section>
 
-        {/* NOTA FINAL */}
-        <section className="mt-10 rounded-[32px] border-2 border-emerald-400/40 bg-emerald-950/15 p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-300">
-                Resultado
-              </p>
 
-              <h2 className="mt-2 text-3xl font-black">
-                Nota final
-              </h2>
-            </div>
-
-           <p className="text-5xl font-black">
-  {notaEnDirecto} / 10
-</p>
-          </div>
-          <p className="mt-5 text-sm font-bold text-slate-200">
-            Errores graves: {detalleNota.graves} ·
-            Errores leves: {detalleNota.leves} ·
-            Corrección VAR: {detalleNota.correccionVAR ? "Sí" : "No"}
-          </p>
-          <p className="mt-2 text-sm font-bold text-amber-300">
-            Límite resultante: {detalleNota.maximo.toFixed(2)} / 10
-          </p>
-
-        </section>
 
       </div>
     </main>
