@@ -29,7 +29,8 @@ export const kits2027: Kits2027 = {
     "goalkeeper": {
       "local": "/kits-2026-27/atletico-de-madrid/portero-local.webp",
       "visitante": "/kits-2026-27/atletico-de-madrid/portero-visitante.webp",
-      "alternativa": "/kits-2026-27/atletico-de-madrid/portero-alternativa.webp"
+      "alternativa": "/kits-2026-27/atletico-de-madrid/portero-alternativa.webp",
+      "cuarta": "/kits-2026-27/atletico-de-madrid/portero-cuarta.webp"
     }
   },
   "ca-osasuna": {
@@ -192,7 +193,8 @@ export const kits2027: Kits2027 = {
       "local": "/kits-2026-27/real-betis/local.webp",
       "visitante": "/kits-2026-27/real-betis/visitante.webp",
       "visitante-2": "/kits-2026-27/real-betis/visitante.webp",
-      "alternativa": "/kits-2026-27/real-betis/alternativa-completa.webp"
+      "alternativa": "/kits-2026-27/real-betis/alternativa-completa.webp",
+      "alternativa-2": "/kits-2026-27/real-betis/alternativa-completa.webp"
     },
     "goalkeeper": {
       "local": "/kits-2026-27/real-betis/portero-local.webp",

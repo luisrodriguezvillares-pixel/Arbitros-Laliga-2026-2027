@@ -37,6 +37,7 @@ const variantNames: Record<string, string> = {
   visitante: "Visitante",
   "visitante-2": "Visitante 2",
   alternativa: "Alternativa",
+  "alternativa-2": "Alternativa 2",
   cuarta: "Cuarta",
   "local-2": "Local 2",
   quinta: "Quinta",
@@ -93,6 +94,11 @@ function opcionesPrendaKit(
     if (equipo === "real-betis" && grupo === "field" && variante === "visitante-2") {
       if (prenda === "pantalon") imagen = "/kits-2026-27/real-betis/local.webp";
       if (prenda === "medias") imagen = "/kits-2026-27/real-betis/alternativa.webp";
+    }
+    // La tercera del Betis tiene dos opciones de medias (azules o verdes).
+    if (equipo === "real-betis" && grupo === "field" &&
+        variante === "alternativa-2" && prenda === "medias") {
+      imagen = "/kits-2026-27/real-betis/alternativa-2-medias.webp";
     }
     const nombreBase = variantNames[variante] ?? variante;
     // Algunos originales incluyen varios pantalones o medias.
@@ -196,7 +202,9 @@ function ImagenPrendaKit({
       const alto = original.naturalHeight;
       const nombreArchivo = opcion.imagen.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "";
       const [limiteCamiseta, limitePantalon] =
-        limitesKitVerificados[equipo ?? ""]?.[nombreArchivo] ?? [0.444, 0.675];
+        equipo === "atletico-de-madrid" && nombreArchivo === "portero-cuarta"
+          ? [0.438, 0.668]
+          : limitesKitVerificados[equipo ?? ""]?.[nombreArchivo] ?? [0.444, 0.675];
 
       // Evitar restos de las prendas vecinas dejando márgenes de separación.
       let inicio = 0;
@@ -210,6 +218,11 @@ function ImagenPrendaKit({
       // Única imagen excepcional: la alternativa del Betis contiene
       // solamente las medias, sin camiseta ni pantalón.
       if (equipo === "real-betis" && nombreArchivo === "alternativa" && nombre === "Medias") {
+        inicio = 0;
+        fin = 1;
+      }
+      // Este archivo ya contiene únicamente las medias verdes de la tercera.
+      if (equipo === "real-betis" && nombreArchivo === "alternativa-2-medias" && nombre === "Medias") {
         inicio = 0;
         fin = 1;
       }
