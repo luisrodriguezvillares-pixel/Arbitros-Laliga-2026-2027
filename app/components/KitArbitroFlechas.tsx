@@ -81,36 +81,40 @@ export default function KitArbitroFlechas({ inicial, onChange, compacto = false 
 
       <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-1 py-3 shadow-2xl">
         
-        <div className={compacto ? "flex h-36 items-center justify-center gap-1" : "flex h-72 items-center justify-center gap-1 sm:h-80"}>
+        <div className={compacto ? "flex h-36 min-h-0 items-center justify-center gap-1 overflow-hidden" : "flex h-72 items-center justify-center gap-1 sm:h-80"}>
           <Flechas nombre="camiseta arbitral"
             anterior={() => moverCamiseta(-1)} siguiente={() => moverCamiseta(1)} >
             <img key={camiseta.key + manga} src={`${base}${camiseta.key}-${manga}.webp`}
               alt={`Camiseta arbitral ${camiseta.titulo}, manga ${manga}`}
-              className="h-full w-full object-contain" />
+              className={compacto
+                ? "block h-[128px] w-auto max-w-full object-contain"
+                : "h-full w-full object-contain"} />
           </Flechas>
         </div>
         
         <div className={compacto
-          ? "grid h-28 grid-cols-[40px_minmax(0,1fr)_40px] items-center"
+          ? "grid h-28 min-h-0 grid-cols-[40px_minmax(0,1fr)_40px] items-center overflow-hidden"
           : "grid h-52 grid-cols-[40px_minmax(0,1fr)_40px] items-center sm:h-60"}>
           <div />
-          <div className="flex h-full min-w-0 items-center justify-center">
+          <div className="flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
             <img
               src={`${base}pantalon.webp`}
               alt="Pantalón negro arbitral"
-              className="mx-auto block h-full max-w-full object-contain object-center"
+              className={compacto
+                ? "mx-auto block h-[94px] w-auto max-w-full object-contain"
+                : "mx-auto block h-full max-w-full object-contain object-center"}
             />
           </div>
           <div />
         </div>
 
-        <div className={compacto ? "flex h-28 items-center justify-center gap-1" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
+        <div className={compacto ? "flex h-28 min-h-0 items-center justify-center gap-1 overflow-hidden" : "flex h-48 items-center justify-center gap-1 sm:h-52"}>
           <Flechas nombre="medias arbitrales"
             anterior={() => actualizar(indiceCamiseta, rotar(indiceMedias, -1), manga)} siguiente={() => actualizar(indiceCamiseta, rotar(indiceMedias, 1), manga)} >
             <img key={medias.key} src={`${base}${medias.key}-medias.webp`}
               alt={`Medias arbitrales ${medias.titulo}`}
               className={compacto
-                ? "mx-auto h-full w-full object-contain object-center"
+                ? "mx-auto block h-[100px] w-auto max-w-full object-contain"
                 : "h-full w-full object-contain"} />
           </Flechas>
         </div>
