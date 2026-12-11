@@ -179,21 +179,28 @@ export default function MaterialArbitralEditable({
           ? { tarjetas: valor }
           : { lleva_tarjetas: valor };
 
-      const { data, error } = await supabase
+      // Comprobar la actualización real sin exigir una fila de respuesta.
+      // .select().single() puede dar PGRST116 aunque la actualización
+      // se haya ejecutado, o cuando las políticas RLS no devuelven filas.
+      const { error, count } = await supabase
         .from("arbitros")
-        .update(cambios)
-        .eq("id", ficha.id)
-        .select("id,nombre_apellidos,silbato,tarjetas,lleva_tarjetas")
-        .single();
+        .update(cambios, { count: "exact" })
+        .eq("id", ficha.id);
 
-      if (error || !data) {
+      if (error) {
+        throw new Error("Error de Supabase al actualizar: " + error.message);
+      }
+
+      if (count !== 1) {
         throw new Error(
-          error?.message ??
-          "Supabase no ha confirmado la actualización."
+          "No se ha modificado la ficha (0 registros actualizados). " +
+          "Comprueba los permisos UPDATE de Supabase para el administrador " +
+          "y que el árbitro exista. No se ha marcado como guardado."
         );
       }
 
-      const nuevaFicha = data as Ficha;
+      // Solo después de comprobar que se modificó exactamente una fila.
+      const nuevaFicha: Ficha = { ...ficha, ...cambios };
 
       setFicha(nuevaFicha);
       setConfirmado((anterior) => ({
