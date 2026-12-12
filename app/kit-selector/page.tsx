@@ -100,6 +100,12 @@ function opcionesPrendaKit(
         variante === "alternativa-2" && prenda === "medias") {
       imagen = "/kits-2026-27/real-betis/alternativa-2-medias.webp";
     }
+    // Racing: tercera equipación con dos pantalones. La variante 2
+    // conserva camiseta y medias negras, y utiliza solo el pantalón verde.
+    if (equipo === "r-racing-club" && grupo === "field" &&
+        variante === "alternativa-2" && prenda === "pantalon") {
+      imagen = "/kits-2026-27/r-racing-club/alternativa-pantalon-verde.webp";
+    }
     const nombreBase = variantNames[variante] ?? variante;
     // Algunos originales incluyen varios pantalones o medias.
     let partes = 1;
@@ -223,6 +229,12 @@ function ImagenPrendaKit({
       }
       // Este archivo ya contiene únicamente las medias verdes de la tercera.
       if (equipo === "real-betis" && nombreArchivo === "alternativa-2-medias" && nombre === "Medias") {
+        inicio = 0;
+        fin = 1;
+      }
+      // El pantalón verde del Racing es una imagen individual, no un conjunto.
+      if (equipo === "r-racing-club" &&
+          nombreArchivo === "alternativa-pantalon-verde" && nombre === "Pantalón") {
         inicio = 0;
         fin = 1;
       }

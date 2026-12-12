@@ -143,7 +143,8 @@ export const kits2027: Kits2027 = {
       "local": "/kits-2026-27/r-racing-club/local.webp",
       "local-2": "/kits-2026-27/r-racing-club/local-2.webp",
       "visitante": "/kits-2026-27/r-racing-club/visitante.webp",
-      "alternativa": "/kits-2026-27/r-racing-club/alternativa.webp"
+      "alternativa": "/kits-2026-27/r-racing-club/alternativa.webp",
+      "alternativa-2": "/kits-2026-27/r-racing-club/alternativa.webp"
     },
     "goalkeeper": {
       "local": "/kits-2026-27/r-racing-club/portero-local.webp",
