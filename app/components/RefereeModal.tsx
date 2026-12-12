@@ -1,5 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { supabase } from "../../lib/supabase";
+import { matches } from "../data/matches";
+import { referees } from "../data/referees";
+
 type ArbitroDetalle = {
   nombre_apellidos: string;
   lugar_nacimiento: string;
@@ -48,6 +53,61 @@ export default function RefereeModal({
   onClose,
 }: RefereeModalProps) {
   const edad = calcularEdad(arbitro.fecha_nacimiento);
+  const [llevaMunequera, setLlevaMunequera] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    setLlevaMunequera(false);
+
+    async function consultarUltimaMunequera() {
+      const normalizar = (texto: string) => texto.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+      const ficha = referees.find(r =>
+        normalizar(r.name) === normalizar(arbitro.nombre_apellidos));
+      if (!ficha) return;
+
+      // Se buscan tanto las designaciones guardadas en Supabase como
+      // las que todavía figuran en el calendario local.
+      const ids = new Set(
+        matches.filter(m => m.refereeId === ficha.id).map(m => m.id)
+      );
+      const { data: designaciones, error: errorDesignaciones } = await supabase
+        .from("designaciones_arbitrales")
+        .select("match_id")
+        .eq("referee_id", ficha.id);
+      if (cancelado || errorDesignaciones) return;
+      for (const designacion of designaciones ?? []) ids.add(designacion.match_id);
+      if (!ids.size) return;
+
+      // El último registro es el último guardado, no necesariamente
+      // el de la jornada más reciente en el calendario.
+      const { data: registros, error } = await supabase
+        .from("equipaciones_partido")
+        .select("match_id,seleccion,updated_at")
+        .in("match_id", [...ids])
+        .order("updated_at", { ascending: false })
+        .limit(500);
+
+      if (cancelado || error) return;
+      // Pendiente / no estoy seguro no constituye una confirmación nueva.
+      const ultima = (registros ?? []).find(r => {
+        const dato = (r.seleccion as {
+          material?: { munequera?: string }
+        } | null)?.material?.munequera;
+        return ["no", "izquierda", "derecha", "ambas"].includes(dato ?? "");
+      });
+      const dato = (ultima?.seleccion as {
+        material?: { munequera?: string }
+      } | null)?.material?.munequera;
+      if (!cancelado) setLlevaMunequera(
+        dato === "izquierda" || dato === "derecha" || dato === "ambas"
+      );
+    }
+
+    void consultarUltimaMunequera();
+    return () => { cancelado = true; };
+  }, [arbitro.nombre_apellidos]);
 
   return (
     <div
@@ -128,6 +188,10 @@ export default function RefereeModal({
                 titulo="Su silbato"
                 contenido={arbitro.silbato || "-"}
               />
+
+              {llevaMunequera && (
+                <DatoGrande titulo="Muñequera" contenido="Sí" />
+              )}
 
               <DatoGrande
                 titulo="Sus tarjetas"
