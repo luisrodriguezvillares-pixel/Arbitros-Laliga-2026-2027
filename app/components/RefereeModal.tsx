@@ -54,10 +54,12 @@ export default function RefereeModal({
 }: RefereeModalProps) {
   const edad = calcularEdad(arbitro.fecha_nacimiento);
   const [llevaMunequera, setLlevaMunequera] = useState(false);
+  const [errorMunequera, setErrorMunequera] = useState("");
 
   useEffect(() => {
     let cancelado = false;
     setLlevaMunequera(false);
+    setErrorMunequera("");
 
     async function consultarUltimaMunequera() {
       const normalizar = (texto: string) => texto.normalize("NFD")
@@ -78,7 +80,11 @@ export default function RefereeModal({
           .select("match_id,referee_id")
           .eq("referee_id", ficha.id),
       ]);
-      if (cancelado || respuestaMaterial.error) return;
+      if (cancelado) return;
+      if (respuestaMaterial.error) {
+        setErrorMunequera("No se pudo consultar la muñequera: " + respuestaMaterial.error.message);
+        return;
+      }
 
       // Compatibilidad con los registros anteriores, que solo incluían
       // información del kit y no el identificador en seleccion.
@@ -200,6 +206,9 @@ export default function RefereeModal({
 
               {llevaMunequera && (
                 <DatoGrande titulo="Muñequera" contenido="Sí" />
+              )}
+              {errorMunequera && (
+                <p role="status" className="text-sm text-red-600">{errorMunequera}</p>
               )}
 
               <DatoGrande

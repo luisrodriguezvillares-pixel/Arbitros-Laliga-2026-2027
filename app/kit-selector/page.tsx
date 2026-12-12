@@ -506,9 +506,6 @@ function KitSelectorContent() {
   async function guardarEquipaciones() {
     if (!matchId || guardando || cargando) return;
     const nombreArbitro = getRefereeById(refereeId)?.name ?? null;
-    if (nombreArbitro && materialElegido.silbato.estado === "pendiente") {
-      setMensaje("Confirma el silbato o marca No estoy seguro antes de guardar."); return;
-    }
     if (nombreArbitro && materialElegido.silbato.estado === "incorrecto" &&
         !materialElegido.silbato.comentario.trim()) {
       setMensaje("Añade un comentario sobre el silbato incorrecto."); return;
@@ -549,10 +546,30 @@ function KitSelectorContent() {
         updated_at: new Date().toISOString()
       }, { onConflict: "match_id" });
       if (error) throw new Error("Error al guardar equipaciones y material: " + error.message);
+
+      // Verificar la escritura real: mostrar éxito solo si el valor guardado
+      // en Supabase coincide con la muñequera elegida para este partido.
+      const { data: comprobado, error: errorComprobacion } = await supabase
+        .from("equipaciones_partido")
+        .select("seleccion")
+        .eq("match_id", matchId)
+        .maybeSingle();
+      if (errorComprobacion || !comprobado?.seleccion) {
+        throw new Error("El guardado se ha enviado, pero no se ha podido comprobar en Supabase. " +
+          (errorComprobacion?.message ?? "No se puede leer el registro."));
+      }
+      const guardado = comprobado.seleccion as {
+        refereeId?: string | null;
+        material?: { munequera?: string };
+      };
+      if (guardado.material?.munequera !== materialElegido.munequera ||
+          guardado.refereeId !== refereeId) {
+        throw new Error("No coincide el material o el árbitro guardado. No se ha confirmado.");
+      }
       if (modelo) setRecargarSilbato(n => n + 1);
       setConfirmado(true);
       setEditando(false);
-      setMensaje("Equipaciones y material arbitral guardados correctamente ✓");
+      setMensaje("Equipaciones y muñequera guardadas y comprobadas en Supabase ✓");
     } catch (error) {
       setMensaje(error instanceof Error ? error.message : "No se ha podido guardar.");
     } finally { setGuardando(false); }
