@@ -503,6 +503,59 @@ function KitSelectorContent() {
     return () => { cancelado = true; };
   }, [integrado, matchId]);
 
+  async function seleccionarMaterial(nuevo: MaterialPartido) {
+    setMaterialElegido(nuevo);
+    if (!integrado || !matchId) return;
+
+    // Las muñequeras se confirman automáticamente por partido:
+    // no dependen de pulsar «Guardar equipaciones» ni de confirmar el silbato.
+    if (nuevo.munequera === materialElegido.munequera) return;
+    if (cargando || guardando) {
+      setMensaje("El kit todavía se está guardando. Vuelve a seleccionar la muñequera.");
+      return;
+    }
+
+    setGuardando(true);
+    setMensaje("Guardando muñequera…");
+    try {
+      const { data: actual, error: errorLectura } = await supabase
+        .from("equipaciones_partido")
+        .select("seleccion")
+        .eq("match_id", matchId).maybeSingle();
+      if (errorLectura) throw new Error(errorLectura.message);
+
+      const seleccionActual = (actual?.seleccion ?? {}) as Record<string, unknown>;
+      const materialActual = (seleccionActual.material ?? {}) as Record<string, unknown>;
+      const seleccion = {
+        ...seleccionActual,
+        // Respetar cualquier kit ya guardado; los cambios de equipaciones
+        // que todavía se estén editando seguirán usando su botón habitual.
+        refereeId: refereeId ?? seleccionActual.refereeId ?? null,
+        material: {
+          ...materialActual,
+          munequera: nuevo.munequera,
+        },
+      };
+      const { error: errorEscritura } = await supabase
+        .from("equipaciones_partido")
+        .upsert({ match_id: matchId, seleccion, updated_at: new Date().toISOString() },
+          { onConflict: "match_id" });
+      if (errorEscritura) throw new Error(errorEscritura.message);
+      const { data: comprobado, error: errorVerificacion } = await supabase
+        .from("equipaciones_partido")
+        .select("seleccion").eq("match_id", matchId).maybeSingle();
+      if (errorVerificacion ||
+          (comprobado?.seleccion as { material?: { munequera?: string } } | null)
+            ?.material?.munequera !== nuevo.munequera) {
+        throw new Error(errorVerificacion?.message ?? "No se pudo verificar el cambio.");
+      }
+      setMensaje("Muñequera guardada automáticamente ✓");
+    } catch (e) {
+      setMensaje("No se guardó la muñequera: " +
+        (e instanceof Error ? e.message : "Error desconocido"));
+    } finally { setGuardando(false); }
+  }
+
   async function guardarEquipaciones() {
     if (!matchId || guardando || cargando) return;
     const nombreArbitro = getRefereeById(refereeId)?.name ?? null;
@@ -763,7 +816,7 @@ function KitSelectorContent() {
               <MaterialPartidoSelector
                 nombreArbitro={getRefereeById(refereeId)?.name ?? null}
                 value={materialElegido}
-                onChange={setMaterialElegido}
+                onChange={seleccionarMaterial}
                 disabled={cargando || (confirmado && !editando)}
                 recargarSilbato={recargarSilbato}
               />
