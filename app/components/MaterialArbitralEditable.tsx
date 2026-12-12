@@ -166,9 +166,9 @@ export default function MaterialArbitralEditable({
           .eq("id", auth.user.id)
           .single();
 
-      if (errorPermisos || permisos?.rol !== "admin") {
+      if (errorPermisos || !["admin", "valorador"].includes(permisos?.rol ?? "")) {
         throw new Error(
-          "Solo el administrador puede actualizar la ficha."
+          "Solo el administrador o un valorador autorizado pueden actualizar la ficha."
         );
       }
 
@@ -418,7 +418,7 @@ export default function MaterialArbitralEditable({
 
       {!puedeEditar && (
         <p className="text-xs text-slate-400">
-          Solo el administrador puede modificar la ficha pública.
+          Solo un administrador o un valorador autorizado pueden modificar la ficha pública.
         </p>
       )}
     </div>

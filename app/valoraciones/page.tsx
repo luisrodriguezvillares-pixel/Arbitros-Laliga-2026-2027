@@ -886,7 +886,7 @@ valorador_nombre:
       </div>
       <MaterialArbitralEditable
         nombre={referee.name}
-        puedeEditar={perfil?.rol === "admin"}
+        puedeEditar={puedeValorar}
       />
       </>
     ) : (
