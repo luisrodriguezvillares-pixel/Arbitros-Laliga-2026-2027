@@ -545,7 +545,7 @@ function KitSelectorContent() {
       }
       const { error } = await supabase.from("equipaciones_partido").upsert({
         match_id: matchId,
-        seleccion: { equipos: equiposElegidos, arbitro: arbitroElegido, material: materialElegido },
+        seleccion: { equipos: equiposElegidos, arbitro: arbitroElegido, material: materialElegido, refereeId },
         updated_at: new Date().toISOString()
       }, { onConflict: "match_id" });
       if (error) throw new Error("Error al guardar equipaciones y material: " + error.message);

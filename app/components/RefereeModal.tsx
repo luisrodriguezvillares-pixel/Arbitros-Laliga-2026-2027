@@ -67,37 +67,41 @@ export default function RefereeModal({
         normalizar(r.name) === normalizar(arbitro.nombre_apellidos));
       if (!ficha) return;
 
-      // Se buscan tanto las designaciones guardadas en Supabase como
-      // las que todavía figuran en el calendario local.
-      const ids = new Set(
+      // Se consulta directamente el material confirmado; desde ahora cada
+      // guardado incluye el ID del árbitro para no depender de otra tabla.
+      const [respuestaMaterial, respuestaDesignaciones] = await Promise.all([
+        supabase.from("equipaciones_partido")
+          .select("match_id,seleccion,updated_at")
+          .order("updated_at", { ascending: false })
+          .limit(1000),
+        supabase.from("designaciones_arbitrales")
+          .select("match_id,referee_id")
+          .eq("referee_id", ficha.id),
+      ]);
+      if (cancelado || respuestaMaterial.error) return;
+
+      // Compatibilidad con los registros anteriores, que solo incluían
+      // información del kit y no el identificador en seleccion.
+      const partidosAsignados = new Set(
         matches.filter(m => m.refereeId === ficha.id).map(m => m.id)
       );
-      const { data: designaciones, error: errorDesignaciones } = await supabase
-        .from("designaciones_arbitrales")
-        .select("match_id")
-        .eq("referee_id", ficha.id);
-      if (cancelado || errorDesignaciones) return;
-      for (const designacion of designaciones ?? []) ids.add(designacion.match_id);
-      if (!ids.size) return;
+      for (const designacion of respuestaDesignaciones.data ?? []) {
+        partidosAsignados.add(designacion.match_id);
+      }
 
-      // El último registro es el último guardado, no necesariamente
-      // el de la jornada más reciente en el calendario.
-      const { data: registros, error } = await supabase
-        .from("equipaciones_partido")
-        .select("match_id,seleccion,updated_at")
-        .in("match_id", [...ids])
-        .order("updated_at", { ascending: false })
-        .limit(500);
-
-      if (cancelado || error) return;
-      // Pendiente / no estoy seguro no constituye una confirmación nueva.
-      const ultima = (registros ?? []).find(r => {
-        const dato = (r.seleccion as {
-          material?: { munequera?: string }
-        } | null)?.material?.munequera;
-        return ["no", "izquierda", "derecha", "ambas"].includes(dato ?? "");
+      const registros = respuestaMaterial.data ?? [];
+      const ultimo = registros.find(r => {
+        const seleccion = r.seleccion as {
+          refereeId?: string | null;
+          material?: { munequera?: string };
+        } | null;
+        const asignado = seleccion?.refereeId
+          ? seleccion.refereeId === ficha.id
+          : partidosAsignados.has(r.match_id);
+        return asignado && ["no", "izquierda", "derecha", "ambas"]
+          .includes(seleccion?.material?.munequera ?? "");
       });
-      const dato = (ultima?.seleccion as {
+      const dato = (ultimo?.seleccion as {
         material?: { munequera?: string }
       } | null)?.material?.munequera;
       if (!cancelado) setLlevaMunequera(
