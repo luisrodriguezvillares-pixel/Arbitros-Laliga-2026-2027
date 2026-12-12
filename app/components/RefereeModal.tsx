@@ -189,14 +189,14 @@ export default function RefereeModal({
                 contenido={arbitro.silbato || "-"}
               />
 
-              {llevaMunequera && (
-                <DatoGrande titulo="Muñequera" contenido="Sí" />
-              )}
-
               <DatoGrande
                 titulo="Sus tarjetas"
                 contenido={arbitro.tarjetas || "-"}
               />
+
+              {llevaMunequera && (
+                <DatoGrande titulo="Muñequera" contenido="Sí" />
+              )}
 
               <DatoGrande
   titulo="Lleva las tarjetas"
