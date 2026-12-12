@@ -8,6 +8,8 @@ import { useSearchParams } from "next/navigation";
 import { matches } from "../data/matches";
 import { teams } from "../data/teams";
 import { imagenKit2027, variantesKit2027 } from "../data/kits2027";
+import { getRefereeById } from "../data/referees";
+import MaterialPartidoSelector, { MATERIAL_INICIAL, type MaterialPartido } from "../components/MaterialPartidoSelector";
 
 const teamSlugByMatchName: Record<string, string> = {
   "Deportivo Alavés": "deportivo-alaves",
@@ -433,12 +435,16 @@ function KitSelectorContent() {
   const [cargando, setCargando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [mensaje, setMensaje] = useState("");
+  const [materialElegido, setMaterialElegido] = useState<MaterialPartido>(MATERIAL_INICIAL);
+  const [refereeId, setRefereeId] = useState<string | null>(null);
+  const [recargarSilbato, setRecargarSilbato] = useState(0);
   useEffect(() => {
     if (!integrado || !matchId) return;
     let cancelado = false;
     setCargando(true);
     setConfirmado(false);
     setEditando(false);
+    setMaterialElegido(MATERIAL_INICIAL);
     setMensaje("");
     supabase.from("equipaciones_partido").select("seleccion").eq("match_id", matchId).maybeSingle()
       .then(({ data, error }) => {
@@ -448,9 +454,18 @@ function KitSelectorContent() {
           const elegidas = data.seleccion as {
             equipos?: Record<string, PrendasElegidas>;
             arbitro?: SeleccionArbitro;
+            material?: MaterialPartido;
           };
           setEquiposElegidos(elegidas.equipos ?? {});
           setArbitroElegido(elegidas.arbitro ?? { indiceCamiseta: 0, indiceMedias: 0, manga: "corta" });
+          setMaterialElegido({
+            munequera: elegidas.material?.munequera ?? "pendiente",
+            silbato: {
+              estado: elegidas.material?.silbato?.estado ?? "pendiente",
+              comentario: elegidas.material?.silbato?.comentario ?? "",
+              correccion: elegidas.material?.silbato?.correccion ?? "",
+            },
+          });
           setConfirmado(true);
         }
         setVersion(v => v + 1);
@@ -476,20 +491,71 @@ function KitSelectorContent() {
     return () => observador.disconnect();
   }, [integrado, matchId]);
 
+  useEffect(() => {
+    if (!integrado || !matchId) return;
+    let cancelado = false;
+    const datoInicial = matches.find(m => m.id === matchId)?.refereeId ?? null;
+    setRefereeId(datoInicial);
+    supabase.from("designaciones_arbitrales").select("referee_id").eq("match_id", matchId).maybeSingle()
+      .then(({ data, error }) => {
+        if (!cancelado && !error) setRefereeId(data?.referee_id ?? datoInicial);
+      });
+    return () => { cancelado = true; };
+  }, [integrado, matchId]);
+
   async function guardarEquipaciones() {
     if (!matchId || guardando || cargando) return;
+    const nombreArbitro = getRefereeById(refereeId)?.name ?? null;
+    if (nombreArbitro && materialElegido.silbato.estado === "pendiente") {
+      setMensaje("Confirma el silbato o marca No estoy seguro antes de guardar."); return;
+    }
+    if (nombreArbitro && materialElegido.silbato.estado === "incorrecto" &&
+        !materialElegido.silbato.comentario.trim()) {
+      setMensaje("Añade un comentario sobre el silbato incorrecto."); return;
+    }
     setGuardando(true);
     setMensaje("");
-    const { error } = await supabase.from("equipaciones_partido").upsert({
-      match_id: matchId,
-      seleccion: { equipos: equiposElegidos, arbitro: arbitroElegido },
-      updated_at: new Date().toISOString()
-    }, { onConflict: "match_id" });
-    setGuardando(false);
-    if (error) { setMensaje("Error al guardar: " + error.message); return; }
-    setConfirmado(true);
-    setEditando(false);
-    setMensaje("Equipaciones guardadas correctamente ✓");
+    try {
+      // Una corrección escrita modifica únicamente el texto de la ficha;
+      // nunca se modifica automáticamente la imagen del silbato.
+      const modelo = materialElegido.silbato.estado === "incorrecto"
+        ? materialElegido.silbato.correccion.trim() : "";
+      if (modelo && nombreArbitro) {
+        const { data: auth, error: errorAuth } = await supabase.auth.getUser();
+        if (errorAuth || !auth.user) throw new Error("Debes iniciar sesión para corregir el silbato.");
+        const { data: permiso, error: errorPermiso } = await supabase.from("usuarios")
+          .select("rol").eq("id", auth.user.id).maybeSingle();
+        if (errorPermiso || !["admin", "valorador"].includes(permiso?.rol ?? "")) {
+          throw new Error("La corrección del silbato requiere permiso de valorador o administrador.");
+        }
+        const { data: fichas, error: errorFicha } = await supabase.from("arbitros")
+          .select("id,nombre_apellidos,silbato").limit(150);
+        if (errorFicha) throw new Error("No se pudo consultar la ficha: " + errorFicha.message);
+        const normalizar = (texto: string) => texto.normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+        const encontradas = (fichas ?? []).filter(f =>
+          normalizar(f.nombre_apellidos) === normalizar(nombreArbitro));
+        if (encontradas.length !== 1) throw new Error("No existe una ficha única para corregir el silbato.");
+        if (encontradas[0].silbato !== modelo) {
+          const { error: errorUpdate, count } = await supabase.from("arbitros")
+            .update({ silbato: modelo }, { count: "exact" }).eq("id", encontradas[0].id);
+          if (errorUpdate || count !== 1) throw new Error(
+            "No se pudo actualizar el silbato en la ficha: " + (errorUpdate?.message ?? "0 registros modificados"));
+        }
+      }
+      const { error } = await supabase.from("equipaciones_partido").upsert({
+        match_id: matchId,
+        seleccion: { equipos: equiposElegidos, arbitro: arbitroElegido, material: materialElegido },
+        updated_at: new Date().toISOString()
+      }, { onConflict: "match_id" });
+      if (error) throw new Error("Error al guardar equipaciones y material: " + error.message);
+      if (modelo) setRecargarSilbato(n => n + 1);
+      setConfirmado(true);
+      setEditando(false);
+      setMensaje("Equipaciones y material arbitral guardados correctamente ✓");
+    } catch (error) {
+      setMensaje(error instanceof Error ? error.message : "No se ha podido guardar.");
+    } finally { setGuardando(false); }
   }
 
 
@@ -676,6 +742,15 @@ function KitSelectorContent() {
               <p className="mt-2 text-sm text-slate-300">{match.refereeId ?? "Pendiente de designación"}</p>
             </div>
             <KitArbitroFlechas compacto={integrado} key={"arbitro-" + version} inicial={arbitroElegido} onChange={setArbitroElegido} />
+            {integrado && (
+              <MaterialPartidoSelector
+                nombreArbitro={getRefereeById(refereeId)?.name ?? null}
+                value={materialElegido}
+                onChange={setMaterialElegido}
+                disabled={cargando || (confirmado && !editando)}
+                recargarSilbato={recargarSilbato}
+              />
+            )}
           </article>
 
           {/* ================= VISITANTE ================= */}

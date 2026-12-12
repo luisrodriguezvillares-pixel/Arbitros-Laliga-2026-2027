@@ -887,6 +887,7 @@ valorador_nombre:
       <MaterialArbitralEditable
         nombre={referee.name}
         puedeEditar={puedeValorar}
+        ocultarSilbato
       />
       </>
     ) : (

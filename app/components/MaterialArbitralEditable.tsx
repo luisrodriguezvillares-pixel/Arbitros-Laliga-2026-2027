@@ -25,9 +25,11 @@ function normalizar(texto: string) {
 export default function MaterialArbitralEditable({
   nombre,
   puedeEditar,
+  ocultarSilbato = false,
 }: {
   nombre: string;
   puedeEditar: boolean;
+  ocultarSilbato?: boolean;
 }) {
   const [ficha, setFicha] = useState<Ficha | null>(null);
   const [cargando, setCargando] = useState(true);
@@ -251,7 +253,7 @@ export default function MaterialArbitralEditable({
   return (
     <div className="mt-5 space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        {(["silbato", "tarjetas", "lleva_tarjetas"] as const).map((campo) => (
+        {(["silbato", "tarjetas", "lleva_tarjetas"] as const).filter((campo) => !ocultarSilbato || campo !== "silbato").map((campo) => (
           <div
             key={campo}
             className={
