@@ -3663,35 +3663,12 @@ export const matches: Match[] = [
     "timeConfirmed": true
   },
   {
-    "id": "j16-05-rcd-espanyol-de-barcelona-rc-celta",
-    "competition": "LaLiga EA Sports",
-    "season": "2026/2027",
-    "matchday": 16,
-    "scheduledDate": "2026-12-13",
-    "kickoffTime": null,
-    "homeTeam": "RCD Espanyol de Barcelona",
-    "awayTeam": "RC Celta",
-    "status": "scheduled",
-    "stadium": null,
-    "refereeId": null,
-    "varRefereeId": null,
-    "kits": {
-      "home": null,
-      "away": null,
-      "referee": null,
-      "homeGoalkeeper": null,
-      "awayGoalkeeper": null
-    },
-    "dateConfirmed": true,
-    "timeConfirmed": false
-  },
-  {
     "id": "j16-08-real-madrid-ca-osasuna",
     "competition": "LaLiga EA Sports",
     "season": "2026/2027",
     "matchday": 16,
     "scheduledDate": "2026-12-13",
-    "kickoffTime": null,
+    "kickoffTime": "21:00",
     "homeTeam": "Real Madrid",
     "awayTeam": "CA Osasuna",
     "status": "scheduled",
@@ -3706,7 +3683,30 @@ export const matches: Match[] = [
       "awayGoalkeeper": null
     },
     "dateConfirmed": true,
-    "timeConfirmed": false
+    "timeConfirmed": true
+  },
+  {
+    "id": "j16-05-rcd-espanyol-de-barcelona-rc-celta",
+    "competition": "LaLiga EA Sports",
+    "season": "2026/2027",
+    "matchday": 16,
+    "scheduledDate": "2026-12-14",
+    "kickoffTime": "21:00",
+    "homeTeam": "RCD Espanyol de Barcelona",
+    "awayTeam": "RC Celta",
+    "status": "scheduled",
+    "stadium": null,
+    "refereeId": null,
+    "varRefereeId": null,
+    "kits": {
+      "home": null,
+      "away": null,
+      "referee": null,
+      "homeGoalkeeper": null,
+      "awayGoalkeeper": null
+    },
+    "dateConfirmed": true,
+    "timeConfirmed": true
   },
   {
     "id": "j17-09-sevilla-fc-r-racing-club",
