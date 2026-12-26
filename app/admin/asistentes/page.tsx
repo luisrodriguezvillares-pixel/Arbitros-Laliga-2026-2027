@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "../../../lib/supabase";
 import type { Asistente } from "../../data/equipoArbitral";
+import { asistentesPrimera } from "../../data/asistentesPrimera";
 
 function crearId(nombre: string) {
   return nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -11,7 +12,7 @@ function crearId(nombre: string) {
 }
 
 export default function PlantillaAsistentesAdmin() {
-  const [lista, setLista] = useState<Asistente[]>([]);
+  const [lista, setLista] = useState<Asistente[]>(asistentesPrimera);
   const [nombre, setNombre] = useState("");
   const [estado, setEstado] = useState("Cargando plantilla…");
   const [autorizado, setAutorizado] = useState(false);
@@ -19,9 +20,14 @@ export default function PlantillaAsistentesAdmin() {
 
   async function cargar() {
     const { data, error } = await supabase.from("arbitros_asistentes")
-      .select("id,nombre,categoria,foto_url").eq("categoria", "Primera División").order("nombre");
-    if (error) { setEstado("Error al consultar asistentes: " + error.message); return; }
-    setLista(data ?? []);
+      .select("id,nombre,categoria,foto_url,fecha_nacimiento").eq("categoria", "Primera División").order("nombre");
+    if (error) {
+      setEstado("Plantilla precargada. Para editarla desde Supabase, aplica la migración.");
+      return;
+    }
+    const mapa = new Map(asistentesPrimera.map(a => [a.id, a]));
+    for (const a of data ?? []) mapa.set(a.id, { ...mapa.get(a.id), ...a });
+    setLista([...mapa.values()].sort((a,b) => a.nombre.localeCompare(b.nombre, "es")));
     setEstado("");
   }
 
@@ -71,6 +77,7 @@ export default function PlantillaAsistentesAdmin() {
         <button disabled={guardando} className="rounded-lg bg-blue-600 px-4 py-3 font-bold disabled:opacity-50">Añadir asistente</button>
       </form>}
       {estado && <p role="status" className="mt-5 text-amber-300">{estado}</p>}
+      <p className="mt-4 text-sm text-slate-300">{lista.length} asistentes de Primera División.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {lista.map(a => <div key={a.id} className="rounded-xl border border-white/15 bg-white/5 p-4">
           <p className="font-bold">{a.nombre}</p><p className="text-sm text-slate-400">{a.categoria}</p>

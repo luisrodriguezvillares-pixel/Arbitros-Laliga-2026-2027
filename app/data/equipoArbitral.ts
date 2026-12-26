@@ -17,6 +17,7 @@ export type Asistente = {
   nombre: string;
   categoria: string;
   foto_url: string | null;
+  fecha_nacimiento?: string | null;
 };
 
 export function nombreAsistente(id: string | null, asistentes: Asistente[]): string | null {

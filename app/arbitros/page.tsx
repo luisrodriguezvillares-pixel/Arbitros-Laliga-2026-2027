@@ -7,6 +7,7 @@ import VarCard from "../components/VarCard";
 import VarModal from "../components/VarModal";
 import { supabase } from "../../lib/supabase";
 import type { Asistente } from "../data/equipoArbitral";
+import { asistentesPrimera } from "../data/asistentesPrimera";
 
 type ArbitroCampo = {
   id: number;
@@ -49,7 +50,8 @@ export default function ArbitrosPage() {
   const [pestana, setPestana] = useState<Pestana>("campo");
 
   const [arbitrosCampo, setArbitrosCampo] = useState<ArbitroCampo[]>([]);
-  const [asistentes, setAsistentes] = useState<Asistente[]>([]);
+  const [asistentes, setAsistentes] = useState<Asistente[]>(asistentesPrimera);
+  const [asistenteSeleccionado, setAsistenteSeleccionado] = useState<Asistente | null>(null);
   const [arbitrosVar, setArbitrosVar] = useState<ArbitroVar[]>([]);
 
   const [arbitroSeleccionado, setArbitroSeleccionado] =
@@ -141,8 +143,15 @@ export default function ArbitrosPage() {
     }
 
     cargarDatos();
-    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url")
-      .eq("categoria", "Primera División").order("nombre").then(({ data, error }) => { if (!error) setAsistentes(data ?? []); });
+    // La plantilla existe en la web incluso antes de activar la migración.
+    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url,fecha_nacimiento")
+      .eq("categoria", "Primera División").order("nombre").then(({ data, error }) => {
+        if (!error && data) {
+          const mapa = new Map(asistentesPrimera.map(a => [a.id, a]));
+          for (const a of data) mapa.set(a.id, { ...mapa.get(a.id), ...a });
+          setAsistentes([...mapa.values()].sort((a,b) => a.nombre.localeCompare(b.nombre, "es")));
+        }
+      });
   }, []);
 
   return (
@@ -260,10 +269,12 @@ export default function ArbitrosPage() {
             <h2 className="text-2xl font-black text-slate-950">Plantilla de árbitros asistentes</h2>
             <p className="mt-2 text-slate-600">Plantilla exclusiva de Primera División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {asistentes.map(a => <div key={a.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              {asistentes.map(a => <button key={a.id} type="button" onClick={() => setAsistenteSeleccionado(a)}
+                className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-lg">
                 <p className="text-lg font-black text-slate-950">{a.nombre}</p>
-                <p className="mt-2 text-sm text-slate-600">{a.categoria}</p>
-              </div>)}
+                <p className="mt-2 text-sm text-slate-600">Primera División</p>
+                <p className="mt-3 text-xs font-black uppercase tracking-wide text-blue-700">Ver ficha →</p>
+              </button>)}
             </div>
             {!asistentes.length && <p className="mt-6 text-slate-500">La plantilla se completará desde el panel de administración.</p>}
           </section>
@@ -315,6 +326,28 @@ export default function ArbitrosPage() {
           fotoUrl={`/referees/principales/${arbitroSeleccionado.foto_url}`}
           onClose={() => setArbitroSeleccionado(null)}
         />
+      )}
+
+      {asistenteSeleccionado && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4"
+          role="presentation" onClick={() => setAsistenteSeleccionado(null)}>
+          <section role="dialog" aria-modal="true" aria-label={"Ficha de " + asistenteSeleccionado.nombre}
+            className="relative w-full max-w-lg rounded-3xl bg-white p-8 text-slate-950 shadow-2xl"
+            onClick={e => e.stopPropagation()}>
+            <button type="button" aria-label="Cerrar ficha" onClick={() => setAsistenteSeleccionado(null)}
+              className="absolute right-4 top-4 rounded-full bg-slate-100 px-3 py-1 text-2xl">×</button>
+            <p className="text-xs font-black uppercase tracking-widest text-blue-700">Árbitro asistente · Primera División</p>
+            <h2 className="mt-5 pr-8 text-3xl font-black">{asistenteSeleccionado.nombre}</h2>
+            <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p className="text-xs font-black uppercase tracking-wide text-slate-500">Fecha de nacimiento</p>
+              <p className="mt-2 text-xl font-bold">
+                {asistenteSeleccionado.fecha_nacimiento
+                  ? asistenteSeleccionado.fecha_nacimiento.split("-").reverse().join("/")
+                  : "Pendiente"}
+              </p>
+            </div>
+          </section>
+        </div>
       )}
 
       {varSeleccionado !== null && (

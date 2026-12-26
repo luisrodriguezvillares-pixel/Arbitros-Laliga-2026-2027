@@ -5,6 +5,7 @@ import Link from "next/link";
 import { matches } from "../../data/matches";
 import { referees } from "../../data/referees";
 import { equipoInicial, type EquipoAmpliado, type Asistente } from "../../data/equipoArbitral";
+import { asistentesPrimera } from "../../data/asistentesPrimera";
 import { supabase } from "../../../lib/supabase";
 
 type Designacion = {
@@ -202,7 +203,7 @@ export default function AdminDesignacionesPage() {
   >({});
 
   const [estado, setEstado] = useState("Cargando...");
-  const [asistentes, setAsistentes] = useState<Asistente[]>([]);
+  const [asistentes, setAsistentes] = useState<Asistente[]>(asistentesPrimera);
   const [ampliadoDisponible, setAmpliadoDisponible] = useState(false);
   const [jornadaSeleccionada, setJornadaSeleccionada] = useState(1);
 
@@ -227,9 +228,13 @@ export default function AdminDesignacionesPage() {
     .map(a => ({ id: a.id, name: a.nombre, photo: a.foto_url ?? "" })), [asistentes]);
 
   useEffect(() => {
-    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url")
-      .order("nombre").then(({ data, error }) => {
-        if (!error) setAsistentes(data ?? []);
+    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url,fecha_nacimiento")
+      .eq("categoria", "Primera División").order("nombre").then(({ data, error }) => {
+        if (!error && data) {
+          const mapa = new Map(asistentesPrimera.map(a => [a.id, a]));
+          for (const a of data) mapa.set(a.id, { ...mapa.get(a.id), ...a });
+          setAsistentes([...mapa.values()]);
+        }
       });
   }, []);
 

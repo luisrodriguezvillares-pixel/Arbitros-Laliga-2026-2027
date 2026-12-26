@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { getRefereeById } from "../data/referees";
 import { equipoInicial, nombreAsistente, type Asistente, type EquipoAmpliado } from "../data/equipoArbitral";
+import { asistentesPrimera } from "../data/asistentesPrimera";
 
 export default function EquipoArbitralAmpliado({ matchId, compacto = false, mostrarPrincipalVAR = false }: {
   matchId: string; compacto?: boolean; mostrarPrincipalVAR?: boolean;
@@ -11,7 +12,7 @@ export default function EquipoArbitralAmpliado({ matchId, compacto = false, most
   const [equipo, setEquipo] = useState<EquipoAmpliado>(equipoInicial);
   const [principal, setPrincipal] = useState<string | null>(null);
   const [varRef, setVarRef] = useState<string | null>(null);
-  const [asistentes, setAsistentes] = useState<Asistente[]>([]);
+  const [asistentes, setAsistentes] = useState<Asistente[]>(asistentesPrimera);
 
   useEffect(() => {
     let cancelado = false;
@@ -26,7 +27,11 @@ export default function EquipoArbitralAmpliado({ matchId, compacto = false, most
         setPrincipal(designacion.data?.referee_id ?? null);
         setVarRef(designacion.data?.var_referee_id ?? null);
       }
-      if (!plantilla.error) setAsistentes(plantilla.data ?? []);
+      if (!plantilla.error && plantilla.data) {
+        const mapa = new Map(asistentesPrimera.map(a => [a.id, a]));
+        for (const a of plantilla.data) mapa.set(a.id, { ...mapa.get(a.id), ...a });
+        setAsistentes([...mapa.values()]);
+      }
     });
     return () => { cancelado = true; };
   }, [matchId]);
