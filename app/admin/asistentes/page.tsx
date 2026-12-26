@@ -13,14 +13,13 @@ function crearId(nombre: string) {
 export default function PlantillaAsistentesAdmin() {
   const [lista, setLista] = useState<Asistente[]>([]);
   const [nombre, setNombre] = useState("");
-  const [categoria, setCategoria] = useState("Primera División");
   const [estado, setEstado] = useState("Cargando plantilla…");
   const [autorizado, setAutorizado] = useState(false);
   const [guardando, setGuardando] = useState(false);
 
   async function cargar() {
     const { data, error } = await supabase.from("arbitros_asistentes")
-      .select("id,nombre,categoria,foto_url").order("nombre");
+      .select("id,nombre,categoria,foto_url").eq("categoria", "Primera División").order("nombre");
     if (error) { setEstado("Error al consultar asistentes: " + error.message); return; }
     setLista(data ?? []);
     setEstado("");
@@ -52,7 +51,7 @@ export default function PlantillaAsistentesAdmin() {
     if (lista.some(a => a.id === id)) { setEstado("Este asistente ya figura en la plantilla."); return; }
     setGuardando(true); setEstado("Guardando…");
     const { error } = await supabase.from("arbitros_asistentes")
-      .insert({ id, nombre: limpio, categoria, foto_url: null });
+      .insert({ id, nombre: limpio, categoria: "Primera División", foto_url: null });
     setGuardando(false);
     if (error) { setEstado("No se pudo guardar: " + error.message); return; }
     setNombre("");
@@ -63,17 +62,11 @@ export default function PlantillaAsistentesAdmin() {
     <div className="mx-auto max-w-5xl">
       <Link href="/admin/designaciones" className="text-sm font-bold text-blue-300">← Volver a designaciones</Link>
       <h1 className="mt-6 text-3xl font-black">Plantilla de árbitros asistentes</h1>
-      <p className="mt-2 text-slate-300">Aquí solo se inscriben árbitros asistentes. Los cuartos árbitros se introducen directamente en las designaciones.</p>
+      <p className="mt-2 text-slate-300">Plantilla de asistentes de Primera División exclusivamente. Los cuartos árbitros se introducen directamente en las designaciones.</p>
       {autorizado && <form onSubmit={guardar} className="mt-7 flex flex-wrap items-end gap-3 rounded-2xl border border-white/15 bg-white/5 p-4">
         <label className="flex-1 text-sm font-bold">Nombre y apellidos
           <input required value={nombre} onChange={e => setNombre(e.target.value)}
             placeholder="Nombre del asistente" className="mt-2 w-full rounded-lg border border-white/20 bg-slate-900 p-3 text-white" />
-        </label>
-        <label className="text-sm font-bold">Categoría
-          <select value={categoria} onChange={e => setCategoria(e.target.value)}
-            className="mt-2 block rounded-lg border border-white/20 bg-slate-900 p-3 text-white">
-            <option>Primera División</option><option>Segunda División</option>
-          </select>
         </label>
         <button disabled={guardando} className="rounded-lg bg-blue-600 px-4 py-3 font-bold disabled:opacity-50">Añadir asistente</button>
       </form>}

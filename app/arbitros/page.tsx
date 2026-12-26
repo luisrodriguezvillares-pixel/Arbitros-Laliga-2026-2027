@@ -142,7 +142,7 @@ export default function ArbitrosPage() {
 
     cargarDatos();
     supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url")
-      .order("nombre").then(({ data, error }) => { if (!error) setAsistentes(data ?? []); });
+      .eq("categoria", "Primera División").order("nombre").then(({ data, error }) => { if (!error) setAsistentes(data ?? []); });
   }, []);
 
   return (
@@ -258,7 +258,7 @@ export default function ArbitrosPage() {
         {!cargando && !error && pestana === "asistentes" && (
           <section className="mt-10">
             <h2 className="text-2xl font-black text-slate-950">Plantilla de árbitros asistentes</h2>
-            <p className="mt-2 text-slate-600">Plantillas de Primera y Segunda División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
+            <p className="mt-2 text-slate-600">Plantilla exclusiva de Primera División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {asistentes.map(a => <div key={a.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-lg font-black text-slate-950">{a.nombre}</p>
