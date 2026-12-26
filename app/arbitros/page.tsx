@@ -195,7 +195,7 @@ export default function ArbitrosPage() {
 
     <button type="button" onClick={() => setPestana("asistentes")}
       className={`ml-2 rounded-xl px-5 py-3 text-sm font-black uppercase tracking-wide ${pestana === "asistentes" ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
-      Árbitros asistentes
+      🚩 Árbitros asistentes
     </button>
 
     <button
