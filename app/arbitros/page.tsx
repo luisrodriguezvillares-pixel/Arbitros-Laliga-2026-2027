@@ -6,6 +6,7 @@ import RefereeModal from "../components/RefereeModal";
 import VarCard from "../components/VarCard";
 import VarModal from "../components/VarModal";
 import { supabase } from "../../lib/supabase";
+import type { Asistente } from "../data/equipoArbitral";
 
 type ArbitroCampo = {
   id: number;
@@ -35,7 +36,7 @@ type ArbitroVar = {
   foto_url: string;
 };
 
-type Pestana = "campo" | "var";
+type Pestana = "campo" | "asistentes" | "var";
 
 const ARBITROS_STORAGE =
   "https://iuchjgobckaedpsubral.supabase.co/storage/v1/object/public/arbitros";
@@ -48,6 +49,7 @@ export default function ArbitrosPage() {
   const [pestana, setPestana] = useState<Pestana>("campo");
 
   const [arbitrosCampo, setArbitrosCampo] = useState<ArbitroCampo[]>([]);
+  const [asistentes, setAsistentes] = useState<Asistente[]>([]);
   const [arbitrosVar, setArbitrosVar] = useState<ArbitroVar[]>([]);
 
   const [arbitroSeleccionado, setArbitroSeleccionado] =
@@ -139,6 +141,8 @@ export default function ArbitrosPage() {
     }
 
     cargarDatos();
+    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url")
+      .order("nombre").then(({ data, error }) => { if (!error) setAsistentes(data ?? []); });
   }, []);
 
   return (
@@ -178,6 +182,11 @@ export default function ArbitrosPage() {
       `}
     >
       🟨🟥 Árbitros Principales
+    </button>
+
+    <button type="button" onClick={() => setPestana("asistentes")}
+      className={`ml-2 rounded-xl px-5 py-3 text-sm font-black uppercase tracking-wide ${pestana === "asistentes" ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+      Árbitros asistentes
     </button>
 
     <button
@@ -243,6 +252,20 @@ export default function ArbitrosPage() {
                 />
               ))}
             </div>
+          </section>
+        )}
+
+        {!cargando && !error && pestana === "asistentes" && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-black text-slate-950">Plantilla de árbitros asistentes</h2>
+            <p className="mt-2 text-slate-600">Plantillas de Primera y Segunda División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {asistentes.map(a => <div key={a.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p className="text-lg font-black text-slate-950">{a.nombre}</p>
+                <p className="mt-2 text-sm text-slate-600">{a.categoria}</p>
+              </div>)}
+            </div>
+            {!asistentes.length && <p className="mt-6 text-slate-500">La plantilla se completará desde el panel de administración.</p>}
           </section>
         )}
 

@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { matches } from "../../data/matches";
 import { teams } from "../../data/teams";
 import { getRefereeById } from "../../data/referees";
+import EquipoArbitralAmpliado from "../../components/EquipoArbitralAmpliado";
 import { supabase } from "../../../lib/supabase";
 import { useEffect, useState } from "react";
 import RefereeModal from "../../components/RefereeModal";
@@ -359,6 +360,10 @@ export default function MatchDetailPage() {
             </button>
           </div>
         </div>
+      </section>
+
+      <section className="bg-slate-950 px-6 pb-6">
+        <EquipoArbitralAmpliado matchId={match.id} />
       </section>
 
       {/* OPCIONES */}

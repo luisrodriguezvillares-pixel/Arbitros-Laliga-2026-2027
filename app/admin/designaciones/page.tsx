@@ -4,12 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { matches } from "../../data/matches";
 import { referees } from "../../data/referees";
+import { equipoInicial, type EquipoAmpliado, type Asistente } from "../../data/equipoArbitral";
 import { supabase } from "../../../lib/supabase";
 
 type Designacion = {
   match_id: string;
   referee_id: string | null;
   var_referee_id: string | null;
+  equipo_ampliado?: EquipoAmpliado;
 };
 
 type SearchableRefereeSelectProps = {
@@ -200,6 +202,8 @@ export default function AdminDesignacionesPage() {
   >({});
 
   const [estado, setEstado] = useState("Cargando...");
+  const [asistentes, setAsistentes] = useState<Asistente[]>([]);
+  const [ampliadoDisponible, setAmpliadoDisponible] = useState(false);
   const [jornadaSeleccionada, setJornadaSeleccionada] = useState(1);
 
   const arbitrosPrincipales = useMemo(
@@ -217,6 +221,17 @@ export default function AdminDesignacionesPage() {
       ),
     []
   );
+
+  const opcionesAsistentes = useMemo(() => asistentes
+    .filter(a => a.categoria === "Primera División")
+    .map(a => ({ id: a.id, name: a.nombre, photo: a.foto_url ?? "" })), [asistentes]);
+
+  useEffect(() => {
+    supabase.from("arbitros_asistentes").select("id,nombre,categoria,foto_url")
+      .order("nombre").then(({ data, error }) => {
+        if (!error) setAsistentes(data ?? []);
+      });
+  }, []);
 
   const jornadas = useMemo(() => {
     const ordenOriginal = new Map(
@@ -261,14 +276,23 @@ export default function AdminDesignacionesPage() {
 
   useEffect(() => {
     async function cargarDesignaciones() {
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from("designaciones_arbitrales")
-        .select("match_id, referee_id, var_referee_id");
+        .select("match_id, referee_id, var_referee_id, equipo_ampliado");
 
       if (error) {
-        console.error("Error cargando designaciones:", error);
-        setEstado("Error al cargar");
-        return;
+        // Compatibilidad mientras se añade la migración en Supabase.
+        const antigua = await supabase.from("designaciones_arbitrales")
+          .select("match_id, referee_id, var_referee_id");
+        if (antigua.error) {
+          console.error("Error cargando designaciones:", antigua.error);
+          setEstado("Error al cargar: " + antigua.error.message);
+          return;
+        }
+        data = antigua.data as typeof data;
+        setAmpliadoDisponible(false);
+      } else {
+        setAmpliadoDisponible(true);
       }
 
       const mapa: Record<string, Designacion> = {};
@@ -287,32 +311,29 @@ export default function AdminDesignacionesPage() {
   async function guardarDesignacion(
     matchId: string,
     refereeId: string | null,
-    varRefereeId: string | null
+    varRefereeId: string | null,
+    nuevoEquipo?: EquipoAmpliado
   ) {
     setEstado("Guardando...");
+    const previo = designaciones[matchId];
+    const equipo = nuevoEquipo ?? previo?.equipo_ampliado ?? equipoInicial;
+    const nueva: Designacion = {
+      match_id: matchId,
+      referee_id: refereeId,
+      var_referee_id: varRefereeId,
+      equipo_ampliado: equipo,
+    };
 
-    setDesignaciones((actual) => ({
-      ...actual,
-      [matchId]: {
-        match_id: matchId,
-        referee_id: refereeId,
-        var_referee_id: varRefereeId,
-      },
-    }));
+    setDesignaciones(actual => ({ ...actual, [matchId]: nueva }));
 
-    const { error } = await supabase
-      .from("designaciones_arbitrales")
-      .upsert(
-        {
-          match_id: matchId,
-          referee_id: refereeId,
-          var_referee_id: varRefereeId,
-          updated_at: new Date().toISOString(),
-        },
-        {
-          onConflict: "match_id",
-        }
-      );
+    // Sin la migración, se preserva el editor anterior de principal y VAR.
+    const registro = {
+      match_id: matchId, referee_id: refereeId, var_referee_id: varRefereeId,
+      updated_at: new Date().toISOString(),
+      ...(ampliadoDisponible ? { equipo_ampliado: equipo } : {}),
+    };
+    const { error } = await supabase.from("designaciones_arbitrales")
+      .upsert(registro, { onConflict: "match_id" });
 
     if (error) {
   console.error("Error guardando designación:", {
@@ -322,6 +343,12 @@ export default function AdminDesignacionesPage() {
     code: error.code,
   });
 
+  setDesignaciones(actual => {
+    const copia = { ...actual };
+    if (previo) copia[matchId] = previo;
+    else delete copia[matchId];
+    return copia;
+  });
   setEstado(`Error: ${error.message}`);
   return;
 }
@@ -421,6 +448,15 @@ export default function AdminDesignacionesPage() {
           </div>
         </section>
 
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <Link href="/admin/asistentes" className="rounded-xl border border-blue-400/40 bg-blue-700/20 px-4 py-2 text-sm font-bold text-blue-200">
+            Gestionar plantilla de asistentes
+          </Link>
+          {!ampliadoDisponible && <p className="text-sm text-amber-300">
+            Para activar asistentes, cuarto árbitro y AVAR falta aplicar la migración SQL en Supabase.
+          </p>}
+        </div>
+
         {/* JORNADAS */}
         <div className="mt-6 space-y-10">
           {jornadaActual && (() => {
@@ -506,6 +542,29 @@ export default function AdminDesignacionesPage() {
                           }
                         />
                       </div>
+                      {ampliadoDisponible && (() => {
+                        const equipo = { ...equipoInicial, ...(designacion?.equipo_ampliado ?? {}) };
+                        const actualizar = (cambio: Partial<EquipoAmpliado>) =>
+                          guardarDesignacion(match.id, refereeId || null, varRefereeId || null, { ...equipo, ...cambio });
+                        return <div className="mt-5 grid gap-4 border-t border-white/10 pt-5 md:grid-cols-2">
+                          <SearchableRefereeSelect label="Asistente 1" value={equipo.asistente1 ?? ""}
+                            options={opcionesAsistentes} accent="blue"
+                            onChange={id => actualizar({ asistente1: id })} />
+                          <SearchableRefereeSelect label="Asistente 2" value={equipo.asistente2 ?? ""}
+                            options={opcionesAsistentes} accent="blue"
+                            onChange={id => actualizar({ asistente2: id })} />
+                          <label className="block text-sm font-black text-blue-300">
+                            Cuarto árbitro (fuera de la plantilla)
+                            <input key={match.id + "-cuarto"} defaultValue={equipo.cuarto ?? ""}
+                              onBlur={e => { if (e.target.value.trim() !== (equipo.cuarto ?? "")) actualizar({ cuarto: e.target.value.trim() || null }); }}
+                              onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}
+                              placeholder="Nombre y apellidos" className="mt-2 w-full rounded-2xl border border-blue-500/30 bg-slate-900 px-4 py-3 font-bold text-white" />
+                          </label>
+                          <SearchableRefereeSelect label="AVAR" value={equipo.avar ?? ""}
+                            options={arbitrosVAR} accent="green"
+                            onChange={id => actualizar({ avar: id })} />
+                        </div>;
+                      })()}
                     </article>
                   );
                 })}

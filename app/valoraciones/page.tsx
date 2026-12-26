@@ -8,6 +8,7 @@ import { getRefereeById } from "../data/referees";
 import { Suspense, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import MaterialArbitralEditable from "../components/MaterialArbitralEditable";
+import EquipoArbitralAmpliado from "../components/EquipoArbitralAmpliado";
 import { calcularNotaArbitral, obtenerDetalleArbitral } from "../../lib/notaArbitral";
 
 const teamSlugByMatchName: Record<string, string> = {
@@ -927,6 +928,8 @@ valorador_nombre:
   </article>
 
 </section>
+
+        <EquipoArbitralAmpliado matchId={match.id} compacto />
 
         {/* KIT SELECTOR DEL PARTIDO */}
         <section className="mt-8 rounded-[28px] border border-yellow-400/35 bg-slate-950/50 p-3 sm:p-5">

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { matches } from "../data/matches";
+import EquipoArbitralAmpliado from "../components/EquipoArbitralAmpliado";
 
 type Designacion = {
   id: number;
@@ -259,6 +261,21 @@ export default function DesignacionesPage() {
                   </div>
                 </div>
               )}
+            </section>
+
+            <section className="mt-10">
+              <h2 className="text-2xl font-black text-slate-950">Equipo arbitral por partido</h2>
+              <p className="mt-2 text-sm text-slate-600">Árbitro principal, dos asistentes, cuarto árbitro, VAR y AVAR.</p>
+              <div className="mt-5 grid gap-4">
+                {matches.filter(partido => partido.matchday === numeroJornada)
+                  .sort((a,b) => (`${a.scheduledDate}T${a.kickoffTime ?? "23:59"}`)
+                    .localeCompare(`${b.scheduledDate}T${b.kickoffTime ?? "23:59"}`))
+                  .map(partido => <article key={partido.id} className="rounded-2xl bg-slate-950 p-5 text-white">
+                    <h3 className="text-lg font-black">{partido.homeTeam} – {partido.awayTeam}</h3>
+                    <p className="text-xs text-slate-400">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
+                    <EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto />
+                  </article>)}
+              </div>
             </section>
 
             <section className="mt-12">
