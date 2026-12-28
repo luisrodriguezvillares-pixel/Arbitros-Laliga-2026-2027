@@ -155,26 +155,27 @@ export default function ArbitrosPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-slate-100 px-6 py-10">
+    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-white to-slate-100 px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-7xl">
-        <header>
-          <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-700">
+        <header className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 px-6 py-9 text-white shadow-[0_24px_65px_rgba(15,23,42,0.2)] sm:px-10 sm:py-12">
+          <div className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full border-[26px] border-white/5" />
+          <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-300">
             Temporada 2026/2027
           </p>
 
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-white md:text-6xl">
   ÁRBITROS
 </h1>
 
           
-  <p className="mt-3 text-lg font-semibold text-slate-500">
+  <p className="mt-3 text-lg font-semibold text-slate-300">
   LaLiga EA Sports · Primera División
 </p>
   
         </header>
 
         <div className="mt-10 flex justify-center">
-  <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+  <div className="flex w-full max-w-3xl flex-wrap justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
 
     <button
       type="button"
@@ -248,7 +249,7 @@ export default function ArbitrosPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {arbitrosCampo.map((arbitro) => (
                 <RefereeCard
                   key={arbitro.id}
@@ -270,7 +271,7 @@ export default function ArbitrosPage() {
             <p className="mt-2 text-slate-600">Plantilla exclusiva de Primera División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {asistentes.map(a => <button key={a.id} type="button" onClick={() => setAsistenteSeleccionado(a)}
-                className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-lg">
+                className="group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-[0_10px_30px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_18px_40px_rgba(37,99,235,0.15)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400">
                 <p className="text-lg font-black text-slate-950">{a.nombre}</p>
                 <p className="mt-2 text-sm text-slate-600">Primera División</p>
                 <p className="mt-3 text-xs font-black uppercase tracking-wide text-blue-700">Ver ficha →</p>
@@ -298,7 +299,7 @@ export default function ArbitrosPage() {
               </span>
             </div>
 
-<div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-4">
+<div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
   {arbitrosVar.map((arbitroVar) => (
     <VarCard
       key={arbitroVar.id}

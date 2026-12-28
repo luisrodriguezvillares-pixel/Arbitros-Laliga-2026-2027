@@ -40,16 +40,16 @@ export default function RefereeCard({
       type="button"
       onClick={onClick}
       className="
-        group w-full overflow-hidden rounded-[28px]
-        border border-slate-200 bg-white text-left
+        group flex h-full w-full flex-col overflow-hidden rounded-[24px]
+        border border-blue-100 bg-white text-left
         shadow-[0_12px_30px_rgba(15,23,42,0.12)]
         transition-all duration-300
-        hover:-translate-y-2
+        hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400
         hover:border-blue-400
         hover:shadow-[0_24px_55px_rgba(37,99,235,0.22)]
       "
     >
-      <div className="relative aspect-[1.08] overflow-hidden bg-white">
+      <div className="relative aspect-[1.08] overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
         {/* Foto real del árbitro */}
         <img
           src={fotoUrl}
@@ -64,20 +64,20 @@ export default function RefereeCard({
 
       </div>
 
-      <div className="border-t border-slate-200 px-6 py-6">
-        <h2 className="min-h-[72px] text-2xl font-black leading-tight text-slate-950">
+      <div className="flex flex-1 flex-col border-t border-blue-100 px-5 pb-5 pt-4">
+        <h2 className="min-h-[60px] text-xl font-black sm:text-[22px] leading-tight text-slate-950">
           {nombre}
         </h2>
 
-        <p className="mt-4 text-base font-bold text-slate-600">
+        <p className="mt-3 text-sm font-bold text-blue-800">
           {comite}
         </p>
 
-        <p className="mt-2 text-base text-slate-500">
+        <p className="mt-1 text-sm text-slate-500">
           {edad} años
         </p>
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
           <span className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
             Ver ficha
           </span>
