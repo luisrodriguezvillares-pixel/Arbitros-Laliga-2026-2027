@@ -12,13 +12,13 @@ type Perfil = {
 };
 
 const enlaces = [
-  { href: "/", icono: "🏠", texto: "Inicio" },
-  { href: "/arbitros", icono: "👨‍⚖️", texto: "Árbitros" },
-  { href: "/designaciones", icono: "📅", texto: "Designaciones" },
-  { href: "/partidos", icono: "⚽", texto: "Partidos" },
-  { href: "/valoraciones", icono: "⭐", texto: "Valoraciones" },
-  { href: "/rankings", icono: "🏆", texto: "Rankings" },
-  { href: "/datos", icono: "📊", texto: "Datos" },
+  { href: "/", texto: "Inicio" },
+  { href: "/arbitros", texto: "Árbitros" },
+  { href: "/designaciones", texto: "Designaciones" },
+  { href: "/partidos", texto: "Partidos" },
+  { href: "/valoraciones", texto: "Valoraciones" },
+  { href: "/rankings", texto: "Rankings" },
+  { href: "/datos", texto: "Datos" },
 ];
 
 export default function Navbar() {
@@ -87,7 +87,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuAbierto(true)}
               aria-label="Abrir menú"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl text-white transition hover:border-blue-400 hover:text-blue-300"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-xl text-slate-200 transition hover:border-blue-400 hover:text-white"
             >
               ☰
             </button>
@@ -107,28 +107,27 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMenuAbierto(true)}
-              className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-5 py-2 text-sm font-bold text-emerald-200 transition hover:bg-emerald-400/20"
+              className="rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-blue-400/50 hover:bg-white/10"
             >
-              👤 {perfil.nombre}
-              {perfil.rol === "admin" ? " 👑" : " ⭐"}
+              {perfil.nombre}
             </button>
           ) : (
             <button
               type="button"
               onClick={() => setLoginAbierto(true)}
-              className="rounded-full border border-white/15 px-5 py-2 text-sm font-bold text-white transition hover:border-blue-400"
+              className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-blue-400 hover:text-white"
             >
-              🔐 Acceso
+              Acceder
             </button>
           )}
         </div>
-        <nav className="mx-auto hidden max-w-7xl items-center gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 lg:flex lg:px-6" aria-label="Navegación principal">
+        <nav className="mx-auto hidden max-w-7xl items-center justify-between gap-1 overflow-x-auto border-t border-white/10 px-4 lg:flex lg:px-6" aria-label="Navegación principal">
           {enlaces.map((enlace) => {
             const activo = enlace.href === "/" ? pathname === "/" : pathname.startsWith(enlace.href);
             return <Link key={enlace.href} href={enlace.href}
               aria-current={activo ? "page" : undefined}
-              className={`whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition ${activo ? "bg-blue-600 text-white shadow-md shadow-blue-950/40" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
-              {enlace.icono} {enlace.texto}
+              className={`relative whitespace-nowrap border-b-2 px-3 py-3.5 text-[13px] font-semibold tracking-[0.015em] transition-colors ${activo ? "border-blue-400 text-white" : "border-transparent text-slate-400 hover:border-white/25 hover:text-white"}`}>
+              {enlace.texto}
             </Link>;
           })}
         </nav>
@@ -173,8 +172,8 @@ export default function Navbar() {
 
                 <p className="mt-1 text-sm font-bold text-blue-700">
                   {perfil.rol === "admin"
-                    ? "Administrador 👑"
-                    : "Valorador ⭐"}
+                    ? "Administrador"
+                    : "Valorador"}
                 </p>
               </div>
             )}
@@ -185,9 +184,8 @@ export default function Navbar() {
                   key={enlace.href}
                   href={enlace.href}
                   onClick={() => setMenuAbierto(false)}
-                  className={`flex items-center gap-4 rounded-2xl px-4 py-4 font-bold transition ${pathname === enlace.href ? "bg-blue-50 text-blue-700" : "text-slate-800 hover:bg-blue-50 hover:text-blue-700"}`}
+                  className={`flex items-center rounded-xl px-4 py-3 font-semibold transition ${pathname === enlace.href ? "bg-blue-50 text-blue-800" : "text-slate-700 hover:bg-slate-100 hover:text-blue-800"}`}
                 >
-                  <span className="text-2xl">{enlace.icono}</span>
                   <span>{enlace.texto}</span>
                 </Link>
               ))}
@@ -204,7 +202,6 @@ export default function Navbar() {
     onClick={() => setMenuAbierto(false)}
     className="flex items-center gap-4 rounded-2xl bg-blue-700 px-4 py-4 font-black text-white transition hover:bg-blue-800"
   >
-    <span className="text-2xl">👑</span>
     <span>Panel de administración</span>
   </Link>
 
@@ -213,7 +210,6 @@ export default function Navbar() {
     onClick={() => setMenuAbierto(false)}
     className="flex items-center gap-4 rounded-2xl bg-slate-900 px-4 py-4 font-black text-white transition hover:bg-slate-800"
   >
-    <span className="text-2xl">⚽</span>
 
     <div>
       <p>Designar árbitros</p>
