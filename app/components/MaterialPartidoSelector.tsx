@@ -109,23 +109,23 @@ export default function MaterialPartidoSelector({
       </div>
 
       <div className="rounded-xl border border-white/10 bg-slate-900/65 p-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-2 sm:h-20 sm:w-56">
-            <img
-              src={idArbitro && !imagenSilbatoFallida
-                ? `/material-arbitral/material-arbitral/silbatos/${idArbitro}.webp`
-                : "/material-arbitral/silbato.svg"}
-              onError={() => setImagenSilbatoFallida(true)}
-              alt={`Silbato de ${nombreArbitro}`}
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-bold">Silbato</p>
-            <p className="text-xs text-slate-200">{cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[referees.find(r => normalizar(r.name) === normalizar(nombreArbitro))?.id ?? ""] || "Modelo sin registrar"}</p>
-            <p className="text-[11px] text-slate-400">Imagen del silbato de referencia; se mantiene al corregir el texto.</p>
-          </div>
+        <h3 className="mb-3 text-center text-lg font-black text-white">Silbato</h3>
+        <div className="mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3 sm:h-36">
+          <img
+            src={idArbitro && !imagenSilbatoFallida
+              ? `/material-arbitral/material-arbitral/silbatos/${idArbitro}.webp`
+              : "/material-arbitral/silbato.svg"}
+            onError={() => setImagenSilbatoFallida(true)}
+            alt={`Silbato de ${nombreArbitro}`}
+            className="h-full w-full object-contain"
+          />
         </div>
+        <p className="mt-3 w-full text-center text-sm font-bold leading-relaxed text-white sm:text-base">
+          {cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
+        </p>
+        <p className="mt-1 text-center text-xs text-slate-400">
+          La imagen se mantiene aunque se corrija el nombre.
+        </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {([
             ["correcto", "✓ Correcto"], ["incorrecto", "✕ Incorrecto"],
