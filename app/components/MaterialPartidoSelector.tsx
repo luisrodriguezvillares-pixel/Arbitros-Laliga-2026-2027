@@ -108,8 +108,8 @@ export default function MaterialPartidoSelector({
         </div>
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-slate-900/65 p-3">
-        <h3 className="mb-3 text-center text-lg font-black text-white">Silbato</h3>
+      <div className="flex w-full min-w-0 flex-col rounded-xl border border-white/10 bg-slate-900/65 p-3 sm:p-4">
+        <h3 className="mb-3 w-full text-center text-lg font-black text-white">Silbato</h3>
         <div className="mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-white p-3 sm:h-36">
           <img
             src={idArbitro && !imagenSilbatoFallida
@@ -120,11 +120,8 @@ export default function MaterialPartidoSelector({
             className="h-full w-full object-contain"
           />
         </div>
-        <p className="mt-3 w-full text-center text-sm font-bold leading-relaxed text-white sm:text-base">
+        <p className="mt-3 block w-full min-w-0 text-center text-sm font-normal leading-relaxed whitespace-normal break-words text-white sm:text-base">
           {cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
-        </p>
-        <p className="mt-1 text-center text-xs text-slate-400">
-          La imagen se mantiene aunque se corrija el nombre.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {([
