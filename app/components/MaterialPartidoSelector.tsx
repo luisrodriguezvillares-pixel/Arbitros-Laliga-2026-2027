@@ -84,7 +84,7 @@ export default function MaterialPartidoSelector({
       <div className="rounded-xl border border-white/10 bg-slate-900/65 p-3">
         <div className="flex items-center gap-3">
           <img
-            src={imagenMunequeraFallida ? "/material-arbitral/munequera.svg" : "/material-arbitral/munequera-macron.webp"}
+            src={imagenMunequeraFallida ? "/material-arbitral/munequera.svg" : "/material-arbitral/material-arbitral/munequera-macron.webp"}
             onError={() => setImagenMunequeraFallida(true)}
             alt="Muñequera negra Macron"
             className="h-20 w-20 shrink-0 rounded-lg bg-white object-contain p-1"
@@ -113,7 +113,7 @@ export default function MaterialPartidoSelector({
           <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-2 sm:h-20 sm:w-56">
             <img
               src={idArbitro && !imagenSilbatoFallida
-                ? `/material-arbitral/silbatos/${idArbitro}.webp`
+                ? `/material-arbitral/material-arbitral/silbatos/${idArbitro}.webp`
                 : "/material-arbitral/silbato.svg"}
               onError={() => setImagenSilbatoFallida(true)}
               alt={`Silbato de ${nombreArbitro}`}
