@@ -881,6 +881,37 @@ async function eliminarValoracion(
           </div>
         )}
 
+        {/* PODIO DE LA CLASIFICACIÓN: solo árbitros con partidos valorados */}
+        {!cargando && !errorCarga && filas.some(f => f.partidosArbitrados > 0) && (
+          <section aria-label="Podio de los tres primeros clasificados" className="mt-8 rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950/85 via-slate-950 to-slate-900 p-5 shadow-[0_25px_70px_rgba(2,6,23,0.28)] sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-300">Temporada 2026/27</p>
+                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Podio de árbitros</h2>
+              </div>
+              <p className="text-sm font-bold text-slate-300">{orden === "media" ? "Clasificación por nota media" : "Clasificación por puntos acumulados"}</p>
+            </div>
+            <div className="mt-8 grid items-end gap-4 sm:grid-cols-3">
+              {([1,0,2] as const).map(pos => {
+                const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
+                if (!f) return <div key={pos} className="hidden sm:block" />;
+                const primero = pos === 0;
+                return <article key={f.refereeId} className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/50 bg-gradient-to-b from-amber-400/20 to-white/5 shadow-[0_16px_45px_rgba(245,158,11,0.12)] sm:pb-9" : "border-white/15 bg-white/[0.065]"}`}>
+                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-sm font-black text-white">{pos+1}º</div>
+                  <div className={`mx-auto mt-4 flex items-end justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/95 ${primero ? "h-36 w-32" : "h-28 w-28"}`}>
+                    <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain" />
+                  </div>
+                  <h3 className="mt-4 min-h-[50px] text-lg font-black leading-snug text-white">{f.nombre}</h3>
+                  <p className={`mt-3 text-3xl font-black tabular-nums ${primero ? "text-amber-200" : "text-blue-200"}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
+                  <p className="mt-3 text-xs text-slate-300">{f.partidosArbitrados} partidos valorados</p>
+                </article>;
+              })}
+            </div>
+            <p className="mt-5 text-center text-xs text-slate-400">El podio cambia automáticamente según el valorador y la clasificación seleccionada.</p>
+          </section>
+        )}
+
         {/* TABLA */}
         {!cargando && !errorCarga && (
           <section className="mt-8 overflow-hidden rounded-[28px] border border-blue-400/15 bg-slate-950/60 shadow-[0_25px_70px_rgba(2,6,23,0.3)]">

@@ -45,12 +45,18 @@ export default function EquipoArbitralAmpliado({ matchId, compacto = false, most
     ["AVAR", getRefereeById(equipo.avar)?.name ?? equipo.avar],
   ];
   return <section className={compacto ? "mt-5" : "mx-auto mt-8 max-w-5xl"}>
-    <h3 className="mb-3 text-sm font-black uppercase tracking-widest text-blue-300">Equipo arbitral completo</h3>
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {puestos.map(([titulo, nombre]) =>
-        <div key={titulo} className="rounded-xl border border-white/15 bg-white/5 p-3">
-          <p className="text-xs font-black uppercase text-slate-400">{titulo}</p>
-          <p className="mt-1 text-sm font-semibold text-white">{nombre || "Pendiente de designación"}</p>
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <h3 className="text-xs font-black uppercase tracking-[0.16em] text-blue-200">Equipo arbitral</h3>
+      <span className="text-xs font-medium text-slate-400">{puestos.filter(([, nombre]) => Boolean(nombre)).length} de {puestos.length} puestos designados</span>
+    </div>
+    <div className={`grid gap-2 sm:grid-cols-2 ${mostrarPrincipalVAR ? "xl:grid-cols-3" : "lg:grid-cols-4"}`}>
+      {puestos.map(([titulo, nombre], i) =>
+        <div key={titulo} className={`min-w-0 rounded-xl border p-3.5 transition-colors ${nombre ? "border-blue-400/20 bg-blue-400/[0.075]" : "border-white/10 bg-white/[0.025]"}`}>
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-[10px] font-black text-blue-200">{i+1}</span>
+            <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">{titulo}</p>
+          </div>
+          <p className={`mt-2 break-words text-sm font-semibold leading-snug ${nombre ? "text-white" : "italic text-slate-500"}`}>{nombre || "Pendiente"}</p>
         </div>)}
     </div>
   </section>;

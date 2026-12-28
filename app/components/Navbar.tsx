@@ -18,6 +18,7 @@ const enlaces = [
   { href: "/partidos", texto: "Partidos" },
   { href: "/valoraciones", texto: "Valoraciones" },
   { href: "/rankings", texto: "Rankings" },
+  { href: "/estadisticas", texto: "Estadísticas" },
   { href: "/datos", texto: "Datos" },
 ];
 

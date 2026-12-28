@@ -737,15 +737,15 @@ function KitSelectorContent() {
         </header>
 
         {integrado && (
-          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-yellow-400/30 bg-yellow-500/10 ${ocultoKit ? "mb-1 p-2" : "mb-4 p-4"}`}>
+          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-yellow-300/30 bg-gradient-to-r from-yellow-500/[0.12] via-slate-950/80 to-slate-950/80 shadow-[0_12px_35px_rgba(2,6,23,0.2)] ${ocultoKit ? "mb-1 p-2" : "mb-4 p-4"}`}>
             <div>
-              <h2 className={ocultoKit ? "text-sm font-bold" : "text-lg font-black"}>Kit Selector del partido</h2>
+              <h2 className={ocultoKit ? "text-sm font-bold" : "text-lg font-black tracking-tight"}>Kit Selector del partido</h2>
               {!ocultoKit && <p className="text-xs text-slate-300">{confirmado && !editando ? "Equipaciones confirmadas" : "Selecciona jugadores, porteros y árbitro"}</p>}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {confirmado && !editando ? (
                 <button type="button"
-                  className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white"
+                  className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-500"
                   onClick={() => {
                     setEditando(true);
                     setOcultoKit(false);
@@ -754,7 +754,7 @@ function KitSelectorContent() {
                 </button>
               ) : (
                 <button type="button"
-                  className="rounded-lg bg-yellow-300 px-3 py-2 text-sm font-bold text-slate-950 disabled:opacity-40"
+                  className="rounded-lg bg-yellow-300 px-3 py-2 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-yellow-200 disabled:opacity-40"
                   onClick={guardarEquipaciones}
                   disabled={guardando || cargando}>
                   {guardando ? "Guardando…" : "Guardar equipaciones"}
@@ -777,7 +777,7 @@ function KitSelectorContent() {
           className={integrado && ocultoKit ? "hidden" : "min-w-0 border-0 p-0"}>
         <section className={`${integrado ? "mt-2 md:grid-cols-3" : "mt-10 xl:grid-cols-[1fr_1fr_1fr]"} grid gap-3`}>
           {/* ================= LOCAL ================= */}
-          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-black/35 p-3" : "rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md"}>
+          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-3 shadow-[0_12px_32px_rgba(2,6,23,0.2)]" : "rounded-[30px] border border-white/20 bg-slate-950/70 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="flex items-center gap-4">
               {homeTeam?.crest && (
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2">
@@ -805,7 +805,7 @@ function KitSelectorContent() {
           </article>
 
           {/* ================= ÁRBITRO ================= */}
-          <article className={integrado ? "min-w-0 self-start rounded-2xl border border-yellow-400/30 bg-black/45 p-3" : "self-start rounded-[32px] border border-yellow-400/30 bg-black/45 p-6 shadow-2xl backdrop-blur-md"}>
+          <article className={integrado ? "min-w-0 self-start rounded-2xl border border-amber-300/40 bg-gradient-to-b from-slate-900/95 to-slate-950/90 p-3 shadow-[0_15px_40px_rgba(245,158,11,0.1)]" : "self-start rounded-[30px] border border-amber-300/40 bg-slate-950/80 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="text-center">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-yellow-300">Equipo arbitral</p>
               <h2 className="mt-2 text-3xl font-black">Árbitro</h2>
@@ -824,7 +824,7 @@ function KitSelectorContent() {
           </article>
 
           {/* ================= VISITANTE ================= */}
-          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-black/35 p-3" : "rounded-[32px] border border-white/15 bg-black/35 p-6 shadow-2xl backdrop-blur-md"}>
+          <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-3 shadow-[0_12px_32px_rgba(2,6,23,0.2)]" : "rounded-[30px] border border-white/20 bg-slate-950/70 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="flex items-center gap-4">
               {awayTeam?.crest && (
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2">

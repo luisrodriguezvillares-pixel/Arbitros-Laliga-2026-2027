@@ -37,6 +37,12 @@ const sections = [
     href: "/rankings",
     icon: "🏆",
   },
+  {
+    title: "Estadísticas",
+    description: "Evolución por jornadas y comparaciones con datos reales de las valoraciones.",
+    href: "/estadisticas",
+    icon: "📈",
+  },
 ];
 
 export default function HomePage() {

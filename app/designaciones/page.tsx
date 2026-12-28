@@ -3,6 +3,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { matches } from "../data/matches";
+import { teams } from "../data/teams";
+
+const slugsPorNombre: Record<string,string> = {
+  "Deportivo Alavés":"deportivo-alaves","Getafe CF":"getafe-cf",
+  "Atlético de Madrid":"atletico-de-madrid","Málaga CF":"malaga-cf",
+  "RC Celta":"celta","CA Osasuna":"ca-osasuna","RC Deportivo":"rc-deportivo",
+  "Elche CF":"elche-cf","RCD Espanyol de Barcelona":"rcd-espanyol-de-barcelona",
+  "Levante UD":"levante-ud","FC Barcelona":"fc-barcelona","Athletic Club":"athletic-club",
+  "R. Racing Club":"r-racing-club","Villarreal CF":"villarreal-cf","Real Madrid":"real-madrid",
+  "Real Sociedad":"real-sociedad","Sevilla FC":"sevilla-fc","Rayo Vallecano":"rayo-vallecano",
+  "Valencia CF":"valencia-cf","Real Betis":"real-betis",
+};
+function escudo(nombre:string) {
+  return teams.find(t=>t.slug===slugsPorNombre[nombre])?.crest ?? null;
+}
+
 import EquipoArbitralAmpliado from "../components/EquipoArbitralAmpliado";
 
 type Designacion = {
@@ -272,7 +288,21 @@ export default function DesignacionesPage() {
                   .sort((a,b) => (`${a.scheduledDate}T${a.kickoffTime ?? "23:59"}`)
                     .localeCompare(`${b.scheduledDate}T${b.kickoffTime ?? "23:59"}`))
                   .map(partido => <article key={partido.id} className="group rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
-                    <h3 className="text-lg font-black leading-snug sm:text-xl">{partido.homeTeam} – {partido.awayTeam}</h3>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
+                        {escudo(partido.homeTeam) && <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm">
+                          <img src={escudo(partido.homeTeam)!} alt={partido.homeTeam} className="h-full w-full object-contain" />
+                        </div>}
+                        <span className="min-w-0 flex-1 text-right text-sm font-black leading-tight sm:text-base">{partido.homeTeam}</span>
+                      </div>
+                      <span className="shrink-0 rounded-lg border border-white/10 bg-white/10 px-2 py-1 text-xs font-black text-blue-200">VS</span>
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <span className="min-w-0 flex-1 text-sm font-black leading-tight sm:text-base">{partido.awayTeam}</span>
+                        {escudo(partido.awayTeam) && <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm">
+                          <img src={escudo(partido.awayTeam)!} alt={partido.awayTeam} className="h-full w-full object-contain" />
+                        </div>}
+                      </div>
+                    </div>
                     <p className="mt-2 text-xs font-bold tracking-wide text-blue-200">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
                     <EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto />
                   </article>)}
