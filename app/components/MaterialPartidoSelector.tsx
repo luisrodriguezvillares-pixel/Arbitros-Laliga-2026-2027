@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { datosSilbatos2027 } from "../data/materialArbitros2027";
+import { referees } from "../data/referees";
 
 export type EstadoSilbato = "pendiente" | "correcto" | "incorrecto" | "duda";
 export type ManoMunequera = "pendiente" | "no" | "izquierda" | "derecha" | "ambas";
@@ -95,11 +97,13 @@ export default function MaterialPartidoSelector({
       </div>
 
       <div className="rounded-xl border border-white/10 bg-slate-900/65 p-3">
-        <div className="flex items-center gap-3">
-          <img src="/material-arbitral/silbato.svg" alt="Ilustración del silbato arbitral" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" />
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-2 sm:h-20 sm:w-56">
+            <img src="/material-arbitral/silbato.svg" alt="Ilustración del silbato arbitral" className="h-full w-full object-contain" />
+          </div>
           <div className="min-w-0">
             <p className="text-sm font-bold">Silbato</p>
-            <p className="text-xs text-slate-200">{cargando ? "Consultando ficha…" : silbatoFicha || "Modelo sin registrar"}</p>
+            <p className="text-xs text-slate-200">{cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[referees.find(r => normalizar(r.name) === normalizar(nombreArbitro))?.id ?? ""] || "Modelo sin registrar"}</p>
             <p className="text-[11px] text-slate-400">Imagen orientativa: no cambia al corregir el modelo.</p>
           </div>
         </div>

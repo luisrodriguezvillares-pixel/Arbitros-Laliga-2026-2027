@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { matches } from "../data/matches";
 import { referees } from "../data/referees";
+import { datosSilbatos2027, munequerasIniciales2027 } from "../data/materialArbitros2027";
 
 type ArbitroDetalle = {
   nombre_apellidos: string;
@@ -53,12 +54,16 @@ export default function RefereeModal({
   onClose,
 }: RefereeModalProps) {
   const edad = calcularEdad(arbitro.fecha_nacimiento);
-  const [llevaMunequera, setLlevaMunequera] = useState(false);
+  const [llevaMunequera, setLlevaMunequera] = useState(() => {
+    const id = referees.find(r => r.name === arbitro.nombre_apellidos)?.id;
+    return id ? munequerasIniciales2027.has(id) : false;
+  });
   const [errorMunequera, setErrorMunequera] = useState("");
 
   useEffect(() => {
     let cancelado = false;
-    setLlevaMunequera(false);
+    const fichaInicial = referees.find(r => r.name === arbitro.nombre_apellidos);
+    setLlevaMunequera(fichaInicial ? munequerasIniciales2027.has(fichaInicial.id) : false);
     setErrorMunequera("");
 
     async function consultarUltimaMunequera() {
@@ -110,7 +115,7 @@ export default function RefereeModal({
       const dato = (ultimo?.seleccion as {
         material?: { munequera?: string }
       } | null)?.material?.munequera;
-      if (!cancelado) setLlevaMunequera(
+      if (!cancelado && dato) setLlevaMunequera(
         dato === "izquierda" || dato === "derecha" || dato === "ambas"
       );
     }
@@ -137,20 +142,12 @@ export default function RefereeModal({
           ×
         </button>
 
- <div className="flex flex-col">         <section className="relative bg-slate-100 flex justify-center">
-            <img
-  src={fotoUrl}
-  alt={arbitro.nombre_apellidos}
-  className="w-full max-h-[520px] object-contain"
-/>
-
-            {arbitro.fifa && (
-              <img
-                src="/fifa-referee-2026.png"
-                alt="Árbitro FIFA"
-                className="absolute right-5 top-40 h-20 w-auto object-contain mix-blend-multiply drop-shadow-md"
-              />
-            )}
+ <div className="flex flex-col">
+          <section className="flex justify-center bg-slate-100 p-4 sm:p-6">
+            <div className="aspect-[1.08] w-full max-w-[470px] overflow-hidden rounded-xl bg-white">
+              <img src={fotoUrl} alt={arbitro.nombre_apellidos}
+                className="h-full w-full object-contain" />
+            </div>
           </section>
 
           <section className="p-7 md:p-10">
@@ -196,7 +193,7 @@ export default function RefereeModal({
             <div className="mt-8 space-y-4">
               <DatoGrande
                 titulo="Su silbato"
-                contenido={arbitro.silbato || "-"}
+                contenido={arbitro.silbato || datosSilbatos2027[referees.find(r => r.name === arbitro.nombre_apellidos)?.id ?? ""] || "-"}
               />
 
               <DatoGrande

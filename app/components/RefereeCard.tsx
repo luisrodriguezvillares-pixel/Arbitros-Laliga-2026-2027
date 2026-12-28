@@ -49,35 +49,19 @@ export default function RefereeCard({
         hover:shadow-[0_24px_55px_rgba(37,99,235,0.22)]
       "
     >
-      <div className="relative bg-white">
+      <div className="relative aspect-[1.08] overflow-hidden bg-white">
         {/* Foto real del árbitro */}
         <img
           src={fotoUrl}
           alt={nombre}
           className="
-            block h-auto w-full
+            block h-full w-full object-contain
             transition-transform duration-500
             group-hover:scale-[1.015]
           "
         />
 
-        {/* Escarapela FIFA */}
-        {fifa && (
-          <img
-            src="/fifa-referee-2026.png"
-            alt="Árbitro FIFA"
-            className="
-              absolute
-              right-4
-              top-32
-              h-16
-              w-auto
-              object-contain
-              mix-blend-multiply
-              drop-shadow-md
-            "
-          />
-        )}
+
       </div>
 
       <div className="border-t border-slate-200 px-6 py-6">
