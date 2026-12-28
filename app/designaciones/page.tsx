@@ -263,16 +263,17 @@ export default function DesignacionesPage() {
               )}
             </section>
 
-            <section className="mt-10">
-              <h2 className="text-2xl font-black text-slate-950">Equipo arbitral por partido</h2>
+            <section className="mt-10 rounded-[30px] border border-slate-200 bg-white/70 p-5 shadow-[0_16px_45px_rgba(15,23,42,0.07)] sm:p-7">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Designaciones por encuentro</p>
+              <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">Equipo arbitral por partido</h2>
               <p className="mt-2 text-sm text-slate-600">Árbitro principal, dos asistentes, cuarto árbitro, VAR y AVAR.</p>
-              <div className="mt-5 grid gap-4">
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {matches.filter(partido => partido.matchday === numeroJornada)
                   .sort((a,b) => (`${a.scheduledDate}T${a.kickoffTime ?? "23:59"}`)
                     .localeCompare(`${b.scheduledDate}T${b.kickoffTime ?? "23:59"}`))
-                  .map(partido => <article key={partido.id} className="rounded-2xl bg-slate-950 p-5 text-white">
-                    <h3 className="text-lg font-black">{partido.homeTeam} – {partido.awayTeam}</h3>
-                    <p className="text-xs text-slate-400">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
+                  .map(partido => <article key={partido.id} className="group rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
+                    <h3 className="text-lg font-black leading-snug sm:text-xl">{partido.homeTeam} – {partido.awayTeam}</h3>
+                    <p className="mt-2 text-xs font-bold tracking-wide text-blue-200">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
                     <EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto />
                   </article>)}
               </div>
@@ -287,7 +288,7 @@ export default function DesignacionesPage() {
                 Cambiar de jornada
               </h2>
 
-              <div className="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
+              <div className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 md:grid-cols-8 lg:grid-cols-10">
                 {jornadas.map((jornada) => {
                   const seleccionada =
                     jornada.numero === numeroJornada;

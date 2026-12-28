@@ -579,20 +579,24 @@ valorador_nombre:
       .filter((partido) => partido.matchday === jornadaSeleccionada)
       .sort((a, b) => `${a.scheduledDate}T${a.kickoffTime ?? "23:59"}`.localeCompare(`${b.scheduledDate}T${b.kickoffTime ?? "23:59"}`));
     return (
-      <main className="min-h-screen bg-slate-950 px-5 py-12 text-white">
+      <main className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 px-5 py-12 text-white">
         <div className="mx-auto max-w-5xl">
-          <h1 className="text-4xl font-black">Valoraciones arbitrales</h1>
+          <div className="relative overflow-hidden rounded-[30px] border border-blue-400/20 bg-white/[0.05] p-6 shadow-[0_20px_55px_rgba(2,6,23,0.18)] sm:p-8">
+            <div className="pointer-events-none absolute -right-12 -top-14 h-48 w-48 rounded-full border-[20px] border-blue-400/10" />
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-blue-300">LaLiga EA Sports · 2026/27</p>
+            <h1 className="relative mt-3 text-4xl font-black">Valoraciones arbitrales</h1>
           <p className="mt-3 text-slate-300">Selecciona una jornada y después el partido que quieras valorar.</p>
+          </div>
           <label htmlFor="jornada-valoraciones" className="mt-8 block font-bold">Jornada</label>
-          <select id="jornada-valoraciones" value={jornadaSeleccionada} onChange={(e) => setJornadaSeleccionada(Number(e.target.value))} className="mt-2 w-full max-w-xs rounded-xl border border-white/20 bg-slate-800 px-4 py-3 text-white">
+          <select id="jornada-valoraciones" value={jornadaSeleccionada} onChange={(e) => setJornadaSeleccionada(Number(e.target.value))} className="mt-2 w-full max-w-xs rounded-xl border border-blue-400/30 bg-slate-900 px-4 py-3 font-bold text-white shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20">
             {Array.from({ length: 38 }, (_, index) => index + 1).map((numero) => <option key={numero} value={numero}>Jornada {numero}</option>)}
           </select>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {partidosDeJornada.map((partido) => (
-              <Link key={partido.id} href={`/valoraciones?partido=${encodeURIComponent(partido.id)}`} className="rounded-2xl border border-white/15 bg-white/5 p-5 transition hover:border-blue-400 hover:bg-white/10">
+              <Link key={partido.id} href={`/valoraciones?partido=${encodeURIComponent(partido.id)}`} className="group relative overflow-hidden rounded-[22px] border border-blue-400/15 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-5 shadow-[0_10px_30px_rgba(2,6,23,0.12)] transition duration-300 hover:-translate-y-1 hover:border-blue-400/60 hover:bg-blue-500/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400">
                 <span className="text-sm font-bold text-blue-300">Jornada {partido.matchday} · {partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</span>
                 <span className="mt-2 block text-lg font-black">{partido.homeTeam} – {partido.awayTeam}</span>
-                <span className="mt-3 block text-sm font-bold text-blue-300">Valorar partido →</span>
+                <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600/20 px-3 py-2 text-xs font-black uppercase tracking-wide text-blue-200 transition group-hover:bg-blue-600 group-hover:text-white">Valorar partido →</span>
               </Link>
             ))}
             {partidosDeJornada.length === 0 && <p className="text-slate-300">No hay partidos cargados para esta jornada.</p>}
@@ -611,12 +615,13 @@ valorador_nombre:
   }}
 >      <div className="mx-auto max-w-7xl">
         {/* CABECERA */}
-        <header>
-          <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-300">
+        <header className="relative overflow-hidden rounded-[30px] border border-blue-400/20 bg-slate-950/60 p-6 shadow-[0_20px_60px_rgba(2,6,23,0.3)] backdrop-blur-md sm:p-8">
+          <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border-[24px] border-blue-400/10" />
+          <p className="relative text-sm font-black uppercase tracking-[0.24em] text-blue-300">
             LaLiga EA Sports 2026/2027
           </p>
 
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+          <h1 className="relative mt-3 text-4xl font-black tracking-tight sm:text-5xl">
             Valoraciones arbitrales
           </h1>
           <div className="mt-4">
@@ -818,7 +823,7 @@ valorador_nombre:
         </header>
 
         {/* RESUMEN DEL PARTIDO */}
-        <section className="mt-10 rounded-[32px] border-2 border-slate-400/30 bg-slate-950/20 p-6 shadow-2xl">
+        <section className="mt-10 rounded-[30px] border border-blue-400/25 bg-slate-950/55 p-5 shadow-[0_18px_55px_rgba(2,6,23,0.3)] backdrop-blur-sm sm:p-7">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
             Partido
           </p>
@@ -932,7 +937,7 @@ valorador_nombre:
         <EquipoArbitralAmpliado matchId={match.id} compacto />
 
         {/* KIT SELECTOR DEL PARTIDO */}
-        <section className="mt-8 rounded-[28px] border border-yellow-400/35 bg-slate-950/50 p-3 sm:p-5">
+        <section className="mt-8 overflow-hidden rounded-[28px] border border-yellow-400/35 bg-slate-950/70 p-3 shadow-[0_18px_50px_rgba(2,6,23,0.3)] sm:p-5">
           <iframe title="Kit Selector del partido" key={match?.id}
             src={`/kit-selector?partido=${encodeURIComponent(match!.id)}&integrado=1&version=betis-alt2-atleti-portero4`}
             className="w-full rounded-xl border-0 bg-slate-950"

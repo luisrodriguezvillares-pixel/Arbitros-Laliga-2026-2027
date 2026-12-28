@@ -763,27 +763,28 @@ async function eliminarValoracion(
 }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-5 py-10 text-white sm:px-8">
+    <main className="min-h-screen bg-gradient-to-b from-slate-950 via-[#091632] to-slate-950 px-5 py-10 text-white sm:px-8">
       <div className="mx-auto max-w-[1800px]">
 
         {/* CABECERA */}
-        <header>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-300">
+        <header className="relative overflow-hidden rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950 via-slate-950 to-slate-900 px-6 py-9 shadow-[0_20px_60px_rgba(2,6,23,0.24)] sm:px-10">
+          <div className="pointer-events-none absolute -right-14 -top-16 h-56 w-56 rounded-full border-[24px] border-blue-400/10" />
+          <p className="relative text-sm font-black uppercase tracking-[0.22em] text-blue-300">
             LaLiga EA Sports 2026/2027
           </p>
 
-          <h1 className="mt-2 text-4xl font-black sm:text-5xl">
+          <h1 className="relative mt-3 text-4xl font-black sm:text-5xl">
             Ranking de árbitros
           </h1>
 
-          <p className="mt-3 max-w-3xl text-slate-400">
+          <p className="relative mt-3 max-w-3xl text-slate-300">
             Clasificación automática según las valoraciones
             registradas durante la temporada.
           </p>
         </header>
 
         {/* VISTA */}
-        <section className="mt-8 rounded-[30px] border border-white/10 bg-white/5 p-5">
+        <section className="mt-8 rounded-[28px] border border-blue-400/15 bg-white/[0.055] p-5 shadow-[0_14px_45px_rgba(2,6,23,0.18)] sm:p-6">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
             Valoraciones
           </p>
@@ -882,7 +883,7 @@ async function eliminarValoracion(
 
         {/* TABLA */}
         {!cargando && !errorCarga && (
-          <section className="mt-8 overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.03] shadow-2xl">
+          <section className="mt-8 overflow-hidden rounded-[28px] border border-blue-400/15 bg-slate-950/60 shadow-[0_25px_70px_rgba(2,6,23,0.3)]">
             <div className="overflow-x-auto">
               <table className="min-w-full border-collapse">
                 <thead>
