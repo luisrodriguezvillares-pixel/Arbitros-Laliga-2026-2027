@@ -88,26 +88,27 @@ export default function PartidosPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-white to-slate-100 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-6xl">
 
         {/* CABECERA */}
-        <header>
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-700">
+        <header className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 px-6 py-9 text-white shadow-[0_20px_55px_rgba(15,23,42,0.18)] sm:px-10">
+          <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full border-[24px] border-white/5" />
+          <p className="relative text-sm font-black uppercase tracking-[0.22em] text-blue-300">
             LaLiga EA Sports 2026/2027
           </p>
 
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">
+          <h1 className="relative mt-3 text-4xl font-black tracking-tight text-white md:text-5xl">
             Partidos
           </h1>
 
-          <p className="mt-3 text-lg font-semibold text-slate-500">
+          <p className="relative mt-3 text-lg font-semibold text-slate-300">
             Calendario completo de la temporada
           </p>
         </header>
 
         {/* SELECTOR DE JORNADAS */}
-        <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+        <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_10px_35px_rgba(15,23,42,0.09)]">
           <div className="flex items-center gap-3">
 
             <button
@@ -179,7 +180,7 @@ export default function PartidosPage() {
             return (
               <article
                 key={match.id}
-                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl"
+                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_22px_55px_rgba(37,99,235,0.15)]"
               >
 
                 <div className="p-6">
@@ -202,16 +203,16 @@ export default function PartidosPage() {
                   </div>
 
                   {/* EQUIPOS */}
-                  <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+                  <div className="mt-7 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
 
                     {/* LOCAL */}
                     <div className="flex min-w-0 flex-col items-center text-center">
 
-                      <p className="min-h-12 text-lg font-black leading-tight text-slate-950">
+                      <p className="min-h-12 text-sm font-black leading-tight text-slate-950 sm:text-lg">
                         {match.homeTeam}
                       </p>
 
-                      <div className="mt-4 flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 p-2">
+                      <div className="mt-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 p-2 ring-1 ring-slate-100 sm:h-28 sm:w-28">
 
                         {homeTeam?.crest ? (
                           <img
@@ -234,8 +235,8 @@ export default function PartidosPage() {
                     </div>
 
                     {/* HORA */}
-                    <div className="min-w-24 text-center">
-                      <p className="text-3xl font-black tabular-nums text-slate-950">
+                    <div className="min-w-16 text-center sm:min-w-24">
+                      <p className="text-2xl font-black tabular-nums tracking-tight text-blue-950 sm:text-3xl">
                         {match.kickoffTime ?? ""}
                       </p>
                     </div>
@@ -243,11 +244,11 @@ export default function PartidosPage() {
                     {/* VISITANTE */}
                     <div className="flex min-w-0 flex-col items-center text-center">
 
-                      <p className="min-h-12 text-lg font-black leading-tight text-slate-950">
+                      <p className="min-h-12 text-sm font-black leading-tight text-slate-950 sm:text-lg">
                         {match.awayTeam}
                       </p>
 
-                      <div className="mt-4 flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-slate-50 p-2">
+                      <div className="mt-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 p-2 ring-1 ring-slate-100 sm:h-28 sm:w-28">
 
                         {awayTeam?.crest ? (
                           <img
