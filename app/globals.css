@@ -24,3 +24,77 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Movimiento editorial en Partidos: sin gráficos artificiales ni tocar los datos */
+@keyframes partidos-aparecer {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes partidos-titulo-entrada {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes partidos-brillo {
+  0%, 65%, 100% { transform: translateX(-180%) skewX(-23deg); }
+  82% { transform: translateX(650%) skewX(-23deg); }
+}
+.partidos-card-entrada {
+  animation: partidos-aparecer .58s cubic-bezier(.2,.8,.2,1) both;
+}
+.partidos-titulo {
+  animation: partidos-titulo-entrada .65s ease-out both;
+}
+.partidos-hero::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 14%;
+  height: 180%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent);
+  transform: translateX(-180%) skewX(-23deg);
+  animation: partidos-brillo 9s ease-in-out 1.2s infinite;
+}
+.partidos-jornada-boton {
+  transition: background-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.partidos-jornada-boton:hover { transform: translateY(-2px); }
+.partidos-marcador {
+  transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.partidos-card-entrada:hover .partidos-marcador {
+  border-color: rgba(96,165,250,.4);
+  box-shadow: inset 0 0 0 1px rgba(147,197,253,.12);
+}
+.partidos-escudo {
+  transition: transform .42s cubic-bezier(.2,.85,.2,1), box-shadow .42s ease;
+}
+.partidos-card-entrada:hover .partidos-escudo {
+  transform: translateY(-5px) scale(1.055);
+  box-shadow: 0 12px 23px rgba(30,58,138,.14);
+}
+.partidos-hora {
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.partidos-card-entrada:hover .partidos-hora {
+  transform: scale(1.06);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 24px rgba(37,99,235,.12);
+}
+.partidos-estadio { transition: filter .5s ease, transform .65s ease; }
+.partidos-card-entrada:hover .partidos-estadio { transform: scale(1.025); filter: saturate(1.08); }
+.partidos-enlace { transition: background-color .3s ease, letter-spacing .3s ease; }
+.partidos-enlace:hover { letter-spacing: .035em; }
+@media (prefers-reduced-motion: reduce) {
+  .partidos-card-entrada, .partidos-titulo, .partidos-hero::after {
+    animation: none !important;
+  }
+  .partidos-escudo, .partidos-hora, .partidos-estadio, .partidos-enlace, .partidos-jornada-boton, .partidos-marcador {
+    transition: none !important;
+  }
+  .partidos-card-entrada:hover .partidos-escudo,
+  .partidos-card-entrada:hover .partidos-hora,
+  .partidos-card-entrada:hover .partidos-estadio,
+  .partidos-jornada-boton:hover { transform: none !important; }
+}
