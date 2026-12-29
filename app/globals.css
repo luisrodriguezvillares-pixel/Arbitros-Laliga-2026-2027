@@ -542,3 +542,154 @@ body {
 @media (prefers-reduced-motion: reduce){
  .gran-derbi-cabecera h3,.gran-derbi-cabecera::after,.clasico-tarjeta::before,.clasico-tarjeta-cabecera::after,.clasico-tarjeta-titulo,.gran-derbi-detalle-adornos {animation:none!important;}
 }
+
+/* Tarjeta ENTERA con identidad, no solo el encabezado. La zona de escudos, la
+   fecha, el estadio (también su fotografía) y el pie forman un único diseño. */
+.derbi-gran.derbi-tarjeta {
+  --especial-fondo:linear-gradient(120deg,#0c3769,#1455a0);
+  --especial-acento:#d8f6ff;
+  color:#fff !important;
+  background:var(--especial-fondo) !important;
+  isolation:isolate;
+}
+.derbi-gran.gran-gallego {
+  --especial-fondo:linear-gradient(136deg,#1775a8 0%,#07527f 43%,#102d73 100%);
+  --especial-acento:#bcecff;
+}
+.derbi-gran.gran-madrileno {
+  --especial-fondo:linear-gradient(115deg,#27324b 0%,#0d1934 46%,#941d30 100%);
+  --especial-acento:#fff3f1;
+}
+.derbi-gran.gran-sevillano {
+  --especial-fondo:linear-gradient(115deg,#9a202c 0%,#711a2d 31%,#f8f8f7 49.5%,#f8f8f7 50.5%,#105e3f 69%,#087544 100%);
+  --especial-acento:#ffffff;
+}
+.derbi-gran.gran-vasco {
+  --especial-fondo:linear-gradient(114deg,#ab1f32 0%,#861d30 32%,#f6f7fa 49.5%,#f6f7fa 50.5%,#18477e 67%,#0c5ba6 100%);
+  --especial-acento:#ffffff;
+}
+.derbi-gran.gran-barcelones {
+  --especial-fondo:linear-gradient(110deg,#7e173d 0%,#14386c 30%,#7e173d 46%,#f5f8ff 50%,#12529b 55%,#0c3671 100%);
+  --especial-acento:#e1eaff;
+}
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo {
+  background:linear-gradient(180deg,rgba(5,14,32,.12),rgba(4,12,30,.19)) !important;
+}
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo > .flex.flex-wrap {
+  border-radius:12px;
+}
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo .text-slate-400,
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo .text-slate-700 {
+  color:#e4edfa !important;
+}
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo .text-slate-950 {
+  color:#fff !important;
+}
+.derbi-gran.derbi-tarjeta .especial-tarjeta-cuerpo > .pointer-events-none.text-blue-900 {
+  color:#fff !important;opacity:.1 !important;
+}
+.derbi-gran.derbi-tarjeta .partidos-marcador {
+  background:rgba(5,15,37,.62) !important;
+  border:1px solid rgba(255,255,255,.3) !important;
+  box-shadow:inset 0 1px 25px rgba(255,255,255,.035),0 10px 24px rgba(0,0,0,.13);
+  backdrop-filter:blur(8px);
+}
+.derbi-gran.derbi-tarjeta .partidos-marcador .text-slate-950 {
+  color:#fff !important;
+}
+.derbi-gran.derbi-tarjeta .partidos-hora {
+  background:rgba(255,255,255,.94) !important;
+  border:1px solid var(--especial-acento) !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.2) !important;
+}
+.derbi-gran.derbi-tarjeta .partidos-hora p {
+  color:#0a1c3e !important;
+}
+.derbi-gran.derbi-tarjeta .partidos-escudo {
+  background:#fff !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.26),0 0 0 2px rgba(255,255,255,.37) !important;
+}
+.derbi-gran.derbi-tarjeta .especial-estadio-texto {
+  border-color:rgba(255,255,255,.25) !important;
+}
+.derbi-gran.derbi-tarjeta .especial-estadio-texto p:first-child {
+  color:#d5e4f7 !important;
+}
+.derbi-gran.derbi-tarjeta .especial-estadio-texto p:last-child {
+  color:#fff !important;
+}
+.derbi-gran.derbi-tarjeta .especial-estadio-zona {
+  background:rgba(4,14,37,.28) !important;
+  border-color:rgba(255,255,255,.2) !important;
+}
+.derbi-gran.derbi-tarjeta .especial-estadio-zona .partidos-estadio {
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 8px 26px rgba(0,0,0,.17);
+}
+.derbi-gran.derbi-tarjeta .especial-boton-zona {
+  background:rgba(4,13,35,.49) !important;
+  border-color:rgba(255,255,255,.22) !important;
+}
+.derbi-gran.derbi-tarjeta .especial-boton-zona .derbi-enlace {
+  color:#fff;
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 5px 17px rgba(0,0,0,.2);
+}
+.derbi-gran.derbi-tarjeta .gran-derbi-cabecera {
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 8px 25px rgba(0,0,0,.17);
+}
+/* El Clásico es aún más singular: fondo grafito/navy y matices de ambos clubes. */
+.clasico-tarjeta {
+  color:#fff !important;
+  background:linear-gradient(126deg,#e7e8ec 0%,#778096 17%,#0c1a37 29%,#08152f 57%,#3b1a3b 80%,#89183d 100%) !important;
+}
+.clasico-tarjeta .especial-tarjeta-cuerpo {
+  background:linear-gradient(180deg,rgba(4,11,30,.16),rgba(4,10,27,.28)) !important;
+}
+.clasico-tarjeta .especial-tarjeta-cuerpo .text-slate-400,
+.clasico-tarjeta .especial-tarjeta-cuerpo .text-slate-700 {
+  color:#e4e6f4 !important;
+}
+.clasico-tarjeta .especial-tarjeta-cuerpo .text-slate-950 {
+  color:#fff !important;
+}
+.clasico-tarjeta .especial-tarjeta-cuerpo > .pointer-events-none.text-blue-900 {
+  color:#fff !important;opacity:.1 !important;
+}
+.clasico-tarjeta .partidos-marcador {
+  background:rgba(5,15,38,.68) !important;
+  border:1px solid rgba(238,207,144,.6) !important;
+  box-shadow:inset 0 0 25px rgba(234,197,122,.05),0 9px 27px rgba(0,0,0,.25);
+  backdrop-filter:blur(8px);
+}
+.clasico-tarjeta .partidos-marcador .text-slate-950 {color:#fff !important;}
+.clasico-tarjeta .partidos-hora {
+  background:#f7f7f4 !important;
+  border:2px solid #d6b66e !important;
+}
+.clasico-tarjeta .partidos-hora p {color:#0a1735 !important;}
+.clasico-tarjeta .partidos-escudo {
+  background:#fff !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 0 2px rgba(227,195,123,.75) !important;
+}
+.clasico-tarjeta .especial-estadio-texto {
+  border-color:rgba(238,207,144,.35) !important;
+}
+.clasico-tarjeta .especial-estadio-texto p:first-child {color:#edcf91 !important;}
+.clasico-tarjeta .especial-estadio-texto p:last-child {color:#fff !important;}
+.clasico-tarjeta .especial-estadio-zona {
+  background:rgba(5,13,33,.52) !important;
+  border-color:rgba(238,207,144,.27) !important;
+}
+.clasico-tarjeta .especial-estadio-zona .partidos-estadio {
+  border:1px solid rgba(237,207,151,.37);
+  background:rgba(255,255,255,.06);
+  box-shadow:0 9px 28px rgba(0,0,0,.2);
+}
+.clasico-tarjeta .especial-boton-zona {
+  background:rgba(4,12,31,.74) !important;
+  border-color:rgba(237,207,151,.36) !important;
+}
+.clasico-tarjeta .clasico-enlace {box-shadow:0 6px 22px rgba(0,0,0,.3);}

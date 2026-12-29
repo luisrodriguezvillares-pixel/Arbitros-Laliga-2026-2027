@@ -248,7 +248,7 @@ export default function PartidosPage() {
                 } as React.CSSProperties) : {animationDelay:`${Math.min(indice,12)*65}ms`}}
               >
 
-                <div className="relative flex-1 p-4 sm:p-6">
+                <div className="especial-tarjeta-cuerpo relative flex-1 p-4 sm:p-6">
                   {(clasico || derby?.granDerbi) && <div aria-hidden="true" className="especial-marco-visual pointer-events-none absolute inset-0" />}
                   {clasico && (
                     <div className="clasico-tarjeta-cabecera relative z-10 mb-5 overflow-hidden rounded-2xl border border-[#d6bb82]/55 bg-[#071226] px-4 py-4 text-center text-white">
@@ -362,7 +362,7 @@ export default function PartidosPage() {
                   </div>
 
                   {/* ESTADIO */}
-                  <div className="mt-5 border-t border-slate-100 pt-4 text-center">
+                  <div className="especial-estadio-texto mt-5 border-t border-slate-100 pt-4 text-center">
 
                     <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
                       Estadio
@@ -377,7 +377,7 @@ export default function PartidosPage() {
 
                 {/* FOTO DEL ESTADIO COMPLETA */}
                 {homeTeam?.stadiumImage && (
-                  <div className="relative border-t border-slate-100 bg-gradient-to-b from-slate-100 to-slate-50 p-3">
+                  <div className="especial-estadio-zona relative border-t border-slate-100 bg-gradient-to-b from-slate-100 to-slate-50 p-3">
 
                     <img
                       src={homeTeam.stadiumImage}
@@ -389,7 +389,7 @@ export default function PartidosPage() {
                 )}
 
                 {/* BOTÓN */}
-                <div className="mt-auto border-t border-slate-100 bg-white p-4 sm:p-5">
+                <div className="especial-boton-zona mt-auto border-t border-slate-100 bg-white p-4 sm:p-5">
 
                   <Link
   href={`/partidos/${match.id}`}
