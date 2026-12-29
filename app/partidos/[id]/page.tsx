@@ -9,7 +9,7 @@ import EquipoArbitralAmpliado from "../../components/EquipoArbitralAmpliado";
 import EstadoPartido from "../../components/EstadoPartido";
 import { getDerby } from "../../data/derbis";
 import { supabase } from "../../../lib/supabase";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import RefereeModal from "../../components/RefereeModal";
 import VarModal from "../../components/VarModal";
 
@@ -91,6 +91,26 @@ export default function MatchDetailPage() {
 
   const [varSeleccionado, setVarSeleccionado] =
   useState<ArbitroVar | null>(null);
+
+  // La secuencia empieza al llegar a las tarjetas, no al abrir la página.
+  const zonaArbitralRef = useRef<HTMLDivElement | null>(null);
+  const [animarDesignacion, setAnimarDesignacion] = useState(false);
+  useEffect(() => {
+    const elemento = zonaArbitralRef.current;
+    if (!elemento) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setAnimarDesignacion(true);
+      return;
+    }
+    const observador = new IntersectionObserver((entradas) => {
+      if (entradas.some(entrada => entrada.isIntersecting)) {
+        setAnimarDesignacion(true);
+        observador.disconnect();
+      }
+    }, { threshold: 0.18 });
+    observador.observe(elemento);
+    return () => observador.disconnect();
+  }, []);
 
   if (!match) {
     return (
@@ -282,7 +302,7 @@ export default function MatchDetailPage() {
           </div>
 
           {/* ÁRBITRO Y VAR */}
-          <div className="partido-arbitraje-seccion mx-auto mt-10 max-w-5xl min-w-0 sm:mt-12">
+          <div ref={zonaArbitralRef} className={`partido-arbitraje-seccion mx-auto mt-10 max-w-5xl min-w-0 sm:mt-12 ${animarDesignacion ? "arbitraje-activo" : ""}`}>
             <div className="partido-arbitraje-titulo mb-5 flex items-center justify-center gap-3 sm:mb-8">
               <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/30" />
               <div className="text-center">

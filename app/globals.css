@@ -740,27 +740,34 @@ body {
    la izquierda y el VAR entra desde la izquierda hasta su lugar a la derecha.
    El orden de lectura/teclado de las tarjetas se mantiene intacto. */
 @keyframes arbitro-principal-centro-izquierda {
-  0%,35% {opacity:0;transform:translateX(calc(50% + 0.375rem)) scale(.9);filter:blur(8px)}
-  52% {opacity:1;transform:translateX(calc(50% + 0.375rem)) scale(1);filter:blur(0)}
+  0% {opacity:0;transform:translateX(calc(50% + 0.375rem)) scale(.9);filter:blur(8px)}
+  15%,52% {opacity:1;transform:translateX(calc(50% + 0.375rem)) scale(1);filter:blur(0)}
   100% {opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
 }
 @keyframes arbitro-var-entra {
   0% {opacity:0;transform:translateX(-40%) scale(.91);filter:blur(9px)}
   100% {opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
 }
-.partido-arbitraje-seccion .arbitro-card-principal {
-  animation:arbitro-principal-centro-izquierda 1.55s 1.75s cubic-bezier(.22,.73,.24,1) both;
+/* Primero esperamos dos segundos al entrar en pantalla; después la secuencia
+   conserva los tiempos originales (principal 2,5 s y VAR 0,82 s). */
+.partido-arbitraje-seccion:not(.arbitraje-activo) .arbitro-card-principal,
+.partido-arbitraje-seccion:not(.arbitraje-activo) .arbitro-card-var {
+  animation:none !important;
+  opacity:0;
 }
-.partido-arbitraje-seccion .arbitro-card-var {
-  animation:arbitro-var-entra .65s 3.10s cubic-bezier(.15,.83,.28,1) both;
+.partido-arbitraje-seccion.arbitraje-activo .arbitro-card-principal {
+  animation:arbitro-principal-centro-izquierda 2.5s 2s cubic-bezier(.22,.73,.24,1) both;
+}
+.partido-arbitraje-seccion.arbitraje-activo .arbitro-card-var {
+  animation:arbitro-var-entra .82s 3.63s cubic-bezier(.15,.83,.28,1) both;
 }
 @media (min-width:640px) {
   @keyframes arbitro-principal-centro-izquierda-amplio {
-    0%,34% {opacity:0;transform:translateX(calc(50% + 0.875rem)) scale(.9);filter:blur(8px)}
-    52% {opacity:1;transform:translateX(calc(50% + 0.875rem)) scale(1);filter:blur(0)}
+    0% {opacity:0;transform:translateX(calc(50% + 0.875rem)) scale(.9);filter:blur(8px)}
+    15%,52% {opacity:1;transform:translateX(calc(50% + 0.875rem)) scale(1);filter:blur(0)}
     100% {opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
   }
-  .partido-arbitraje-seccion .arbitro-card-principal {
+  .partido-arbitraje-seccion.arbitraje-activo .arbitro-card-principal {
     animation-name:arbitro-principal-centro-izquierda-amplio;
   }
 }
