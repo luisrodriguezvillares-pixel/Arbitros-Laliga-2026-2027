@@ -881,50 +881,59 @@ async function eliminarValoracion(
           </div>
         )}
 
-        {/* PODIO DE LA CLASIFICACIÓN: solo árbitros con partidos valorados */}
+        {/* PODIO DE LA CLASIFICACIÓN: diseño editorial; conserva el orden 2º, 1º, 3º */}
         {!cargando && !errorCarga && filas.some(f => f.partidosArbitrados > 0) && (
-          <section key={vista+"-"+orden} aria-label="Podio de los tres primeros clasificados" className="ranking-ceremonia relative mt-8 overflow-hidden rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950/85 via-slate-950 to-slate-900 p-5 shadow-[0_25px_70px_rgba(2,6,23,0.28)] sm:p-8">
-            <div className="ranking-escenario-luces pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div className="ranking-foco ranking-foco-izquierdo" />
-              <div className="ranking-foco ranking-foco-central" />
-              <div className="ranking-foco ranking-foco-derecho" />
-              <div className="ranking-luz-suelo" />
-              <div className="ranking-particulas" />
-            </div>
-            <div className="relative z-10 flex flex-wrap items-end justify-between gap-3">
+          <section key={vista+"-"+orden} aria-label="Podio de los tres primeros clasificados" className="relative mt-8 overflow-hidden rounded-[30px] border border-blue-400/20 bg-[#091528] px-4 py-8 shadow-[0_24px_70px_rgba(2,6,23,0.3)] sm:px-8 sm:py-10">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
+            <header className="relative mb-9 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-300">Temporada 2026/27 · Gala del ranking</p>
-                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Podio de árbitros <span aria-hidden="true" className="ranking-estrella-titulo">✦</span></h2>
+                <p className="text-xs font-bold uppercase tracking-[0.23em] text-blue-300">LaLiga 2026/27 · Clasificación arbitral</p>
+                <h2 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">Los tres mejores</h2>
               </div>
-              <p className="text-sm font-bold text-slate-300">{orden === "media" ? "Clasificación por nota media" : "Clasificación por puntos acumulados"}</p>
-            </div>
-            <div className="relative z-10 mt-10 grid items-end gap-5 sm:grid-cols-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{orden === "media" ? "Por nota media" : "Por puntos acumulados"}</p>
+            </header>
+            <div className="relative grid items-end gap-4 sm:grid-cols-3 sm:gap-5">
               {([1,0,2] as const).map(pos => {
                 const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
                 if (!f) return <div key={pos} className="hidden sm:block" />;
                 const primero = pos === 0;
                 const segundo = pos === 1;
-                return <article key={f.refereeId} className={`ranking-podio-puesto ${primero ? "ranking-podio-oro" : segundo ? "ranking-podio-plata" : "ranking-podio-bronce"} relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/70 bg-gradient-to-b from-amber-300/20 via-amber-500/10 to-slate-950 shadow-[0_18px_48px_rgba(245,158,11,0.2)] sm:pb-10" : segundo ? "border-slate-300/40 bg-gradient-to-b from-slate-300/15 to-slate-950" : "border-orange-400/35 bg-gradient-to-b from-orange-300/15 to-slate-950"}`}>
-                  <span aria-hidden="true" className="ranking-puesto-reflejo absolute inset-0 pointer-events-none" />
-                  {primero && <div aria-hidden="true" className="ranking-corona relative mx-auto mb-2 text-4xl text-amber-200">♛</div>}
-                  <div className={`ranking-medalla-podio relative mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-base font-black ${primero ? "border-amber-300 bg-amber-300 text-slate-950" : segundo ? "border-slate-300 bg-slate-200 text-slate-900" : "border-orange-300 bg-orange-300 text-slate-950"}`}>{pos+1}º</div>
-                  <div className={`ranking-retrato-podio relative mx-auto mt-5 w-full overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_12px_28px_rgba(2,6,23,0.22)] ${primero ? "max-w-[260px]" : "max-w-[220px]"}`}>
-                    <img
-                      src={`/referees/principales/${f.refereeId}.png`}
-                      alt={f.nombre}
-                      className="block h-auto w-full"
-                    />
-                  </div>
-                  <h3 className="mt-4 min-h-[50px] text-lg font-black leading-snug text-white">{f.nombre}</h3>
-                  <p className={`mt-3 text-3xl font-black tabular-nums ${primero ? "text-amber-200" : "text-blue-200"}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
-                  <p className="mt-3 text-xs text-slate-300">{f.partidosArbitrados} partidos valorados</p>
-                  <div className="ranking-base-podio pointer-events-none mx-auto mt-5 h-2 w-3/4 rounded-full" aria-hidden="true" />
-                  <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-300">Mejor nota: <strong className="text-white">{formatoNota(Math.max(...f.partidos.map(p=>p.nota)))}</strong></div>
-                </article>;
+                const acento = primero ? "text-amber-300" : segundo ? "text-slate-200" : "text-orange-300";
+                return (
+                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-transform duration-300 hover:-translate-y-1 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)] sm:-translate-y-4 sm:hover:-translate-y-5" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
+                    <div className={`h-1 w-full ${primero ? "bg-amber-300" : segundo ? "bg-slate-300" : "bg-orange-400"}`} />
+                    <div className="relative flex items-center justify-between px-5 pt-5">
+                      <span className={`text-5xl font-black leading-none tracking-tighter ${acento}`}>{pos + 1}<span className="align-top text-lg">º</span></span>
+                      <span className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{primero ? "Líder" : segundo ? "Segundo" : "Tercero"}</span>
+                    </div>
+                    <div className={`mx-5 mt-4 flex h-48 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-b from-slate-700/70 to-slate-950 sm:h-52 ${primero ? "ring-1 ring-amber-300/25" : ""}`}>
+                      <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.04]" />
+                    </div>
+                    <div className="px-5 pb-5 pt-5">
+                      <h3 className="min-h-[52px] text-lg font-black leading-tight text-white">{f.nombre}</h3>
+                      <div className="mt-4 flex items-end justify-between gap-2 border-b border-white/10 pb-4">
+                        <div>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
+                          <p className={`mt-1 text-4xl font-black tabular-nums tracking-tight ${acento}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
+                        </div>
+                        <span className="pb-1 text-xs font-semibold text-slate-400">TEMP. 26/27</span>
+                      </div>
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Partidos</p>
+                          <p className="mt-1 text-lg font-black tabular-nums text-white">{f.partidosArbitrados}</p>
+                        </div>
+                        <div className="border-l border-white/10 pl-3">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Mejor nota</p>
+                          <p className="mt-1 text-lg font-black tabular-nums text-white">{formatoNota(Math.max(...f.partidos.map(p=>p.nota)))}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
               })}
             </div>
-            <p className="relative z-10 mt-7 text-center text-xs text-slate-400">El podio cambia automáticamente según el valorador y la clasificación seleccionada.</p>
+            <p className="relative mt-5 text-center text-xs text-slate-500">Clasificación actualizada automáticamente según el valorador y el criterio seleccionado.</p>
           </section>
         )}
 
