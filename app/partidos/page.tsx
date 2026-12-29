@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { matches } from "../data/matches";
 import { teams } from "../data/teams";
 import EstadoPartido from "../components/EstadoPartido";
+import { getDerby } from "../data/derbis";
 
 const teamSlugByMatchName: Record<string, string> = {
   "Deportivo Alavés": "deportivo-alaves",
@@ -177,17 +178,25 @@ export default function PartidosPage() {
           {currentMatches.map((match, indice) => {
             const homeTeam = getTeamData(match.homeTeam);
             const awayTeam = getTeamData(match.awayTeam);
+            const derby = getDerby(match.homeTeam, match.awayTeam);
 
             return (
               <article
                 key={match.id}
-                className="partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)]"
+                className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""}`}
                 style={{animationDelay:`${Math.min(indice,12)*65}ms`}}
               >
 
                 <div className="relative flex-1 p-4 sm:p-6">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-900 via-blue-500 to-blue-900" />
+                  <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${derby ? "derbi-franja" : "bg-gradient-to-r from-blue-900 via-blue-500 to-blue-900"}`} />
 
+                  {derby && (
+                    <div className="derbi-cinta relative z-10 mb-4 flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 text-xs font-black uppercase tracking-[0.12em]">
+                      <span aria-hidden="true">✦</span>
+                      <span>{derby.nombre}</span>
+                      <span className="ml-auto text-[10px] tracking-[0.2em]">DERBI</span>
+                    </div>
+                  )}
                   {/* JORNADA + ESTADO */}
                   <div className="pointer-events-none absolute right-4 top-4 select-none text-7xl font-black tabular-nums text-blue-900 opacity-[0.055]" aria-hidden="true">{String(indice+1).padStart(2,"0")}</div>
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -205,7 +214,7 @@ export default function PartidosPage() {
                   </div>
 
                   {/* EQUIPOS */}
-                  <div className="partidos-marcador mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[20px] border border-slate-100 bg-gradient-to-b from-white to-blue-50/50 p-2.5 sm:gap-4 sm:p-4">
+                  <div className={`partidos-marcador mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[20px] border border-slate-100 bg-gradient-to-b from-white to-blue-50/50 p-2.5 sm:gap-4 sm:p-4 ${derby ? "derbi-marcador-tarjeta" : ""}`}>
 
                     {/* LOCAL */}
                     <div className="flex min-w-0 flex-col items-center text-center">
@@ -237,7 +246,7 @@ export default function PartidosPage() {
                     </div>
 
                     {/* HORA */}
-                    <div className="partidos-hora min-w-[66px] self-center rounded-xl border border-blue-100 bg-white px-2 py-3 text-center shadow-sm sm:min-w-[100px] sm:px-3">
+                    <div className={`partidos-hora min-w-[66px] self-center rounded-xl border border-blue-100 bg-white px-2 py-3 text-center shadow-sm sm:min-w-[100px] sm:px-3 ${derby ? "derbi-hora-tarjeta" : ""}`}>
                       <p className="text-xl font-black tabular-nums tracking-tight text-blue-950 sm:text-3xl">
                         {match.kickoffTime ?? "—"}
                       </p>
@@ -306,7 +315,7 @@ export default function PartidosPage() {
 
                   <Link
   href={`/partidos/${match.id}`}
-  className="partidos-enlace block w-full rounded-xl bg-blue-950 px-5 py-3 text-center text-sm font-black tracking-wide text-white transition group-hover:bg-blue-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400"
+  className={`partidos-enlace block w-full rounded-xl bg-blue-950 px-5 py-3 text-center text-sm font-black tracking-wide text-white transition group-hover:bg-blue-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400 ${derby ? "derbi-enlace" : ""}`}
 >
   Ver partido
 </Link> 

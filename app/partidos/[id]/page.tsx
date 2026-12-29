@@ -7,6 +7,7 @@ import { teams } from "../../data/teams";
 import { getRefereeById } from "../../data/referees";
 import EquipoArbitralAmpliado from "../../components/EquipoArbitralAmpliado";
 import EstadoPartido from "../../components/EstadoPartido";
+import { getDerby } from "../../data/derbis";
 import { supabase } from "../../../lib/supabase";
 import { useEffect, useState } from "react";
 import RefereeModal from "../../components/RefereeModal";
@@ -101,6 +102,7 @@ export default function MatchDetailPage() {
 
     const homeTeam = getTeamData(match.homeTeam);
   const awayTeam = getTeamData(match.awayTeam);
+  const derby = getDerby(match.homeTeam, match.awayTeam);
 
   const [refereeId, setRefereeId] = useState<string | null>(
     match.refereeId ?? null
@@ -138,16 +140,16 @@ export default function MatchDetailPage() {
   const varReferee = getRefereeById(varRefereeId);
 
   return (
-    <main className="min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white">
+    <main className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""}`}>
       {/* CABECERA */}
       <section className="partido-presentacion relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
         {/* Cortina de apertura televisiva. Decorativa y no interactiva. */}
-        <div aria-hidden="true" className="partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950">
+        <div aria-hidden="true" className={`partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 ${derby ? "derbi-intro" : ""}`}>
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
-            <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">LaLiga EA Sports</span>
-            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">EL PARTIDO</span>
-            <span className="h-[3px] w-32 rounded-full bg-blue-400" />
+            <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{derby ? derby.nombre : "LaLiga EA Sports"}</span>
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? "NOCHE DE DERBI" : "EL PARTIDO"}</span>
+            <span className={`h-[3px] w-32 rounded-full ${derby ? "bg-amber-400" : "bg-blue-400"}`} />
           </div>
         </div>
         {homeTeam?.stadiumImage && (
@@ -158,8 +160,8 @@ export default function MatchDetailPage() {
           />
         )}
 
-        <div className="absolute inset-0 bg-slate-950/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/20" />
+        <div className={`absolute inset-0 ${derby ? "bg-[#160b19]/75" : "bg-slate-950/70"}`} />
+        <div className={`absolute inset-0 bg-gradient-to-t ${derby ? "from-[#1b0b1c] via-[#381623]/45 to-[#4a1f16]/25" : "from-slate-950 via-slate-950/40 to-slate-950/20"}`} />
 
         <div className="relative z-10 mx-auto max-w-6xl px-3 py-7 sm:px-6 sm:py-10">
           <Link
@@ -184,6 +186,13 @@ export default function MatchDetailPage() {
             <EstadoPartido partido={match} oscuro />
           </div>
 
+          {derby && (
+            <div className="derbi-identidad relative mt-7 flex flex-wrap items-center justify-center gap-3 text-center">
+              <span className="derbi-estrella" aria-hidden="true">✦</span>
+              <span className="text-xs font-black uppercase tracking-[0.26em] sm:text-base">{derby.nombre}</span>
+              <span className="derbi-estrella" aria-hidden="true">✦</span>
+            </div>
+          )}
           {/* EQUIPOS */}
           <div className="partido-detalle-marcador mt-10 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[28px] border border-white/15 bg-slate-950/45 p-3 shadow-2xl backdrop-blur-md sm:mt-12 sm:gap-5 sm:p-8">
             {/* LOCAL */}

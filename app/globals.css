@@ -205,3 +205,89 @@ body {
   .partido-detalle-retrato { transition:none !important; }
   .partido-detalle-foto:hover .partido-detalle-retrato { transform:none !important; }
 }
+
+/* Edición especial de derbis históricos: cobre, granate y dorado. */
+@keyframes derbi-cinta-aparecer {
+  from { opacity:0; transform:translateY(-13px) scale(.96); filter:blur(4px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes derbi-brillo {
+  0%, 15% { background-position:200% center; }
+  65%, 100% { background-position:-200% center; }
+}
+@keyframes derbi-versus {
+  0% { opacity:0; transform:scale(2.2); filter:blur(13px); }
+  55% { opacity:1; transform:scale(.88); filter:blur(0); }
+  85% { opacity:1; transform:scale(1.09); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes derbi-estrellas {
+  0%,100% { opacity:.45; transform:scale(.85) rotate(-18deg); }
+  50% { opacity:1; transform:scale(1.24) rotate(18deg); }
+}
+.derbi-tarjeta {
+  border-color:#c99545 !important;
+  box-shadow:0 12px 40px rgba(89,31,34,.16),0 0 0 1px rgba(185,123,48,.15) !important;
+}
+.derbi-tarjeta:hover {
+  border-color:#d6a64a !important;
+  box-shadow:0 23px 60px rgba(99,28,44,.25),0 0 0 2px rgba(196,141,56,.19) !important;
+}
+.derbi-franja {
+  background:linear-gradient(90deg,#551c37,#ce9441,#f3d37e,#ce9441,#551c37);
+  background-size:200% 100%;
+  animation:derbi-brillo 3.8s linear infinite;
+}
+.derbi-cinta {
+  color:#fff1c1;
+  background:linear-gradient(110deg,#55182c,#7c2d3f 50%,#512033);
+  border:1px solid rgba(226,181,99,.58);
+  box-shadow:inset 0 1px rgba(255,255,255,.09);
+  animation:derbi-cinta-aparecer .6s .35s ease-out both;
+}
+.derbi-marcador-tarjeta { border-color:#e4c995 !important; background:linear-gradient(180deg,#fffdfa,#fff2e3) !important; }
+.derbi-hora-tarjeta { border-color:#dda94f !important; box-shadow:0 0 0 2px rgba(211,156,62,.13) !important; }
+.derbi-enlace { background:#682540 !important; }
+.derbi-enlace:hover { background:#8d3650 !important; }
+.derbi-intro {
+  background:radial-gradient(circle at center,#7f3e35 0%,#4b1a34 42%,#170d24 100%) !important;
+}
+.derbi-intro::before,.derbi-intro::after {
+  content:""; position:absolute; top:-20%; height:140%; width:2px; background:#eebd69; opacity:.65;
+  box-shadow:0 0 32px 8px rgba(249,194,88,.23); transform:rotate(22deg);
+}
+.derbi-intro::before { left:23%; }
+.derbi-intro::after { right:23%; }
+.derbi-detalle .partido-intro-contenido > span:first-child { color:#fcd78d !important; }
+.derbi-identidad {
+  color:#fcd98b;
+  text-shadow:0 0 28px rgba(249,191,91,.22);
+  animation:derbi-cinta-aparecer .7s 1.65s both;
+}
+.derbi-estrella { display:inline-block; animation:derbi-estrellas 2.8s ease-in-out infinite; }
+.derbi-estrella:last-child { animation-delay:1.4s; }
+.derbi-detalle .partido-detalle-marcador {
+  border-color:rgba(232,178,101,.52);
+  background:linear-gradient(135deg,rgba(56,21,36,.82),rgba(28,16,36,.88),rgba(65,24,34,.82));
+  box-shadow:0 22px 65px rgba(0,0,0,.4),inset 0 0 45px rgba(181,111,55,.07);
+}
+.derbi-detalle .partido-detalle-marcador::after {
+  background:linear-gradient(90deg,transparent,#e9ad5b,#ffe4aa,#e9ad5b,transparent);
+}
+.derbi-detalle .partido-detalle-hora {
+  border-color:rgba(232,184,102,.6);
+  background:linear-gradient(150deg,#61243c,#351a36);
+  box-shadow:0 0 36px rgba(224,150,65,.16);
+}
+.derbi-detalle .partido-detalle-vs {
+  color:#ffe1a3;
+  animation:derbi-versus 1.1s 1.6s cubic-bezier(.19,.89,.28,1) both;
+}
+.derbi-detalle .partido-detalle-vs span:not(:nth-child(2)) { background:#dca65b; }
+.derbi-detalle .partido-detalle-vs span:nth-child(2) { color:#ffe4a8; }
+.derbi-detalle .partido-detalle-escudo {
+  box-shadow:0 10px 40px rgba(235,163,66,.26),0 0 0 2px rgba(227,177,106,.32);
+}
+@media (prefers-reduced-motion: reduce) {
+  .derbi-franja,.derbi-cinta,.derbi-identidad,.derbi-estrella,.derbi-detalle .partido-detalle-vs { animation:none !important; }
+}
