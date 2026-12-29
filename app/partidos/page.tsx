@@ -184,7 +184,11 @@ export default function PartidosPage() {
               <article
                 key={match.id}
                 className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""}`}
-                style={{animationDelay:`${Math.min(indice,12)*65}ms`}}
+                style={derby ? ({
+                  animationDelay:`${Math.min(indice,12)*65}ms`,
+                  "--derbi-local":derby.colorLocal,
+                  "--derbi-visitante":derby.colorVisitante,
+                } as React.CSSProperties) : {animationDelay:`${Math.min(indice,12)*65}ms`}}
               >
 
                 <div className="relative flex-1 p-4 sm:p-6">

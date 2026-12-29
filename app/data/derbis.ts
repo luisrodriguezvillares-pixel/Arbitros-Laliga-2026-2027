@@ -52,12 +52,39 @@ function normalizar(nombre: string): string {
   const clave = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   return ALIAS[clave] ?? clave;
 }
-export function getDerby(local: string, visitante: string): {nombre:string} | null {
+// Colores principales de las camisetas/identidades de clubes de esta temporada.
+const COLORES: Record<string,string> = {
+  "real madrid":"#F5F5F2",
+  "atletico de madrid":"#D71920",
+  "rayo vallecano":"#E51B2B",
+  "getafe cf":"#1261A0",
+  "sevilla fc":"#D5202E",
+  "real betis":"#098F4D",
+  "malaga cf":"#62B5E5",
+  "athletic club":"#D71920",
+  "real sociedad":"#1459A6",
+  "deportivo alaves":"#1167B1",
+  "ca osasuna":"#B51F38",
+  "fc barcelona":"#A50044",
+  "rcd espanyol de barcelona":"#1767C4",
+  "rc celta":"#8AD8F5",
+  "rc deportivo":"#1455B5",
+  "valencia cf":"#F4F4F2",
+  "levante ud":"#B02245",
+  "villarreal cf":"#F3D416",
+  "elche cf":"#168953",
+};
+export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string};
+export function getDerby(local: string, visitante: string): DerbyConfig | null {
   const a=normalizar(local), b=normalizar(visitante);
   if(a===b) return null;
   const hallado=DERBIS.find(({local:l,visitante:v})=>{
     const d=normalizar(l),e=normalizar(v);
     return (a===d&&b===e)||(a===e&&b===d);
   });
-  return hallado ? {nombre:hallado.nombre} : null;
+  return hallado ? {
+    nombre:hallado.nombre,
+    colorLocal:COLORES[a] ?? "#1D4ED8",
+    colorVisitante:COLORES[b] ?? "#1D4ED8",
+  } : null;
 }

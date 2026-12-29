@@ -140,7 +140,13 @@ export default function MatchDetailPage() {
   const varReferee = getRefereeById(varRefereeId);
 
   return (
-    <main className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""}`}>
+    <main
+      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""}`}
+      style={derby ? ({
+        "--derbi-local":derby.colorLocal,
+        "--derbi-visitante":derby.colorVisitante,
+      } as React.CSSProperties) : undefined}
+    >
       {/* CABECERA */}
       <section className="partido-presentacion relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
         {/* Cortina de apertura televisiva. Decorativa y no interactiva. */}
@@ -148,8 +154,8 @@ export default function MatchDetailPage() {
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
             <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{derby ? derby.nombre : "LaLiga EA Sports"}</span>
-            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? "GRAN DERBI" : "EL PARTIDO"}</span>
-            <span className={`h-[3px] w-32 rounded-full ${derby ? "bg-cyan-300" : "bg-blue-400"}`} />
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? derby.nombre.toUpperCase() : "EL PARTIDO"}</span>
+            <span className={`h-[3px] w-32 rounded-full ${derby ? "derbi-barra-intro" : "bg-blue-400"}`} />
           </div>
         </div>
         {homeTeam?.stadiumImage && (
@@ -160,8 +166,8 @@ export default function MatchDetailPage() {
           />
         )}
 
-        <div className={`absolute inset-0 ${derby ? "bg-[#061931]/75" : "bg-slate-950/70"}`} />
-        <div className={`absolute inset-0 bg-gradient-to-t ${derby ? "from-[#04162d] via-[#0b3e6e]/45 to-[#164d83]/25" : "from-slate-950 via-slate-950/40 to-slate-950/20"}`} />
+        <div className={`absolute inset-0 ${derby ? "bg-slate-950/70" : "bg-slate-950/70"}`} />
+        <div className={`absolute inset-0 bg-gradient-to-t ${derby ? "from-slate-950 via-slate-950/45 to-transparent" : "from-slate-950 via-slate-950/40 to-slate-950/20"}`} />
 
         <div className="relative z-10 mx-auto max-w-6xl px-3 py-7 sm:px-6 sm:py-10">
           <Link
