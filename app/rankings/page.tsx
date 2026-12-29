@@ -883,16 +883,16 @@ async function eliminarValoracion(
 
         {/* PODIO DE LA CLASIFICACIÓN: diseño editorial; conserva el orden 2º, 1º, 3º */}
         {!cargando && !errorCarga && filas.some(f => f.partidosArbitrados > 0) && (
-          <section key={vista+"-"+orden} aria-label="Podio de los tres primeros clasificados" className="relative mt-8 overflow-hidden rounded-[24px] border border-blue-400/20 bg-[#091528] px-4 py-6 shadow-[0_24px_70px_rgba(2,6,23,0.3)] sm:px-7 sm:py-7">
+          <section key={vista+"-"+orden} aria-label="Podio de los tres primeros clasificados" className="relative mt-8 overflow-hidden rounded-[30px] border border-blue-400/20 bg-[#091528] px-4 py-8 shadow-[0_24px_70px_rgba(2,6,23,0.3)] sm:px-8 sm:py-10">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-            <header className="relative mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+            <header className="relative mb-9 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.23em] text-blue-300">LaLiga 2026/27 · Clasificación arbitral</p>
-                <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">Los tres mejores</h2>
+                <h2 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">Los tres mejores</h2>
               </div>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{orden === "media" ? "Por nota media" : "Por puntos acumulados"}</p>
             </header>
-            <div className="relative mx-auto grid max-w-[860px] items-end gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="relative grid items-end gap-4 sm:grid-cols-3 sm:gap-5">
               {([1,0,2] as const).map(pos => {
                 const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
                 if (!f) return <div key={pos} className="hidden sm:block" />;
@@ -900,40 +900,40 @@ async function eliminarValoracion(
                 const segundo = pos === 1;
                 const acento = primero ? "text-amber-300" : segundo ? "text-slate-200" : "text-orange-300";
                 return (
-                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[18px] border bg-slate-900/80 transition-colors duration-200 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)]" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
+                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-colors duration-200 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)]" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
                     <div className={`h-1 w-full ${primero ? "bg-amber-300" : segundo ? "bg-slate-300" : "bg-orange-400"}`} />
-                    <div className="relative flex items-center justify-between px-4 pt-3">
-                      <span className={`text-4xl font-black leading-none tracking-tighter ${acento}`}>{pos + 1}<span className="align-top text-lg">º</span></span>
-                      <div className="flex items-center gap-2">
+                    <div className="relative flex items-center justify-between px-5 pt-5">
+                      <span className={`text-5xl font-black leading-none tracking-tighter ${acento}`}>{pos + 1}<span className="align-top text-lg">º</span></span>
+                      <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
                         {primero && (
-                          <svg aria-label="Corona del primer clasificado" role="img" viewBox="0 0 64 48" className="h-9 w-11 drop-shadow-[0_2px_7px_rgba(251,191,36,0.28)]">
-                            <defs><linearGradient id="ranking-crown-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#fff2b0" /><stop offset="45%" stopColor="#efb72f" /><stop offset="100%" stopColor="#b9760e" /></linearGradient></defs>
-                            <path d="M7 14 19 24 31 5 44 24 57 14 52 37H12L7 14Z" fill="url(#ranking-crown-gold)" stroke="#ffedaa" strokeWidth="1.5" strokeLinejoin="round" />
-                            <path d="M13 40H51V44H13Z" rx="1" fill="#d79620" stroke="#ffe3a2" strokeWidth="1.2" />
-                            <path d="M15 31H49" stroke="#fff1bc" strokeWidth="1.7" opacity=".8" />
-                            <circle cx="31" cy="27" r="3" fill="#fdf1c8" stroke="#bd841e" strokeWidth="1" />
-                            <circle cx="19" cy="29" r="2" fill="#f9dda0" /><circle cx="44" cy="29" r="2" fill="#f9dda0" />
+                          <svg viewBox="0 0 64 48" width="36" height="27" role="img" aria-label="Corona del líder" className="shrink-0 drop-shadow-[0_1px_4px_rgba(251,191,36,0.28)]">
+                            <defs><linearGradient id="ranking-crown-fine" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#fff4c2"/><stop offset="50%" stopColor="#edba48"/><stop offset="100%" stopColor="#ad741b"/></linearGradient></defs>
+                            <path d="M7 15 18 24 31 5 45 24 57 15 52 36 12 36Z" fill="url(#ranking-crown-fine)" stroke="#ffe8a3" strokeWidth="1.5" strokeLinejoin="round"/>
+                            <path d="M12 38H52V43H12Z" fill="#c68e25" stroke="#ffe8a3" strokeWidth="1.4"/>
+                            <path d="M15 31H49" fill="none" stroke="#fff1bc" strokeWidth="1.4"/>
+                            <circle cx="31" cy="27" r="3" fill="#f3f5ff" stroke="#ae7926"/>
+                            <circle cx="18" cy="30" r="2" fill="#fff1bc"/><circle cx="45" cy="30" r="2" fill="#fff1bc"/>
                           </svg>
                         )}
-                        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{primero ? "Líder" : segundo ? "Segundo" : "Tercero"}</span>
-                      </div>
+                        {primero ? "Líder" : segundo ? "Segundo" : "Tercero"}
+                      </span>
                     </div>
-                    <div className={`mx-4 mt-3 flex h-36 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-b from-slate-700/70 to-slate-950 sm:h-40 ${primero ? "ring-1 ring-amber-300/25" : ""}`}>
+                    <div className={`mx-5 mt-4 flex h-44 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-b from-slate-700/70 to-slate-950 sm:h-48 ${primero ? "ring-1 ring-amber-300/25" : ""}`}>
                       <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom" />
                     </div>
-                    <div className="px-4 pb-4 pt-3">
-                      <h3 className="min-h-[42px] text-base font-black leading-tight text-white">{f.nombre}</h3>
-                      <div className="mt-3 flex items-end justify-between gap-2 border-b border-white/10 pb-3">
+                    <div className="px-5 pb-5 pt-5">
+                      <h3 className="min-h-[52px] text-lg font-black leading-tight text-white">{f.nombre}</h3>
+                      <div className="mt-4 flex items-end justify-between gap-2 border-b border-white/10 pb-4">
                         <div>
                           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
-                          <p className={`mt-1 text-3xl font-black tabular-nums tracking-tight ${acento}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
+                          <p className={`mt-1 text-4xl font-black tabular-nums tracking-tight ${acento}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
                         </div>
                         <span className="pb-1 text-xs font-semibold text-slate-400">TEMP. 26/27</span>
                       </div>
-                      <div className="mt-3 grid grid-cols-2 gap-3">
+                      <div className="mt-4 grid grid-cols-2 gap-3">
                         <div>
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Partidos</p>
-                          <p className="mt-1 text-base font-black tabular-nums text-white">{f.partidosArbitrados}</p>
+                          <p className="mt-1 text-lg font-black tabular-nums text-white">{f.partidosArbitrados}</p>
                         </div>
                         <div className="border-l border-white/10 pl-3">
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Mejor nota</p>
@@ -945,7 +945,7 @@ async function eliminarValoracion(
                 );
               })}
             </div>
-            <p className="relative mt-4 text-center text-xs text-slate-500">Clasificación actualizada automáticamente según el valorador y el criterio seleccionado.</p>
+            <p className="relative mt-5 text-center text-xs text-slate-500">Clasificación actualizada automáticamente según el valorador y el criterio seleccionado.</p>
           </section>
         )}
 
