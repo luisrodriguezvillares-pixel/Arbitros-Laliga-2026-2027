@@ -403,3 +403,60 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .derbi-gran.derbi-tarjeta {animation:none !important;}
 }
+
+/* El Clásico: secuencia gráfica editorial exclusiva. */
+@keyframes clasico-foco {0%{opacity:0;transform:scale(1.3)}45%{opacity:.9}100%{opacity:.55;transform:scale(1)}}
+@keyframes clasico-sello {from{opacity:0;transform:translateY(-28px) scale(.8);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes clasico-abrir-linea {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes clasico-rotar {0%{transform:rotate(-45deg) scale(.45);opacity:0}100%{transform:rotate(45deg) scale(1);opacity:1}}
+.clasico-detalle .clasico-intro {background:linear-gradient(112deg,#f6f7fa 0%,#8d929c 24%,#07142f 49%,#172b63 57%,#8e173f 82%,#480c2b 100%) !important;}
+.clasico-detalle .partido-intro-contenido>span:first-child {color:#e8c77d !important;}
+.clasico-detalle .partido-intro-contenido>span:nth-child(2){color:white;text-shadow:0 6px 26px #050b20,0 0 42px rgba(245,206,132,.35);letter-spacing:.11em;}
+.clasico-detalle .partido-intro-contenido>span:last-child {background:linear-gradient(90deg,#f6f6f3,#dab762,#a50044,#143e8d) !important;height:4px;}
+.clasico-resplandor {background:radial-gradient(circle at 23% 43%,rgba(255,255,255,.25),transparent 40%),radial-gradient(circle at 80% 47%,rgba(159,29,71,.34),transparent 38%);animation:clasico-foco 2.4s ease-out both;}
+.clasico-detalle .partido-detalle-marcador {border:1px solid rgba(232,195,121,.58);background:linear-gradient(110deg,rgba(233,236,242,.21),rgba(8,15,37,.9) 43%,rgba(18,33,83,.92) 60%,rgba(149,24,64,.28));box-shadow:0 0 0 1px rgba(232,195,121,.14),0 25px 65px rgba(0,0,0,.4);}
+.clasico-detalle .partido-detalle-marcador::after {height:3px;background:linear-gradient(90deg,#ffffff,#dac18a,#a50044,#123fa7,#ffffff);}
+.clasico-detalle .partido-detalle-hora {border:1px solid rgba(231,195,127,.65);background:linear-gradient(150deg,#111e3c,#070e23);box-shadow:0 0 30px rgba(213,173,103,.18);}
+.clasico-detalle .partido-detalle-escudo {box-shadow:0 14px 35px rgba(0,0,0,.36),0 0 0 2px rgba(233,201,140,.56);}
+.clasico-sello {animation:clasico-sello 1.05s 1.55s cubic-bezier(.19,.89,.28,1) both;}
+.clasico-estrella {color:#f1d492;animation:derbi-estrellas 3s ease-in-out infinite;}
+.clasico-cinematica {display:flex;align-items:center;justify-content:center;gap:22px;animation:clasico-sello .8s 1.9s both;}
+.clasico-linea-izquierda,.clasico-linea-derecha {height:2px;flex:1;max-width:250px;transform-origin:center;animation:clasico-abrir-linea 1.5s 2.15s ease-out both;}
+.clasico-linea-izquierda {background:linear-gradient(90deg,transparent,#ffffff,#e9cf95);}
+.clasico-linea-derecha {background:linear-gradient(90deg,#e9cf95,#a50044,#12469f,transparent);}
+.clasico-rombo {display:grid;place-items:center;width:45px;height:45px;border:1px solid #e9cf95;transform:rotate(45deg);animation:clasico-rotar .8s 2.1s both;}
+.clasico-rombo span {display:block;transform:rotate(-45deg);font-size:13px;font-weight:900;color:#f7e4ba;}
+/* Designaciones: respetar calendario, animar roles y tarjetas existentes. */
+@keyframes designacion-desplegar {from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes designacion-rol-entrada {from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.designacion-carta {animation:designacion-desplegar .65s cubic-bezier(.19,.89,.3,1) both;}
+.designacion-carta:hover {box-shadow:0 22px 48px rgba(13,40,90,.32);}
+.designacion-equipo-revelar {animation:designacion-desplegar .55s .27s both;}
+.designacion-presentacion {position:relative;}
+.designacion-presentacion::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);animation:partidos-brillo 9s 1.5s infinite;}
+.designacion-rol {animation:designacion-rol-entrada .7s both;}
+.designacion-rol:nth-of-type(3){animation-delay:.15s;}
+.designacion-rol:nth-of-type(5){animation-delay:.3s;}
+.designacion-rol:nth-of-type(7){animation-delay:.45s;}
+/* Comparador: los números proceden de las valoraciones reales. */
+@keyframes comparador-entrada {from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.comparador-duelo {animation:comparador-entrada .7s ease-out both;}
+.comparador-vs {text-shadow:0 0 26px rgba(255,255,255,.36);}
+.comparador-indicadores>div {transition:transform .28s ease,background .28s ease;}
+.comparador-indicadores>div:hover {transform:translateY(-3px);background:rgba(255,255,255,.085);}
+/* Kit Selector: transición de la prenda realmente seleccionada. */
+@keyframes kit-entrada-prenda {from{opacity:.22;transform:scale(.9) translateY(10px);filter:blur(7px)}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes kit-entrada-panel {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.kit-cambio-prenda {animation:kit-entrada-prenda .38s cubic-bezier(.2,.8,.2,1) both;}
+.kit-escaparate {box-shadow:0 20px 55px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.05);}
+.kit-prenda-fila+ .kit-prenda-fila {border-top:1px solid rgba(15,23,42,.075);}
+.kit-imagen-marco {overflow:hidden;border-radius:12px;}
+.kit-variante-boton:hover {transform:translateY(-2px);box-shadow:0 5px 16px rgba(37,99,235,.25);}
+.kit-cabecera {animation:kit-entrada-panel .7s ease-out both;}
+.kit-tres-columnas>article {animation:kit-entrada-panel .6s ease-out both;}
+.kit-tres-columnas>article:nth-child(2){animation-delay:.12s;}
+.kit-tres-columnas>article:nth-child(3){animation-delay:.24s;}
+@media (prefers-reduced-motion: reduce) {
+ .clasico-resplandor,.clasico-sello,.clasico-estrella,.clasico-cinematica,.clasico-linea-izquierda,.clasico-linea-derecha,.clasico-rombo,.designacion-carta,.designacion-equipo-revelar,.designacion-presentacion::after,.designacion-rol,.comparador-duelo,.kit-cambio-prenda,.kit-cabecera,.kit-tres-columnas>article {animation:none !important;}
+ .kit-variante-boton:hover,.comparador-indicadores>div:hover {transform:none;}
+}

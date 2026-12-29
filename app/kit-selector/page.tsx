@@ -374,21 +374,21 @@ function KitPartesSelector({
             key={variante}
             type="button"
             onClick={() => conjuntoCompleto(variante)}
-            className="rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600"
+            className="kit-variante-boton rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600"
             title="Aplicar esta equipación completa"
           >
             {variantNames[variante] ?? variante}
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-[26px] border border-white/15 bg-white px-3 py-2 shadow-2xl">
+      <div className="kit-escaparate overflow-hidden rounded-[26px] border border-white/15 bg-white px-3 py-2 shadow-2xl">
         {prendasKit.map((prenda) => {
           const lista = opciones[prenda.id];
           if (!lista.length) return null;
           const activo = indices[prenda.id] % lista.length;
           const seleccionada = lista[activo];
           return (
-            <div key={prenda.id} className="py-0.5">
+            <div key={prenda.id} className="kit-prenda-fila py-0.5">
               <div className={"flex items-center gap-2 " + (
                 compacto
                   ? ({camiseta:"h-32", pantalon:"h-24", medias:"h-24"}[prenda.id])
@@ -401,8 +401,8 @@ function KitPartesSelector({
                   aria-label={"Anterior " + prenda.nombre.toLowerCase()}
                   className="flex h-11 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-3xl font-semibold text-slate-600 transition hover:bg-slate-200 disabled:opacity-20 sm:w-10"
                 >‹</button>
-                <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-white">
-                  <ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} compacto={compacto} />
+                <div className="kit-imagen-marco flex h-full min-w-0 flex-1 items-center justify-center bg-white">
+                  <div key={`${prenda.id}-${activo}`} className="kit-cambio-prenda flex h-full w-full items-center justify-center"><ImagenPrendaKit opcion={seleccionada} nombre={prenda.nombre} equipo={equipo} compacto={compacto} /></div>
                 </div>
                 <button
                   type="button"
@@ -713,7 +713,7 @@ function KitSelectorContent() {
         </Link>
 
         {/* CABECERA */}
-        <header className={integrado ? "hidden" : ""}>
+        <header className={integrado ? "hidden" : "kit-cabecera"}>
           <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-300">
             Kit Selector · Jornada {match.matchday}
           </p>
@@ -775,7 +775,7 @@ function KitSelectorContent() {
         <fieldset id="kit-equipaciones-detalle"
           disabled={integrado && (cargando || (confirmado && !editando))}
           className={integrado && ocultoKit ? "hidden" : "min-w-0 border-0 p-0"}>
-        <section className={`${integrado ? "mt-2 md:grid-cols-3" : "mt-10 xl:grid-cols-[1fr_1fr_1fr]"} grid gap-3`}>
+        <section className={`kit-tres-columnas ${integrado ? "mt-2 md:grid-cols-3" : "mt-10 xl:grid-cols-[1fr_1fr_1fr]"} grid gap-3`}>
           {/* ================= LOCAL ================= */}
           <article className={integrado ? "min-w-0 rounded-2xl border border-white/15 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-3 shadow-[0_12px_32px_rgba(2,6,23,0.2)]" : "rounded-[30px] border border-white/20 bg-slate-950/70 p-6 shadow-2xl backdrop-blur-md"}>
             <div className="flex items-center gap-4">

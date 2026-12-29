@@ -311,6 +311,9 @@ export default function DesignacionesPage() {
               <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Designaciones por encuentro</p>
               <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">Equipo arbitral por partido</h2>
               <p className="mt-2 text-sm text-slate-600">Árbitro principal, dos asistentes, cuarto árbitro, VAR y AVAR.</p>
+              <div aria-hidden="true" className="designacion-presentacion mt-5 flex items-center justify-between gap-1 overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-r from-blue-950 via-blue-900 to-slate-950 px-3 py-3 text-center text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
+                <span className="designacion-rol">Árbitro</span><span className="text-blue-300">✦</span><span className="designacion-rol">Asistentes</span><span className="text-blue-300">✦</span><span className="designacion-rol">4.º árbitro</span><span className="text-blue-300">✦</span><span className="designacion-rol">VAR / AVAR</span>
+              </div>
               <div className="mt-5 flex flex-wrap gap-2" aria-label="Filtrar por fecha">
                 <button type="button" onClick={()=>setFechaSeleccionada(null)}
                   aria-pressed={fechaSeleccionada===null}
@@ -321,7 +324,7 @@ export default function DesignacionesPage() {
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-slate-500">Mostrando {partidosVisibles.length} de los {encuentrosJornada.length} partidos de la jornada {numeroJornada}. La temporada completa tiene {matches.length} encuentros en 38 jornadas.</p><a href="/partidos" className="text-xs font-black text-blue-700 underline-offset-2 hover:underline">Ver calendario completo →</a></div>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
-                {partidosVisibles.map(partido => <article key={partido.id} className="group min-w-0 rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-3 sm:p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
+                {partidosVisibles.map((partido, indice) => <article key={partido.id} style={{animationDelay:`${Math.min(indice,9)*90}ms`}} className="designacion-carta group min-w-0 rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-3 sm:p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
                     <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         {escudo(partido.homeTeam) && <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm sm:h-14 sm:w-14">
@@ -338,7 +341,7 @@ export default function DesignacionesPage() {
                       </div>
                     </div>
                     <p className="mt-3 border-t border-white/10 pt-3 text-xs font-bold tracking-wide text-blue-200">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
-                    <EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto />
+                    <div className="designacion-equipo-revelar"><EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto /></div>
                   </article>)}
               </div>
             </section>

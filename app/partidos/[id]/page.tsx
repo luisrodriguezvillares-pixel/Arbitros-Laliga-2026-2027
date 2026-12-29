@@ -103,6 +103,8 @@ export default function MatchDetailPage() {
     const homeTeam = getTeamData(match.homeTeam);
   const awayTeam = getTeamData(match.awayTeam);
   const derby = getDerby(match.homeTeam, match.awayTeam);
+  const clasico = (match.homeTeam === "Real Madrid" && match.awayTeam === "FC Barcelona") ||
+    (match.homeTeam === "FC Barcelona" && match.awayTeam === "Real Madrid");
 
   const [refereeId, setRefereeId] = useState<string | null>(
     match.refereeId ?? null
@@ -141,7 +143,7 @@ export default function MatchDetailPage() {
 
   return (
     <main
-      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""}`}
+      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""} ${clasico ? "clasico-detalle" : ""}`}
       style={derby ? ({
         "--derbi-local":derby.colorLocal,
         "--derbi-visitante":derby.colorVisitante,
@@ -149,12 +151,13 @@ export default function MatchDetailPage() {
     >
       {/* CABECERA */}
       <section className="partido-presentacion relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
+        {clasico && <div aria-hidden="true" className="clasico-resplandor pointer-events-none absolute inset-0 z-[1]" />}
         {/* Cortina de apertura televisiva. Decorativa y no interactiva. */}
-        <div aria-hidden="true" className={`partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 ${derby ? "derbi-intro" : ""}`}>
+        <div aria-hidden="true" className={`partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 ${derby ? "derbi-intro" : ""} ${clasico ? "clasico-intro" : ""}`}>
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
-            <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{derby ? derby.nombre : "LaLiga EA Sports"}</span>
-            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? (derby.granDerbi ? "GRAN DERBI" : "DERBI") : "EL PARTIDO"}</span>
+            <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{clasico ? "Real Madrid · FC Barcelona" : derby ? derby.nombre : "LaLiga EA Sports"}</span>
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{clasico ? "EL CLÁSICO" : derby ? (derby.granDerbi ? "GRAN DERBI" : "DERBI") : "EL PARTIDO"}</span>
             <span className={`h-[3px] w-32 rounded-full ${derby ? "derbi-barra-intro" : "bg-blue-400"}`} />
           </div>
         </div>
@@ -192,6 +195,11 @@ export default function MatchDetailPage() {
             <EstadoPartido partido={match} oscuro />
           </div>
 
+          {clasico && (
+            <div className="clasico-sello relative mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-amber-300/45 bg-black/55 px-5 py-3 text-xs font-black uppercase tracking-[0.26em] text-amber-100 shadow-xl backdrop-blur-md sm:text-sm">
+              <span aria-hidden="true" className="clasico-estrella">✦</span><span>El Clásico · Encuentro especial</span><span aria-hidden="true" className="clasico-estrella">✦</span>
+            </div>
+          )}
           {derby && (
             <div className="derbi-identidad relative mt-7 flex flex-wrap items-center justify-center gap-3 text-center">
               <span className="derbi-estrella" aria-hidden="true">✦</span>
@@ -252,6 +260,11 @@ export default function MatchDetailPage() {
             </div>
           </div>
 
+          {clasico && (
+            <div aria-hidden="true" className="clasico-cinematica mx-auto mt-7 max-w-4xl">
+              <div className="clasico-linea-izquierda" /><div className="clasico-rombo"><span>VS</span></div><div className="clasico-linea-derecha" />
+            </div>
+          )}
           {/* ESTADIO */}
           <div className="partido-detalle-estadio-nombre mt-9 text-center sm:mt-12">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-300">

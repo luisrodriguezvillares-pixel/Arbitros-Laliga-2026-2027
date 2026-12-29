@@ -106,6 +106,10 @@ export default function EstadisticasPage() {
   const mejorPartido = linea.length ? [...linea].sort((a,b)=>b.nota-a.nota)[0] : null;
   const peorPartido = linea.length ? [...linea].sort((a,b)=>a.nota-b.nota)[0] : null;
   const tendencia = linea.length > 1 ? linea[linea.length-1].nota - linea[0].nota : null;
+  const diferenciaMedias = actual?.media != null && rival?.media != null ? actual.media-rival.media : null;
+  const promedio5 = (puntos:Punto[]) => puntos.length ?
+    puntos.slice(-5).reduce((s,p)=>s+p.nota,0)/Math.min(puntos.length,5) : null;
+  const formatear = (n:number|null) => n===null ? "—" : fmt(n);
 
   return <main className="min-h-screen min-w-0 overflow-x-hidden bg-gradient-to-b from-slate-950 via-[#0d2044] to-slate-950 px-3 py-7 text-white sm:px-7 sm:py-10">
     <div className="mx-auto max-w-7xl">
@@ -236,6 +240,23 @@ export default function EstadisticasPage() {
                 {datos.map(d=><option key={d.id} value={d.id}>{d.nombre}</option>)}
               </select>
             </label>
+            <div className="comparador-duelo mt-5 grid grid-cols-3 items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/70 px-3 py-5 text-center sm:px-5">
+              <div className="min-w-0"><p className="text-[10px] font-black uppercase tracking-wider text-blue-300">Árbitro A</p>
+                <p className="mt-2 truncate text-xs font-black sm:text-sm" title={actual?.nombre}>{actual?.nombre}</p>
+                <p className="mt-2 text-2xl font-black tabular-nums text-blue-300 sm:text-4xl">{formatear(actual?.media??null)}</p></div>
+              <div><span className="comparador-vs block text-xl font-black sm:text-3xl">VS</span><p className="mt-2 text-[10px] font-bold uppercase text-slate-400">Dif. media</p>
+                <p className="mt-1 text-sm font-black tabular-nums">{diferenciaMedias===null?"—":(diferenciaMedias>0?"+":"")+fmt(diferenciaMedias)}</p></div>
+              <div className="min-w-0"><p className="text-[10px] font-black uppercase tracking-wider text-emerald-300">Árbitro B</p>
+                <p className="mt-2 truncate text-xs font-black sm:text-sm" title={rival?.nombre}>{rival?.nombre}</p>
+                <p className="mt-2 text-2xl font-black tabular-nums text-emerald-300 sm:text-4xl">{formatear(rival?.media??null)}</p></div>
+            </div>
+            <div className="comparador-indicadores mt-3 grid grid-cols-2 gap-3 text-center">
+              {[actual,rival].map((persona,i)=><div key={i} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Últimos 5 valorados</p>
+                <p className={`mt-1 text-xl font-black tabular-nums ${i===0?"text-blue-300":"text-emerald-300"}`}>{formatear(promedio5(persona?.partidos??[]))}</p>
+                <p className="text-[10px] text-slate-400">{persona?.partidos.length??0} partidos en total</p>
+              </div>)}
+            </div>
             {[actual,rival].filter((d): d is NonNullable<typeof d> => Boolean(d)).map((d,i)=><div key={i} className="mt-5">
               <div className="flex min-w-0 flex-wrap justify-between gap-2 text-sm"><span className="font-bold">{d.nombre}</span>
                 <span className="font-black tabular-nums">{d.media===null?"Sin notas":fmt(d.media)}</span></div>
