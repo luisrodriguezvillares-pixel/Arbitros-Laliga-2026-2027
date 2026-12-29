@@ -66,6 +66,13 @@ function formatMatchDate(date: string) {
 
 export default function PartidosPage() {
   const [currentMatchday, setCurrentMatchday] = useState(1);
+  const [mostrarTodosDerbis, setMostrarTodosDerbis] = useState(false);
+
+  const derbisTemporada = useMemo(() => matches
+    .filter(partido => Boolean(getDerby(partido.homeTeam, partido.awayTeam)))
+    .sort((a,b) => a.scheduledDate.localeCompare(b.scheduledDate) ||
+      (a.kickoffTime ?? "").localeCompare(b.kickoffTime ?? "")), []);
+
 
   const currentMatches = useMemo(() => {
     return matches
@@ -151,6 +158,54 @@ export default function PartidosPage() {
             </button>
 
           </div>
+        </section>
+
+        {/* TODOS LOS DERBIS: vista de temporada con acceso directo a ida y vuelta */}
+        <section className="mt-5 overflow-hidden rounded-[24px] border border-blue-100 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.07)]">
+          <button type="button" aria-expanded={mostrarTodosDerbis}
+            onClick={()=>setMostrarTodosDerbis(valor=>!valor)}
+            className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition hover:bg-blue-50/60 sm:px-6">
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-950 text-xl text-white" aria-hidden="true">⚽</span>
+              <span className="min-w-0">
+                <span className="block text-base font-black text-slate-950 sm:text-lg">Todos los derbis de la temporada</span>
+                <span className="mt-1 block text-xs font-semibold text-slate-500">{derbisTemporada.length} encuentros en el calendario · ida y vuelta</span>
+              </span>
+            </span>
+            <span className="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-black text-white sm:px-4">
+              {mostrarTodosDerbis ? "Ocultar −" : "Ver todos +"}
+            </span>
+          </button>
+          {mostrarTodosDerbis && (
+            <div className="border-t border-slate-100 p-3 sm:p-5">
+              <p className="mb-4 text-sm leading-6 text-slate-600">Elige un encuentro para abrir su ficha especial. Los colores identifican a los dos clubes de cada derbi.</p>
+              <div className="grid gap-3 md:grid-cols-2">
+                {derbisTemporada.map(partido=>{
+                  const derby=getDerby(partido.homeTeam,partido.awayTeam);
+                  if(!derby) return null;
+                  return (
+                    <Link key={partido.id} href={`/partidos/${partido.id}`}
+                      className={`derbi-catalogo group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg ${derby.conBlanco ? "derbi-con-blanco" : ""}`}
+                      style={{"--derbi-local":derby.colorLocal,"--derbi-visitante":derby.colorVisitante} as React.CSSProperties}>
+                      <div className="derbi-catalogo-franja h-1 w-full" />
+                      <div className="flex min-w-0 items-center gap-3 px-3 py-3 sm:px-4">
+                        <span className="flex min-w-[54px] shrink-0 flex-col items-center rounded-lg bg-slate-100 px-2 py-2 text-xs font-black text-slate-700">
+                          J{partido.matchday}
+                          <span className="mt-1 text-[10px] font-medium text-slate-500">{partido.kickoffTime ?? "—"}</span>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-700">{derby.nombre}</span>
+                          <span className="mt-1 block text-sm font-black leading-snug text-slate-900">{partido.homeTeam} – {partido.awayTeam}</span>
+                          <span className="mt-1 block text-xs font-semibold capitalize text-slate-500">{formatMatchDate(partido.scheduledDate)}</span>
+                        </span>
+                        <span className="shrink-0 text-xl text-blue-700 transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* INFORMACIÓN DE JORNADA */}

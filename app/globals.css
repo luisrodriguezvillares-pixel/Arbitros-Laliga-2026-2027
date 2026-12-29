@@ -380,3 +380,11 @@ body {
     color-mix(in srgb,#ffffff 9%,#071426 91%) 50%,
     color-mix(in srgb,var(--derbi-visitante) 25%,#071426 75%)) !important;
 }
+
+/* Listado de todos los derbis, con la identidad de cada pareja. */
+.derbi-catalogo-franja {
+ background:linear-gradient(90deg,var(--derbi-local),var(--derbi-visitante));
+}
+.derbi-catalogo.derbi-con-blanco .derbi-catalogo-franja {
+ background:linear-gradient(90deg,var(--derbi-local) 0%,var(--derbi-local) 32%,white 43%,white 57%,var(--derbi-visitante) 68%);
+}
