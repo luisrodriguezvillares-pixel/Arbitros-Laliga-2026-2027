@@ -56,6 +56,10 @@ export default function RefereeModal({
   onClose,
 }: RefereeModalProps) {
   const edad = calcularEdad(arbitro.fecha_nacimiento);
+  const nombreNormalizado = (t: string) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/ +/g," ").trim();
+  const idArbitro = referees.find(r=>nombreNormalizado(r.name)===nombreNormalizado(arbitro.nombre_apellidos))?.id ?? null;
+  const [silbatoImagenError, setSilbatoImagenError] = useState(false);
+  useEffect(() => { setSilbatoImagenError(false); }, [idArbitro]);
   const [llevaMunequera, setLlevaMunequera] = useState(() => {
     const id = referees.find(r => r.name === arbitro.nombre_apellidos)?.id;
     return id ? munequerasIniciales2027.has(id) : false;
@@ -244,10 +248,22 @@ export default function RefereeModal({
             </div>
 
             <div className="mt-7 space-y-3">
-              <DatoGrande
-                titulo="Su silbato"
-                contenido={arbitro.silbato || datosSilbatos2027[referees.find(r => r.name === arbitro.nombre_apellidos)?.id ?? ""] || "-"}
-              />
+              <div className="min-w-0 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-slate-50 via-white to-blue-50 p-4 sm:p-5">
+                <h3 className="text-sm font-black uppercase tracking-[0.14em] text-blue-800">Su silbato</h3>
+                <div className="mt-4 flex min-h-32 w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 sm:min-h-44">
+                  <img
+                    src={idArbitro && !silbatoImagenError
+                      ? `/material-arbitral/material-arbitral/silbatos/${idArbitro}.webp`
+                      : "/material-arbitral/silbato.svg"}
+                    alt={`Silbato de ${arbitro.nombre_apellidos}`}
+                    onError={() => setSilbatoImagenError(true)}
+                    className="block max-h-44 w-full object-contain"
+                  />
+                </div>
+                <p className="mt-4 break-words text-center text-sm font-normal leading-relaxed text-slate-800 sm:text-base">
+                  {arbitro.silbato || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
+                </p>
+              </div>
 
               <DatoGrande
                 titulo="Sus tarjetas"
