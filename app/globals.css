@@ -748,18 +748,17 @@ body {
   0% {opacity:0;transform:translateX(-40%) scale(.91);filter:blur(9px)}
   100% {opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
 }
-/* Primero esperamos dos segundos al entrar en pantalla; después la secuencia
-   conserva los tiempos originales (principal 2,5 s y VAR 0,82 s). */
+/* Al entrar en pantalla: 1,5 s de espera; secuencia de 3,5 s (t=1,5 a t=5). */
 .partido-arbitraje-seccion:not(.arbitraje-activo) .arbitro-card-principal,
 .partido-arbitraje-seccion:not(.arbitraje-activo) .arbitro-card-var {
   animation:none !important;
   opacity:0;
 }
 .partido-arbitraje-seccion.arbitraje-activo .arbitro-card-principal {
-  animation:arbitro-principal-centro-izquierda 2.5s 2s cubic-bezier(.22,.73,.24,1) both;
+  animation:arbitro-principal-centro-izquierda 2.6s 1.5s cubic-bezier(.22,.73,.24,1) both;
 }
 .partido-arbitraje-seccion.arbitraje-activo .arbitro-card-var {
-  animation:arbitro-var-entra .82s 3.63s cubic-bezier(.15,.83,.28,1) both;
+  animation:arbitro-var-entra .9s 4.1s cubic-bezier(.15,.83,.28,1) both;
 }
 @media (min-width:640px) {
   @keyframes arbitro-principal-centro-izquierda-amplio {
@@ -776,4 +775,14 @@ body {
   .partido-arbitraje-seccion .arbitro-card-var {
     animation:none!important;opacity:1!important;transform:none!important;filter:none!important;
   }
+}
+
+/* La presentación «EL PARTIDO» ocupa la pantalla al entrar, no la zona
+   del estadio mientras se hace scroll. Terminada la intro, desaparece. */
+.partido-presentacion .partido-intro-cortina {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  height:100dvh;
+  width:100vw;
 }

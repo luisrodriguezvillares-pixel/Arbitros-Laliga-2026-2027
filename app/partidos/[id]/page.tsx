@@ -173,7 +173,7 @@ export default function MatchDetailPage() {
       <section className="partido-presentacion relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
         {clasico && <div aria-hidden="true" className="clasico-resplandor pointer-events-none absolute inset-0 z-[1]" />}
         {/* Cortina de apertura televisiva. Decorativa y no interactiva. */}
-        <div aria-hidden="true" className={`partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 ${derby ? "derbi-intro" : ""} ${clasico ? "clasico-intro" : ""}`}>
+        <div aria-hidden="true" className={`partido-intro-cortina pointer-events-none fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 ${derby ? "derbi-intro" : ""} ${clasico ? "clasico-intro" : ""}`}>
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
             <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{clasico ? "Real Madrid · FC Barcelona" : derby ? derby.nombre : "LaLiga EA Sports"}</span>
