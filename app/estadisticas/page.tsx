@@ -102,11 +102,7 @@ export default function EstadisticasPage() {
   const conDatos = datos.filter(d=>d.media!==null);
   const ordenados = [...conDatos].sort((a,b)=>(b.media??0)-(a.media??0));
   const linea = actual?.partidos ?? [];
-  const w = 700, h = linea.length <= 3 ? 166 : 236, px = 44, py = 31;
   const mediaActual = linea.length ? linea.reduce((s,p)=>s+p.nota,0)/linea.length : 0;
-  const x = (i:number) => linea.length <= 1 ? w/2 : px + i*(w-2*px)/(linea.length-1);
-  const y = (v:number) => h-py-(Math.max(0,Math.min(10,v))/10)*(h-2*py);
-  const puntos = linea.map((p,i)=>x(i)+","+y(p.nota)).join(" ");
 
   return <main className="min-h-screen bg-gradient-to-b from-slate-950 via-[#0d2044] to-slate-950 px-4 py-10 text-white sm:px-7">
     <div className="mx-auto max-w-7xl">
@@ -147,43 +143,53 @@ export default function EstadisticasPage() {
           </div>)}
         </section>
 
-        <section className="mx-auto mt-7 max-w-5xl rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-xl sm:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div><p className="text-xs font-bold uppercase tracking-widest text-blue-300">Evolución por partido</p>
-              <h2 className="mt-2 text-2xl font-black">{actual?.nombre}</h2></div>
-            <p className="text-sm text-slate-400">{linea.length} partidos con valoración</p>
-          </div>
-          {linea.length ? <div className="mt-5">
-            <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Evolución de notas con media de la temporada" className="mx-auto block w-full max-w-[850px] overflow-visible">
-              <defs>
-                <linearGradient id="areaNotas" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#60a5fa" stopOpacity=".25"/>
-                  <stop offset="100%" stopColor="#60a5fa" stopOpacity="0"/>
-                </linearGradient>
-              </defs>
-              {[0,2,4,6,8,10].map(n=><g key={n}>
-                <line x1={px} y1={y(n)} x2={w-px} y2={y(n)} stroke="#334155" strokeDasharray="4 5"/>
-                <text x="7" y={y(n)+4} fontSize="12" fill="#94a3b8">{n}</text>
-              </g>)}
-              <line x1={px} y1={y(mediaActual)} x2={w-px} y2={y(mediaActual)} stroke="#fbbf24" strokeDasharray="7 6" strokeWidth="1.5" opacity=".8"/>
-              <text x={w-px} y={Math.max(14,y(mediaActual)-9)} textAnchor="end" fontSize="12" fontWeight="700" fill="#fbbf24">Media {fmt(mediaActual)}</text>
-              {linea.length>1&&<polygon points={`${x(0)},${h-py} ${puntos} ${x(linea.length-1)},${h-py}`} fill="url(#areaNotas)"/>}
-              {linea.length>1&&<polyline points={puntos} fill="none" stroke="#60a5fa" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />}
-              {linea.map((p,i)=><g key={i}>
-                <circle cx={x(i)} cy={y(p.nota)} r="6" fill="#93c5fd" stroke="#0f172a" strokeWidth="2"/>
-                <text x={x(i)} y={Math.max(17,y(p.nota)-13)} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{fmt(p.nota)}</text>
-                <text x={x(i)} y={h-7} textAnchor="middle" fontSize="12" fontWeight="600" fill="#93c5fd">J{p.jornada}</text>
-                <title>{`J${p.jornada}: ${p.partido} · ${fmt(p.nota)}`}</title>
-              </g>)}
-            </svg>
-            <div className="mt-5 grid gap-2 md:grid-cols-2">
-              {linea.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                <div className="min-w-0"><span className="text-xs font-black text-blue-300">J{p.jornada}</span>
-                  <p className="truncate text-sm text-slate-200" title={p.partido}>{p.partido}</p></div>
-                <span className="shrink-0 text-lg font-black tabular-nums">{fmt(p.nota)}</span>
-              </div>)}
+        <section className="mx-auto mt-7 max-w-5xl overflow-hidden rounded-[28px] border border-blue-400/15 bg-slate-900/80 shadow-[0_20px_55px_rgba(2,6,23,0.3)]">
+          <div className="border-b border-white/10 bg-gradient-to-r from-blue-950/70 to-slate-900/80 px-5 py-6 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-300">Rendimiento por partido</p>
+                <h2 className="mt-2 text-xl font-black leading-snug text-white sm:text-2xl">{actual?.nombre}</h2>
+                <p className="mt-2 text-sm text-slate-400">{linea.length} {linea.length === 1 ? "partido valorado" : "partidos valorados"} · Escala de 0 a 10</p>
+              </div>
+              {linea.length > 0 && <div className="rounded-2xl border border-amber-400/25 bg-amber-400/10 px-5 py-3 text-center">
+                <p className="text-[11px] font-black uppercase tracking-widest text-amber-200">Nota media</p>
+                <p className="mt-1 text-3xl font-black tabular-nums text-white">{fmt(mediaActual)}</p>
+              </div>}
             </div>
-          </div>:<p className="mt-6 rounded-xl border border-dashed border-white/20 p-7 text-center text-slate-400">Todavía no hay valoraciones de este árbitro en la vista seleccionada.</p>}
+          </div>
+          {linea.length ? <div className="space-y-3 p-4 sm:p-7">
+            {linea.map((p,i) => {
+              const anchura = Math.max(0,Math.min(100,p.nota*10));
+              const anterior = i === 0 ? null : linea[i-1].nota;
+              const cambio = anterior === null ? null : p.nota-anterior;
+              return <article key={i} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-colors hover:border-blue-400/40 hover:bg-white/[0.07] sm:p-5">
+                <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-black uppercase tracking-[0.14em] text-blue-300">Jornada {p.jornada}</p>
+                    <h3 className="mt-1 break-words text-sm font-bold leading-snug text-white sm:text-base">{p.partido}</h3>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {cambio !== null && <span className={`rounded-lg px-2 py-1 text-xs font-bold tabular-nums ${cambio>0?"bg-emerald-500/10 text-emerald-300":cambio<0?"bg-rose-500/10 text-rose-300":"bg-white/10 text-slate-300"}`}>
+                      {cambio>0?"+":""}{cambio.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})}
+                    </span>}
+                    <span className="rounded-xl border border-blue-400/25 bg-blue-400/10 px-3 py-1.5 text-xl font-black tabular-nums text-white sm:text-2xl">{fmt(p.nota)}</span>
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <div role="img" aria-label={`Nota ${fmt(p.nota)} sobre 10`} className="relative h-4 w-full overflow-hidden rounded-full bg-slate-950 ring-1 ring-white/10">
+                    <div className="h-full rounded-full bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-300 transition-[width] duration-500"
+                      style={{width:`${anchura}%`}} />
+                    <div className="absolute inset-y-0 w-0.5 bg-amber-300/90"
+                      style={{left:`${Math.min(99.5,Math.max(0,mediaActual*10))}%`}} />
+                  </div>
+                  <div className="mt-2 flex justify-between text-[11px] font-semibold text-slate-500">
+                    <span>0</span><span className="text-amber-200">Marca amarilla: media</span><span>10</span>
+                  </div>
+                </div>
+              </article>;
+            })}
+            <p className="px-1 text-xs leading-relaxed text-slate-400">Las barras muestran las notas reales de cada partido. El cambio indica la diferencia respecto al partido anterior valorado.</p>
+          </div> : <p className="m-5 rounded-xl border border-dashed border-white/20 p-7 text-center text-slate-400">Todavía no hay valoraciones de este árbitro en la vista seleccionada.</p>}
         </section>
 
         <section className="mt-7 grid gap-6 lg:grid-cols-2">
