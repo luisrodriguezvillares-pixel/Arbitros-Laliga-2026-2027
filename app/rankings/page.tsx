@@ -900,14 +900,14 @@ async function eliminarValoracion(
                 const segundo = pos === 1;
                 const acento = primero ? "text-amber-300" : segundo ? "text-slate-200" : "text-orange-300";
                 return (
-                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-transform duration-300 hover:-translate-y-1 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)] sm:-translate-y-4 sm:hover:-translate-y-5" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
+                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-colors duration-200 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)]" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
                     <div className={`h-1 w-full ${primero ? "bg-amber-300" : segundo ? "bg-slate-300" : "bg-orange-400"}`} />
                     <div className="relative flex items-center justify-between px-5 pt-5">
                       <span className={`text-5xl font-black leading-none tracking-tighter ${acento}`}>{pos + 1}<span className="align-top text-lg">º</span></span>
                       <span className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{primero ? "Líder" : segundo ? "Segundo" : "Tercero"}</span>
                     </div>
                     <div className={`mx-5 mt-4 flex h-48 items-end justify-center overflow-hidden rounded-xl bg-gradient-to-b from-slate-700/70 to-slate-950 sm:h-52 ${primero ? "ring-1 ring-amber-300/25" : ""}`}>
-                      <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.04]" />
+                      <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom" />
                     </div>
                     <div className="px-5 pb-5 pt-5">
                       <h3 className="min-h-[52px] text-lg font-black leading-tight text-white">{f.nombre}</h3>
