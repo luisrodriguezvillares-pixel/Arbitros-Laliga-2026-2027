@@ -29,20 +29,20 @@ function calcularEstado(partido: Pick<Match,"scheduledDate"|"kickoffTime"|"statu
   if (minutos < 0) return {estado:"scheduled",estimado:false};
   // El tramo de juego es una ventana aproximada; las interrupciones y el
   // aplazamiento real solo se pueden confirmar mediante datos oficiales.
-  if (minutos < 130) return {estado:"live",estimado:true};
+  if (minutos < 110) return {estado:"live",estimado:true};
   return {estado:"finished",estimado:true};
 }
 
 const estilo: Record<Estado,string> = {
-  scheduled:"border-slate-200 bg-slate-100 text-slate-700",
-  live:"border-emerald-300 bg-emerald-100 text-emerald-800",
-  finished:"border-blue-200 bg-blue-50 text-blue-900",
+  scheduled:"border-blue-600 bg-blue-600 text-white shadow-[0_3px_15px_rgba(37,99,235,0.3)]",
+  live:"border-green-500 bg-green-500 text-white shadow-[0_3px_15px_rgba(34,197,94,0.35)]",
+  finished:"border-red-600 bg-red-600 text-white shadow-[0_3px_15px_rgba(220,38,38,0.3)]",
   postponed:"border-amber-300 bg-amber-100 text-amber-900",
 };
 const etiqueta: Record<Estado,string> = {
   scheduled:"No empezado",
-  live:"En juego",
-  finished:"Acabado",
+  live:"En directo",
+  finished:"Finalizado",
   postponed:"Aplazado",
 };
 
@@ -61,7 +61,7 @@ export default function EstadoPartido({ partido, oscuro=false }: { partido: Pick
   };
   return <span
     title={resultado.estimado ? "Estado estimado según la hora programada. No confirmado en directo." : "Estado registrado en el calendario"}
-    className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-black uppercase tracking-wide ${oscuro ? "border-white/20 bg-slate-950/75 text-white" : estilo[resultado.estado]}`}>
+    className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-black uppercase tracking-wide ${estilo[resultado.estado]}`}>
     {resultado.estado==="live" && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />}
     {etiqueta[resultado.estado]}
   </span>;
