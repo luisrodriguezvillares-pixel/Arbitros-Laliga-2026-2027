@@ -103,26 +103,29 @@ export default function EstadisticasPage() {
   const ordenados = [...conDatos].sort((a,b)=>(b.media??0)-(a.media??0));
   const linea = actual?.partidos ?? [];
   const mediaActual = linea.length ? linea.reduce((s,p)=>s+p.nota,0)/linea.length : 0;
+  const mejorPartido = linea.length ? [...linea].sort((a,b)=>b.nota-a.nota)[0] : null;
+  const peorPartido = linea.length ? [...linea].sort((a,b)=>a.nota-b.nota)[0] : null;
+  const tendencia = linea.length > 1 ? linea[linea.length-1].nota - linea[0].nota : null;
 
-  return <main className="min-h-screen bg-gradient-to-b from-slate-950 via-[#0d2044] to-slate-950 px-4 py-10 text-white sm:px-7">
+  return <main className="min-h-screen min-w-0 overflow-x-hidden bg-gradient-to-b from-slate-950 via-[#0d2044] to-slate-950 px-3 py-7 text-white sm:px-7 sm:py-10">
     <div className="mx-auto max-w-7xl">
       <header className="relative overflow-hidden rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 p-7 shadow-2xl sm:p-10">
         <div className="absolute -right-14 -top-20 h-56 w-56 rounded-full border-[24px] border-blue-400/10" />
         <p className="relative text-xs font-black uppercase tracking-[0.25em] text-blue-300">LaLiga EA Sports · 2026/27</p>
-        <h1 className="relative mt-3 text-4xl font-black tracking-tight sm:text-5xl">Estadísticas arbitrales</h1>
+        <h1 className="relative mt-3 break-words text-3xl font-black tracking-tight sm:text-5xl">Estadísticas arbitrales</h1>
         <p className="relative mt-3 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">Evolución y comparativas calculadas con las valoraciones reales de la temporada. La vista general promedia las notas de Luis y Hilla por partido, sin contar cada encuentro dos veces.</p>
       </header>
 
-      <section className="mt-7 flex flex-wrap items-end gap-4 rounded-[24px] border border-white/10 bg-white/5 p-5">
-        <label className="flex flex-col gap-2 text-sm font-bold text-slate-200">Valoraciones
+      <section className="mt-7 flex min-w-0 flex-wrap items-end gap-4 rounded-[24px] border border-white/10 bg-white/5 p-4 sm:p-5">
+        <label className="flex min-w-0 flex-1 flex-col gap-2 text-sm font-bold text-slate-200 sm:flex-none">Valoraciones
           <select value={vista} onChange={e=>setVista(e.target.value as Vista)}
-            className="rounded-xl border border-blue-400/25 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-400">
+            className="w-full max-w-full rounded-xl border border-blue-400/25 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-400">
             {Object.entries(nombres).map(([v,n])=><option key={v} value={v}>{n}</option>)}
           </select>
         </label>
-        <label className="flex min-w-[220px] flex-1 flex-col gap-2 text-sm font-bold text-slate-200">Árbitro
+        <label className="flex min-w-0 flex-[2] flex-col gap-2 text-sm font-bold text-slate-200 sm:min-w-[220px]">Árbitro
           <select value={arbitroId} onChange={e=>setArbitroId(e.target.value)}
-            className="w-full rounded-xl border border-blue-400/25 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-400">
+            className="w-full max-w-full rounded-xl border border-blue-400/25 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-400">
             {datos.map(d=><option key={d.id} value={d.id}>{d.nombre}</option>)}
           </select>
         </label>
@@ -131,17 +134,48 @@ export default function EstadisticasPage() {
       {cargando && <p className="mt-8 rounded-xl border border-white/10 bg-white/5 p-6 text-slate-300" role="status">Cargando estadísticas reales…</p>}
       {error && <p className="mt-8 rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-red-200" role="alert">No se han podido consultar las valoraciones: {error}</p>}
       {!cargando && !error && <>
-        <section className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-7 grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
           {[
             ["Media de "+(actual?.nombre ?? "árbitro"),actual?.media===null?"—":fmt(actual?.media??0)],
             ["Partidos valorados",String(actual?.partidos.length??0)],
             ["Mejor nota",actual?.mejor===null?"—":fmt(actual?.mejor??0)],
             ["Partidos con corrección VAR",String(actual?.partidos.filter(p=>p.correccionesVAR>0).length??0)],
-          ].map(([label,valor])=><div key={label} className="rounded-[22px] border border-blue-400/15 bg-white/[0.065] p-5 shadow-lg">
+          ].map(([label,valor])=><div key={label} className="min-w-0 overflow-hidden rounded-[22px] border border-blue-400/15 bg-white/[0.065] p-3 shadow-lg sm:p-5">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{label}</p>
-            <p className="mt-3 text-4xl font-black tabular-nums text-white">{valor}</p>
+            <p className="mt-3 break-words text-2xl font-black tabular-nums text-white sm:text-4xl">{valor}</p>
           </div>)}
         </section>
+
+        {mejorPartido && peorPartido && (
+          <section aria-label="Actuaciones destacadas" className="mt-7 grid min-w-0 gap-4 md:grid-cols-3">
+            <article className="min-w-0 overflow-hidden rounded-[24px] border border-emerald-400/20 bg-gradient-to-br from-emerald-500/15 via-slate-900/90 to-slate-950 p-5 shadow-xl sm:p-6">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-300">Mejor actuación</p>
+              <p className="mt-3 text-4xl font-black tabular-nums text-white">{fmt(mejorPartido.nota)}</p>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-emerald-400" style={{width:`${Math.min(100,mejorPartido.nota*10)}%`}} />
+              </div>
+              <p className="mt-4 text-xs font-black text-emerald-300">Jornada {mejorPartido.jornada}</p>
+              <h3 className="mt-1 break-words text-sm font-bold leading-snug text-white">{mejorPartido.partido}</h3>
+            </article>
+            <article className="min-w-0 overflow-hidden rounded-[24px] border border-rose-400/20 bg-gradient-to-br from-rose-500/15 via-slate-900/90 to-slate-950 p-5 shadow-xl sm:p-6">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-rose-300">Nota más baja</p>
+              <p className="mt-3 text-4xl font-black tabular-nums text-white">{fmt(peorPartido.nota)}</p>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-rose-400" style={{width:`${Math.min(100,peorPartido.nota*10)}%`}} />
+              </div>
+              <p className="mt-4 text-xs font-black text-rose-300">Jornada {peorPartido.jornada}</p>
+              <h3 className="mt-1 break-words text-sm font-bold leading-snug text-white">{peorPartido.partido}</h3>
+            </article>
+            <article className="min-w-0 overflow-hidden rounded-[24px] border border-blue-400/20 bg-gradient-to-br from-blue-500/20 via-slate-900/90 to-slate-950 p-5 shadow-xl sm:p-6">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-300">Evolución general</p>
+              <p className={`mt-3 text-4xl font-black tabular-nums ${tendencia===null?"text-white":tendencia>0?"text-emerald-300":tendencia<0?"text-rose-300":"text-white"}`}>
+                {tendencia===null?"—":`${tendencia>0?"+":""}${fmt(tendencia)}`}
+              </p>
+              <p className="mt-4 text-sm leading-6 text-slate-300">{tendencia===null?"Se necesitan al menos dos actuaciones valoradas.":tendencia>0?"La última nota mejora la primera.":tendencia<0?"La última nota está por debajo de la primera.":"La última nota es igual a la primera."}</p>
+              <p className="mt-2 text-xs text-slate-500">Comparación entre primera y última actuación valoradas</p>
+            </article>
+          </section>
+        )}
 
         <section className="mx-auto mt-7 max-w-5xl overflow-hidden rounded-[28px] border border-blue-400/15 bg-slate-900/80 shadow-[0_20px_55px_rgba(2,6,23,0.3)]">
           <div className="border-b border-white/10 bg-gradient-to-r from-blue-950/70 to-slate-900/80 px-5 py-6 sm:px-7">
@@ -192,7 +226,7 @@ export default function EstadisticasPage() {
           </div> : <p className="m-5 rounded-xl border border-dashed border-white/20 p-7 text-center text-slate-400">Todavía no hay valoraciones de este árbitro en la vista seleccionada.</p>}
         </section>
 
-        <section className="mt-7 grid gap-6 lg:grid-cols-2">
+        <section className="mt-7 grid min-w-0 gap-4 lg:grid-cols-2 lg:gap-6">
           <div className="rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-xl sm:p-7">
             <p className="text-xs font-bold uppercase tracking-widest text-blue-300">Comparar árbitros</p>
             <h2 className="mt-2 text-2xl font-black">Notas medias</h2>
@@ -203,7 +237,7 @@ export default function EstadisticasPage() {
               </select>
             </label>
             {[actual,rival].filter((d): d is NonNullable<typeof d> => Boolean(d)).map((d,i)=><div key={i} className="mt-5">
-              <div className="flex justify-between gap-3 text-sm"><span className="font-bold">{d.nombre}</span>
+              <div className="flex min-w-0 flex-wrap justify-between gap-2 text-sm"><span className="font-bold">{d.nombre}</span>
                 <span className="font-black tabular-nums">{d.media===null?"Sin notas":fmt(d.media)}</span></div>
               <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/10">
                 <div className={i===0?"h-full rounded-full bg-blue-400":"h-full rounded-full bg-emerald-400"}
@@ -218,7 +252,7 @@ export default function EstadisticasPage() {
             {ordenados.length ? <div className="mt-5 space-y-3">
               {ordenados.slice(0,5).map((d,i)=><div key={d.id} className="flex items-center gap-3">
                 <span className="w-6 text-center text-sm font-black text-blue-300">{i+1}</span>
-                <div className="min-w-0 flex-1"><div className="flex justify-between gap-2 text-sm"><span className="truncate font-semibold">{d.nombre}</span><b>{fmt(d.media!)}</b></div>
+                <div className="min-w-0 flex-1"><div className="flex min-w-0 flex-wrap justify-between gap-2 text-sm"><span className="truncate font-semibold">{d.nombre}</span><b>{fmt(d.media!)}</b></div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
                     <div className="h-full rounded-full bg-blue-500" style={{width:`${d.media!*10}%`}} />
                   </div></div>

@@ -174,14 +174,14 @@ export default function ArbitrosPage() {
   
         </header>
 
-        <div className="mt-10 flex justify-center">
-  <div className="flex w-full max-w-3xl flex-wrap justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+        <div className="mt-7 flex justify-center sm:mt-10">
+  <div className="grid w-full max-w-3xl grid-cols-1 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg sm:grid-cols-3">
 
     <button
       type="button"
       onClick={() => setPestana("campo")}
       className={`
-        rounded-xl px-7 py-3
+        rounded-xl px-3 py-3
         text-sm font-black uppercase tracking-wide
         transition-all duration-300
         ${
@@ -195,7 +195,7 @@ export default function ArbitrosPage() {
     </button>
 
     <button type="button" onClick={() => setPestana("asistentes")}
-      className={`ml-2 rounded-xl px-5 py-3 text-sm font-black uppercase tracking-wide ${pestana === "asistentes" ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+      className={`rounded-xl px-3 py-3 text-sm font-black uppercase tracking-wide ${pestana === "asistentes" ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
       🚩 Árbitros asistentes
     </button>
 
@@ -203,7 +203,7 @@ export default function ArbitrosPage() {
       type="button"
       onClick={() => setPestana("var")}
       className={`
-        ml-2 rounded-xl px-7 py-3
+        rounded-xl px-3 py-3
         text-sm font-black uppercase tracking-wide
         transition-all duration-300
         ${
@@ -233,7 +233,7 @@ export default function ArbitrosPage() {
 
         {!cargando && !error && pestana === "campo" && (
           <section className="mt-10">
-            <div className="mb-6 flex items-end justify-between">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-700">
                   Primera División
@@ -249,7 +249,7 @@ export default function ArbitrosPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-5">
               {arbitrosCampo.map((arbitro) => (
                 <RefereeCard
                   key={arbitro.id}
@@ -269,10 +269,10 @@ export default function ArbitrosPage() {
           <section className="mt-10">
             <h2 className="text-2xl font-black text-slate-950">Plantilla de árbitros asistentes</h2>
             <p className="mt-2 text-slate-600">Plantilla exclusiva de Primera División. Los cuartos árbitros figuran en las designaciones, no aquí.</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {asistentes.map(a => <button key={a.id} type="button" onClick={() => setAsistenteSeleccionado(a)}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-[0_10px_30px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_18px_40px_rgba(37,99,235,0.15)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400">
-                <p className="text-lg font-black text-slate-950">{a.nombre}</p>
+                className="group min-w-0 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-[0_10px_30px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_18px_40px_rgba(37,99,235,0.15)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400">
+                <p className="break-words text-lg font-black text-slate-950">{a.nombre}</p>
                 <p className="mt-2 text-sm text-slate-600">Primera División</p>
                 <p className="mt-3 text-xs font-black uppercase tracking-wide text-blue-700">Ver ficha →</p>
               </button>)}
@@ -283,7 +283,7 @@ export default function ArbitrosPage() {
 
         {!cargando && !error && pestana === "var" && (
           <section className="mt-10">
-            <div className="mb-6 flex items-end justify-between">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-800">
                   Sala VOR
@@ -299,7 +299,7 @@ export default function ArbitrosPage() {
               </span>
             </div>
 
-<div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<div className="grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-5">
   {arbitrosVar.map((arbitroVar) => (
     <VarCard
       key={arbitroVar.id}

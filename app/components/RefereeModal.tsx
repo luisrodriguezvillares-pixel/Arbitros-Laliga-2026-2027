@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import { matches } from "../data/matches";
 import { referees } from "../data/referees";
+import { calcularNotaArbitral } from "../../lib/notaArbitral";
+import Link from "next/link";
 import { datosSilbatos2027, munequerasIniciales2027 } from "../data/materialArbitros2027";
 
 type ArbitroDetalle = {
@@ -59,6 +61,8 @@ export default function RefereeModal({
     return id ? munequerasIniciales2027.has(id) : false;
   });
   const [errorMunequera, setErrorMunequera] = useState("");
+  const [resumen, setResumen] = useState<{ partidos: number; media: number | null; mejor: number | null; ultimo: string | null } | null>(null);
+  const [cargandoResumen, setCargandoResumen] = useState(true);
 
   useEffect(() => {
     let cancelado = false;
@@ -124,13 +128,43 @@ export default function RefereeModal({
     return () => { cancelado = true; };
   }, [arbitro.nombre_apellidos]);
 
+  useEffect(() => {
+    let activo = true;
+    const normalizar = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const id = referees.find(r => normalizar(r.name) === normalizar(arbitro.nombre_apellidos))?.id;
+    setResumen(null);
+    setCargandoResumen(Boolean(id));
+    if (!id) return;
+    supabase.from("valoraciones")
+      .select("match_id,valorador_id,criterios,decisiones_clave,updated_at")
+      .eq("referee_id",id).limit(1000)
+      .then(({data,error}) => {
+        if (!activo) return;
+        if (error) { setCargandoResumen(false); return; }
+        type V = {match_id:string; valorador_id:string|null; criterios:Record<string,number>|null; decisiones_clave:{valor?:number;decision?:string;correccionTrasVAR?:boolean}[]|null;updated_at?:string|null};
+        const ultimos = new Map<string,V>();
+        for (const v of (data??[]) as V[]) {
+          if (v.valorador_id !== "luis-rodriguez-villares" && v.valorador_id !== "rodrigo-hilla-blanc") continue;
+          const key = v.match_id + ":" + v.valorador_id;
+          if (!ultimos.has(key) || (ultimos.get(key)?.updated_at??"") <= (v.updated_at??"")) ultimos.set(key,v);
+        }
+        const porPartido = new Map<string,number[]>();
+        for (const v of ultimos.values()) porPartido.set(v.match_id,[...(porPartido.get(v.match_id)??[]),calcularNotaArbitral(v.criterios,v.decisiones_clave)]);
+        const notas = [...porPartido.values()].map(n=>n.reduce((a,b)=>a+b,0)/n.length);
+        const ordenados = [...porPartido.keys()].map(id => matches.find(m=>m.id===id)).filter((m): m is NonNullable<typeof m>=>Boolean(m)).sort((a,b)=>b.scheduledDate.localeCompare(a.scheduledDate));
+        setResumen({partidos:notas.length,media:notas.length?notas.reduce((a,b)=>a+b,0)/notas.length:null,mejor:notas.length?Math.max(...notas):null,ultimo:ordenados[0]?ordenados[0].homeTeam+" – "+ordenados[0].awayTeam:null});
+        setCargandoResumen(false);
+      });
+    return () => { activo = false; };
+  },[arbitro.nombre_apellidos]);
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-2 backdrop-blur-md sm:p-5"
       onClick={onClose}
     >
       <article
-        className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-[30px] bg-white shadow-2xl"
+        className="relative max-h-[96dvh] w-full max-w-5xl overflow-y-auto rounded-[22px] border border-blue-100 bg-white shadow-[0_35px_90px_rgba(2,6,23,0.35)] sm:max-h-[92vh] sm:rounded-[30px]"
         onClick={(evento) => evento.stopPropagation()}
       >
         <button
@@ -142,15 +176,15 @@ export default function RefereeModal({
           ×
         </button>
 
- <div className="flex flex-col">
-          <section className="flex justify-center bg-slate-100 p-4 sm:p-6">
-            <div className="aspect-[1.08] w-full max-w-[470px] overflow-hidden rounded-xl bg-white">
+ <div className="grid min-w-0 lg:grid-cols-[minmax(0,0.83fr)_minmax(0,1.17fr)]">
+          <section className="flex items-start justify-center bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 p-4 sm:p-8 lg:sticky lg:top-0 lg:min-h-full">
+            <div className="w-full max-w-[470px] overflow-hidden rounded-[22px] border border-white/20 bg-white shadow-xl">
               <img src={fotoUrl} alt={arbitro.nombre_apellidos}
-                className="h-full w-full object-contain" />
+                className="block h-auto w-full" />
             </div>
           </section>
 
-          <section className="p-7 md:p-10">
+          <section className="min-w-0 p-5 sm:p-7 md:p-9">
             <h2 className="pr-12 text-3xl font-black leading-tight text-slate-950 md:text-4xl">
               {arbitro.nombre_apellidos}
             </h2>
@@ -190,7 +224,26 @@ export default function RefereeModal({
               )}
             </div>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-7 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-white p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-blue-800">Rendimiento 2026/27</p>
+                <Link href="/estadisticas" onClick={onClose} className="text-xs font-bold text-blue-700 hover:underline">Ver estadísticas completas →</Link>
+              </div>
+              {cargandoResumen ? <p className="mt-3 text-sm text-slate-500">Consultando valoraciones…</p> :
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+                {[
+                  ["Valorados",String(resumen?.partidos??0)],
+                  ["Nota media",resumen?.media===null||resumen?.media===undefined?"—":resumen.media.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})],
+                  ["Mejor nota",resumen?.mejor===null||resumen?.mejor===undefined?"—":resumen.mejor.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})],
+                ].map(([label,valor])=><div key={label} className="min-w-0 rounded-xl bg-white p-3 text-center shadow-sm">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{label}</p>
+                  <p className="mt-2 text-xl font-black tabular-nums text-blue-950 sm:text-2xl">{valor}</p>
+                </div>)}
+              </div>}
+              {resumen?.ultimo && <p className="mt-3 break-words text-xs text-slate-500">Último partido valorado: {resumen.ultimo}</p>}
+            </div>
+
+            <div className="mt-7 space-y-3">
               <DatoGrande
                 titulo="Su silbato"
                 contenido={arbitro.silbato || datosSilbatos2027[referees.find(r => r.name === arbitro.nombre_apellidos)?.id ?? ""] || "-"}

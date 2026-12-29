@@ -40,6 +40,7 @@ const STORAGE_URL =
 export default function DesignacionesPage() {
   const [designaciones, setDesignaciones] = useState<Designacion[]>([]);
   const [numeroJornada, setNumeroJornada] = useState(1);
+  const [fechaSeleccionada, setFechaSeleccionada] = useState<string | null>(null);
   const [indiceImagen, setIndiceImagen] = useState(0);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -103,9 +104,21 @@ export default function DesignacionesPage() {
 
   const imagenActual =
     jornadaActual.imagenes[indiceImagen] ?? null;
+  const encuentrosJornada = useMemo(() =>
+    matches.filter(p=>p.matchday===numeroJornada)
+      .sort((a,b)=>(a.scheduledDate+"T"+(a.kickoffTime??"23:59")).localeCompare(b.scheduledDate+"T"+(b.kickoffTime??"23:59"))),
+    [numeroJornada]);
+  const fechasJornada = useMemo(() => [...new Set(encuentrosJornada.map(p=>p.scheduledDate))], [encuentrosJornada]);
+  const partidosVisibles = fechaSeleccionada ? encuentrosJornada.filter(p=>p.scheduledDate===fechaSeleccionada) : encuentrosJornada;
+  const fechaLarga = (date:string) => {
+    const [y,m,d]=date.split("-").map(Number);
+    return new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})
+      .format(new Date(Date.UTC(y,m-1,d)));
+  };
 
   function seleccionarJornada(numero: number) {
     setNumeroJornada(numero);
+    setFechaSeleccionada(null);
     setIndiceImagen(0);
   }
 
@@ -125,7 +138,7 @@ export default function DesignacionesPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-100 px-5 py-10">
+    <main className="relative min-h-screen overflow-hidden bg-slate-100 px-3 py-6 sm:px-5 sm:py-10">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-32 top-24 h-96 w-96 rounded-full bg-blue-300/20 blur-3xl" />
 
@@ -148,8 +161,8 @@ export default function DesignacionesPage() {
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-2xl border border-white/10 bg-white/10 px-4 py-2 text-2xl backdrop-blur">
-                📅📋
+              <span className="rounded-xl border border-white/10 bg-white/10 px-4 py-2 text-xs font-black tracking-widest backdrop-blur">
+                DESIGNACIONES
               </span>
 
               <p className="text-sm font-black uppercase tracking-[0.28em] text-blue-300">
@@ -157,7 +170,7 @@ export default function DesignacionesPage() {
               </p>
             </div>
 
-            <h1 className="mt-6 text-4xl font-black uppercase md:text-6xl">
+            <h1 className="mt-6 text-3xl font-black uppercase leading-tight sm:text-4xl md:text-6xl">
               Designaciones arbitrales
             </h1>
 
@@ -203,14 +216,14 @@ export default function DesignacionesPage() {
                 )}
               </div>
 
-              <div className="flex min-h-[65vh] items-center justify-center bg-slate-50 p-4 md:p-8">
+              <div className="flex min-h-[260px] items-center justify-center bg-slate-50 p-3 sm:min-h-[420px] sm:p-6 md:p-8">
                 {imagenActual ? (
                   <img
                     src={`${STORAGE_URL}/${imagenActual.imagen_url}`}
                     alt={`Designación de la jornada ${jornadaActual.numero}, imagen ${
                       indiceImagen + 1
                     }`}
-                    className="max-h-[75vh] max-w-full object-contain"
+                    className="block h-auto max-h-[72vh] max-w-full object-contain"
                   />
                 ) : (
                   <div className="px-6 py-20 text-center">
@@ -231,7 +244,7 @@ export default function DesignacionesPage() {
 
               {jornadaActual.imagenes.length > 1 && (
                 <div className="border-t border-slate-200 px-6 py-5">
-                  <div className="flex items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                     <button
                       type="button"
                       disabled={indiceImagen === 0}
@@ -279,18 +292,39 @@ export default function DesignacionesPage() {
               )}
             </section>
 
-            <section className="mt-10 rounded-[30px] border border-slate-200 bg-white/70 p-5 shadow-[0_16px_45px_rgba(15,23,42,0.07)] sm:p-7">
+            <section className="mt-8 rounded-[30px] border border-slate-200 bg-white/70 p-4 shadow-[0_16px_45px_rgba(15,23,42,0.07)] sm:p-7">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
+                <div className="flex items-center gap-2">
+                  <button type="button" disabled={numeroJornada<=1} onClick={()=>seleccionarJornada(numeroJornada-1)}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 font-bold text-blue-900 disabled:opacity-40">←</button>
+                  <span className="min-w-[110px] text-center text-sm font-black text-blue-950 sm:text-base">Jornada {numeroJornada}</span>
+                  <button type="button" disabled={numeroJornada>=38} onClick={()=>seleccionarJornada(numeroJornada+1)}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-2 font-bold text-blue-900 disabled:opacity-40">→</button>
+                </div>
+                <label className="flex items-center gap-2 text-xs font-bold text-slate-600">Ir a jornada
+                  <select value={numeroJornada} onChange={e=>seleccionarJornada(Number(e.target.value))}
+                    className="max-w-[120px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900">
+                    {jornadas.map(j=><option key={j.numero} value={j.numero}>{j.numero}</option>)}
+                  </select>
+                </label>
+              </div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Designaciones por encuentro</p>
               <h2 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">Equipo arbitral por partido</h2>
               <p className="mt-2 text-sm text-slate-600">Árbitro principal, dos asistentes, cuarto árbitro, VAR y AVAR.</p>
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                {matches.filter(partido => partido.matchday === numeroJornada)
-                  .sort((a,b) => (`${a.scheduledDate}T${a.kickoffTime ?? "23:59"}`)
-                    .localeCompare(`${b.scheduledDate}T${b.kickoffTime ?? "23:59"}`))
-                  .map(partido => <article key={partido.id} className="group rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
-                    <div className="flex items-center justify-between gap-3">
+              <div className="mt-5 flex flex-wrap gap-2" aria-label="Filtrar por fecha">
+                <button type="button" onClick={()=>setFechaSeleccionada(null)}
+                  aria-pressed={fechaSeleccionada===null}
+                  className={`rounded-lg border px-3 py-2 text-sm font-bold transition ${fechaSeleccionada===null?"border-blue-700 bg-blue-700 text-white":"border-slate-200 bg-white text-slate-700 hover:border-blue-300"}`}>Todas las fechas</button>
+                {fechasJornada.map(fecha=><button key={fecha} type="button" onClick={()=>setFechaSeleccionada(fecha)}
+                  aria-pressed={fechaSeleccionada===fecha}
+                  className={`rounded-lg border px-3 py-2 text-sm font-bold capitalize transition ${fechaSeleccionada===fecha?"border-blue-700 bg-blue-700 text-white":"border-slate-200 bg-white text-slate-700 hover:border-blue-300"}`}>{fechaLarga(fecha)}</button>)}
+              </div>
+              <p className="mt-4 text-xs font-semibold text-slate-500">{partidosVisibles.length} encuentros en el calendario</p>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                {partidosVisibles.map(partido => <article key={partido.id} className="group min-w-0 rounded-[24px] border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 p-3 sm:p-5 text-white shadow-[0_12px_35px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_20px_40px_rgba(15,23,42,0.22)]">
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        {escudo(partido.homeTeam) && <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm">
+                        {escudo(partido.homeTeam) && <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm sm:h-14 sm:w-14">
                           <img src={escudo(partido.homeTeam)!} alt={partido.homeTeam} className="h-full w-full object-contain" />
                         </div>}
                         <span className="min-w-0 flex-1 text-right text-sm font-black leading-tight sm:text-base">{partido.homeTeam}</span>
@@ -298,12 +332,12 @@ export default function DesignacionesPage() {
                       <span className="shrink-0 rounded-lg border border-white/10 bg-white/10 px-2 py-1 text-xs font-black text-blue-200">VS</span>
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         <span className="min-w-0 flex-1 text-sm font-black leading-tight sm:text-base">{partido.awayTeam}</span>
-                        {escudo(partido.awayTeam) && <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm">
+                        {escudo(partido.awayTeam) && <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm sm:h-14 sm:w-14">
                           <img src={escudo(partido.awayTeam)!} alt={partido.awayTeam} className="h-full w-full object-contain" />
                         </div>}
                       </div>
                     </div>
-                    <p className="mt-2 text-xs font-bold tracking-wide text-blue-200">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
+                    <p className="mt-3 border-t border-white/10 pt-3 text-xs font-bold tracking-wide text-blue-200">{partido.scheduledDate} · {partido.kickoffTime ?? "Hora pendiente"}</p>
                     <EquipoArbitralAmpliado matchId={partido.id} mostrarPrincipalVAR compacto />
                   </article>)}
               </div>

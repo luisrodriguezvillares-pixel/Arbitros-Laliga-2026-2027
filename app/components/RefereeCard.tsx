@@ -40,7 +40,7 @@ export default function RefereeCard({
       type="button"
       onClick={onClick}
       className="
-        group flex h-full w-full flex-col overflow-hidden rounded-[24px]
+        group flex h-full min-w-0 w-full flex-col overflow-hidden rounded-[24px]
         border border-blue-100 bg-white text-left
         shadow-[0_12px_30px_rgba(15,23,42,0.12)]
         transition-all duration-300
@@ -49,13 +49,13 @@ export default function RefereeCard({
         hover:shadow-[0_24px_55px_rgba(37,99,235,0.22)]
       "
     >
-      <div className="relative aspect-[1.08] overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
         {/* Foto real del árbitro */}
         <img
           src={fotoUrl}
           alt={nombre}
           className="
-            block h-full w-full object-contain
+            block h-auto w-full object-contain
             transition-transform duration-500
             group-hover:scale-[1.015]
           "
@@ -65,7 +65,7 @@ export default function RefereeCard({
       </div>
 
       <div className="flex flex-1 flex-col border-t border-blue-100 px-5 pb-5 pt-4">
-        <h2 className="min-h-[60px] text-xl font-black sm:text-[22px] leading-tight text-slate-950">
+        <h2 className="min-h-[48px] break-words text-lg font-black leading-tight text-slate-950 sm:min-h-[60px] sm:text-[22px]">
           {nombre}
         </h2>
 
@@ -78,7 +78,7 @@ export default function RefereeCard({
         </p>
 
         <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
-          <span className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
+          <span className="text-xs font-black uppercase tracking-[0.13em] text-blue-700 sm:text-sm">
             Ver ficha
           </span>
 
