@@ -891,20 +891,22 @@ async function eliminarValoracion(
               </div>
               <p className="text-sm font-bold text-slate-300">{orden === "media" ? "Clasificación por nota media" : "Clasificación por puntos acumulados"}</p>
             </div>
-            <div className="mt-8 grid items-end gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid items-end gap-5 sm:grid-cols-3">
               {([1,0,2] as const).map(pos => {
                 const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
                 if (!f) return <div key={pos} className="hidden sm:block" />;
                 const primero = pos === 0;
-                return <article key={f.refereeId} className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/50 bg-gradient-to-b from-amber-400/20 to-white/5 shadow-[0_16px_45px_rgba(245,158,11,0.12)] sm:pb-9" : "border-white/15 bg-white/[0.065]"}`}>
-                  <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-sm font-black text-white">{pos+1}º</div>
-                  <div className={`mx-auto mt-4 flex items-end justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/95 ${primero ? "h-36 w-32" : "h-28 w-28"}`}>
-                    <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain" />
+                const segundo = pos === 1;
+                return <article key={f.refereeId} className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/70 bg-gradient-to-b from-amber-300/20 via-amber-500/10 to-slate-950 shadow-[0_18px_48px_rgba(245,158,11,0.2)] sm:pb-10" : segundo ? "border-slate-300/40 bg-gradient-to-b from-slate-300/15 to-slate-950" : "border-orange-400/35 bg-gradient-to-b from-orange-300/15 to-slate-950"}`}>
+                  <div className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-base font-black ${primero ? "border-amber-300 bg-amber-300 text-slate-950" : segundo ? "border-slate-300 bg-slate-200 text-slate-900" : "border-orange-300 bg-orange-300 text-slate-950"}`}>{pos+1}º</div>
+                  <div className={`mx-auto mt-4 flex items-end justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/95 ${primero ? "h-52 w-44" : "h-44 w-36"}`}>
+                    <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom" />
                   </div>
                   <h3 className="mt-4 min-h-[50px] text-lg font-black leading-snug text-white">{f.nombre}</h3>
                   <p className={`mt-3 text-3xl font-black tabular-nums ${primero ? "text-amber-200" : "text-blue-200"}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
                   <p className="mt-3 text-xs text-slate-300">{f.partidosArbitrados} partidos valorados</p>
+                  <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-300">Mejor nota: <strong className="text-white">{formatoNota(Math.max(...f.partidos.map(p=>p.nota)))}</strong></div>
                 </article>;
               })}
             </div>

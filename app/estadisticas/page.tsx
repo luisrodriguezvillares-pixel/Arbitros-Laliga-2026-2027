@@ -102,7 +102,8 @@ export default function EstadisticasPage() {
   const conDatos = datos.filter(d=>d.media!==null);
   const ordenados = [...conDatos].sort((a,b)=>(b.media??0)-(a.media??0));
   const linea = actual?.partidos ?? [];
-  const w = 700, h = 236, px = 38, py = 24;
+  const w = 700, h = linea.length <= 3 ? 166 : 236, px = 44, py = 31;
+  const mediaActual = linea.length ? linea.reduce((s,p)=>s+p.nota,0)/linea.length : 0;
   const x = (i:number) => linea.length <= 1 ? w/2 : px + i*(w-2*px)/(linea.length-1);
   const y = (v:number) => h-py-(Math.max(0,Math.min(10,v))/10)*(h-2*py);
   const puntos = linea.map((p,i)=>x(i)+","+y(p.nota)).join(" ");
@@ -146,27 +147,35 @@ export default function EstadisticasPage() {
           </div>)}
         </section>
 
-        <section className="mt-7 rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-xl sm:p-7">
+        <section className="mx-auto mt-7 max-w-5xl rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-xl sm:p-7">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div><p className="text-xs font-bold uppercase tracking-widest text-blue-300">Evolución por partido</p>
               <h2 className="mt-2 text-2xl font-black">{actual?.nombre}</h2></div>
             <p className="text-sm text-slate-400">{linea.length} partidos con valoración</p>
           </div>
           {linea.length ? <div className="mt-5">
-            <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Gráfico de notas de 0 a 10 por partido" className="w-full overflow-visible">
+            <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Evolución de notas con media de la temporada" className="mx-auto block w-full max-w-[850px] overflow-visible">
+              <defs>
+                <linearGradient id="areaNotas" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#60a5fa" stopOpacity=".25"/>
+                  <stop offset="100%" stopColor="#60a5fa" stopOpacity="0"/>
+                </linearGradient>
+              </defs>
               {[0,2,4,6,8,10].map(n=><g key={n}>
                 <line x1={px} y1={y(n)} x2={w-px} y2={y(n)} stroke="#334155" strokeDasharray="4 5"/>
-                <text x="5" y={y(n)+4} fontSize="12" fill="#94a3b8">{n}</text>
+                <text x="7" y={y(n)+4} fontSize="12" fill="#94a3b8">{n}</text>
               </g>)}
-              {linea.length>1&&<polyline points={puntos} fill="none" stroke="#60a5fa" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+              <line x1={px} y1={y(mediaActual)} x2={w-px} y2={y(mediaActual)} stroke="#fbbf24" strokeDasharray="7 6" strokeWidth="1.5" opacity=".8"/>
+              <text x={w-px} y={Math.max(14,y(mediaActual)-9)} textAnchor="end" fontSize="12" fontWeight="700" fill="#fbbf24">Media {fmt(mediaActual)}</text>
+              {linea.length>1&&<polygon points={`${x(0)},${h-py} ${puntos} ${x(linea.length-1)},${h-py}`} fill="url(#areaNotas)"/>}
+              {linea.length>1&&<polyline points={puntos} fill="none" stroke="#60a5fa" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />}
               {linea.map((p,i)=><g key={i}>
-                <circle cx={x(i)} cy={y(p.nota)} r="5" fill="#93c5fd" stroke="#0f172a" strokeWidth="2"/>
+                <circle cx={x(i)} cy={y(p.nota)} r="6" fill="#93c5fd" stroke="#0f172a" strokeWidth="2"/>
+                <text x={x(i)} y={Math.max(17,y(p.nota)-13)} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{fmt(p.nota)}</text>
+                <text x={x(i)} y={h-7} textAnchor="middle" fontSize="12" fontWeight="600" fill="#93c5fd">J{p.jornada}</text>
                 <title>{`J${p.jornada}: ${p.partido} · ${fmt(p.nota)}`}</title>
               </g>)}
             </svg>
-            <div className="mt-2 flex justify-between text-xs text-slate-400">
-              <span>Primer partido valorado</span><span>Último partido valorado</span>
-            </div>
             <div className="mt-5 grid gap-2 md:grid-cols-2">
               {linea.map((p,i)=><div key={i} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <div className="min-w-0"><span className="text-xs font-black text-blue-300">J{p.jornada}</span>
