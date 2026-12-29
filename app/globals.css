@@ -749,10 +749,10 @@ body {
   100% {opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
 }
 .partido-arbitraje-seccion .arbitro-card-principal {
-  animation:arbitro-principal-centro-izquierda 2.5s 1.75s cubic-bezier(.22,.73,.24,1) both;
+  animation:arbitro-principal-centro-izquierda 1.55s 1.75s cubic-bezier(.22,.73,.24,1) both;
 }
 .partido-arbitraje-seccion .arbitro-card-var {
-  animation:arbitro-var-entra .82s 3.38s cubic-bezier(.15,.83,.28,1) both;
+  animation:arbitro-var-entra .65s 3.10s cubic-bezier(.15,.83,.28,1) both;
 }
 @media (min-width:640px) {
   @keyframes arbitro-principal-centro-izquierda-amplio {
