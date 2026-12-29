@@ -899,8 +899,12 @@ async function eliminarValoracion(
                 const segundo = pos === 1;
                 return <article key={f.refereeId} className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/70 bg-gradient-to-b from-amber-300/20 via-amber-500/10 to-slate-950 shadow-[0_18px_48px_rgba(245,158,11,0.2)] sm:pb-10" : segundo ? "border-slate-300/40 bg-gradient-to-b from-slate-300/15 to-slate-950" : "border-orange-400/35 bg-gradient-to-b from-orange-300/15 to-slate-950"}`}>
                   <div className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-base font-black ${primero ? "border-amber-300 bg-amber-300 text-slate-950" : segundo ? "border-slate-300 bg-slate-200 text-slate-900" : "border-orange-300 bg-orange-300 text-slate-950"}`}>{pos+1}º</div>
-                  <div className={`mx-auto mt-4 flex items-end justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/95 ${primero ? "h-52 w-44" : "h-44 w-36"}`}>
-                    <img src={`/referees/principales/${f.refereeId}.png`} alt={f.nombre} className="h-full w-full object-contain object-bottom" />
+                  <div className={`mx-auto mt-5 w-full overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_12px_28px_rgba(2,6,23,0.22)] ${primero ? "max-w-[260px]" : "max-w-[220px]"}`}>
+                    <img
+                      src={`/referees/principales/${f.refereeId}.png`}
+                      alt={f.nombre}
+                      className="block h-auto w-full"
+                    />
                   </div>
                   <h3 className="mt-4 min-h-[50px] text-lg font-black leading-snug text-white">{f.nombre}</h3>
                   <p className={`mt-3 text-3xl font-black tabular-nums ${primero ? "text-amber-200" : "text-blue-200"}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
