@@ -140,7 +140,16 @@ export default function MatchDetailPage() {
   return (
     <main className="min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white">
       {/* CABECERA */}
-      <section className="relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
+      <section className="partido-presentacion relative min-h-[480px] overflow-hidden sm:min-h-[560px]">
+        {/* Cortina de apertura televisiva. Decorativa y no interactiva. */}
+        <div aria-hidden="true" className="partido-intro-cortina pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950">
+          <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
+          <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
+            <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">LaLiga EA Sports</span>
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">EL PARTIDO</span>
+            <span className="h-[3px] w-32 rounded-full bg-blue-400" />
+          </div>
+        </div>
         {homeTeam?.stadiumImage && (
           <img
             src={homeTeam.stadiumImage}
@@ -200,6 +209,11 @@ export default function MatchDetailPage() {
                 {match.kickoffTime ?? "—"}
               </p>
 
+              <div aria-hidden="true" className="partido-detalle-vs mt-3 flex items-center justify-center gap-2">
+                <span className="h-px w-3 bg-blue-400/70 sm:w-6" />
+                <span className="text-xs font-black uppercase tracking-[0.22em] text-blue-200 sm:text-lg">VS</span>
+                <span className="h-px w-3 bg-blue-400/70 sm:w-6" />
+              </div>
               <p className="mt-2 text-[10px] font-black uppercase tracking-[0.16em] text-slate-300 sm:text-sm">
                 Hora
               </p>
@@ -272,7 +286,7 @@ export default function MatchDetailPage() {
     setArbitroSeleccionado(data);
   }
 }}
-              className="partido-detalle-arbitro group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-arbitro partido-detalle-foto group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
             >
               <p className="rounded-lg bg-blue-700 px-2.5 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
                 Árbitro principal
@@ -280,7 +294,7 @@ export default function MatchDetailPage() {
 
               {referee ? (
                 <>
-                  <div className="mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-blue-400 bg-blue-950/50 shadow-2xl transition group-hover:-translate-y-1">
+                  <div className="partido-detalle-retrato mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-blue-400 bg-blue-950/50 shadow-2xl transition group-hover:-translate-y-1">
                     <img
                       src={`/referees/principales/${referee.id}.png`}
                       alt={referee.name}
@@ -331,7 +345,7 @@ export default function MatchDetailPage() {
     setVarSeleccionado(data);
   }
 }}
-              className="partido-detalle-var group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-var partido-detalle-foto group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
             >
               <p className="rounded-lg bg-emerald-600 px-3 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
                 VAR
@@ -339,7 +353,7 @@ export default function MatchDetailPage() {
 
               {varReferee ? (
                 <>
-                  <div className="mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-emerald-400 bg-emerald-950/50 shadow-2xl transition group-hover:-translate-y-1">
+                  <div className="partido-detalle-retrato mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-emerald-400 bg-emerald-950/50 shadow-2xl transition group-hover:-translate-y-1">
                     <img
                       src={`/referees/var/${varReferee.id}.png`}
                       alt={varReferee.name}
