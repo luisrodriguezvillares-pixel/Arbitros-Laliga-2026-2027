@@ -79,7 +79,7 @@ const GRANDES_DERBIS: ReadonlyArray<readonly [string,string]> = [
   ["athletic club","real sociedad"],
   ["fc barcelona","rcd espanyol de barcelona"],
 ];
-export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string;conBlanco:boolean;granDerbi:boolean};
+export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string;conBlanco:boolean;granDerbi:boolean;estilo:string};
 export function getDerby(local: string, visitante: string): DerbyConfig | null {
   const a=normalizar(local), b=normalizar(visitante);
   if(a===b) return null;
@@ -90,6 +90,12 @@ export function getDerby(local: string, visitante: string): DerbyConfig | null {
   return hallado ? {
     nombre:hallado.nombre,
     granDerbi: GRANDES_DERBIS.some(([x,y]) => (a===x && b===y) || (a===y && b===x)),
+    estilo:
+      [a,b].includes("rc celta") && [a,b].includes("rc deportivo") ? "gallego" :
+      [a,b].includes("real madrid") && [a,b].includes("atletico de madrid") ? "madrileno" :
+      [a,b].includes("sevilla fc") && [a,b].includes("real betis") ? "sevillano" :
+      [a,b].includes("athletic club") && [a,b].includes("real sociedad") ? "vasco" :
+      [a,b].includes("fc barcelona") && [a,b].includes("rcd espanyol de barcelona") ? "barcelones" : "regional",
     colorLocal:COLORES[a] ?? "#1D4ED8",
     colorVisitante:COLORES[b] ?? "#1D4ED8",
     conBlanco: (

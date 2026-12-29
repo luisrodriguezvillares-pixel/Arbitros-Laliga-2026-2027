@@ -143,7 +143,7 @@ export default function MatchDetailPage() {
 
   return (
     <main
-      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""} ${clasico ? "clasico-detalle" : ""}`}
+      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? `derbi-gran gran-${derby.estilo}` : ""} ${clasico ? "clasico-detalle" : ""}`}
       style={derby ? ({
         "--derbi-local":derby.colorLocal,
         "--derbi-visitante":derby.colorVisitante,
@@ -205,6 +205,11 @@ export default function MatchDetailPage() {
               <span className="derbi-estrella" aria-hidden="true">✦</span>
               <span className="text-xs font-black uppercase tracking-[0.26em] sm:text-base">{derby.granDerbi ? `GRAN DERBI · ${derby.nombre}` : derby.nombre}</span>
               <span className="derbi-estrella" aria-hidden="true">✦</span>
+            </div>
+          )}
+          {derby?.granDerbi && (
+            <div aria-hidden="true" className={`gran-derbi-detalle-adornos gran-derbi-detalle-${derby.estilo} relative mx-auto mt-5 flex max-w-xl items-center gap-4`}>
+              <span className="gran-derbi-linea flex-1" /><span className="gran-derbi-emblema">✦</span><span className="gran-derbi-linea flex-1" />
             </div>
           )}
           {/* EQUIPOS */}

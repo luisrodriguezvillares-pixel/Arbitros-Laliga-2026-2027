@@ -460,3 +460,85 @@ body {
  .clasico-resplandor,.clasico-sello,.clasico-estrella,.clasico-cinematica,.clasico-linea-izquierda,.clasico-linea-derecha,.clasico-rombo,.designacion-carta,.designacion-equipo-revelar,.designacion-presentacion::after,.designacion-rol,.comparador-duelo,.kit-cambio-prenda,.kit-cabecera,.kit-tres-columnas>article {animation:none !important;}
  .kit-variante-boton:hover,.comparador-indicadores>div:hover {transform:none;}
 }
+
+/* Tarjetas 2026/27: jerarquía clara normal < derbi < gran derbi < Clásico. */
+.especial-marco-visual {border-radius:24px;opacity:.5;box-shadow:inset 0 0 60px rgba(0,0,0,.03);}
+.derbi-tarjeta:not(.derbi-gran) {border-width:1px !important;box-shadow:0 10px 24px rgba(15,23,42,.1) !important;}
+.derbi-tarjeta:not(.derbi-gran) .derbi-cinta {padding-top:7px;padding-bottom:7px;font-size:10px;}
+@keyframes especial-luz-pasar {0%,30%{transform:translateX(-140%) skewX(-23deg)}70%,100%{transform:translateX(320%) skewX(-23deg)}}
+@keyframes especial-escudo-latido {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes especial-titulo-entrada {from{opacity:0;transform:scale(.7) translateY(14px);filter:blur(8px)}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes especial-trazo {from{background-position:200% center}to{background-position:-200% center}}
+.derbi-gran.derbi-tarjeta {
+  position:relative;border-width:2px !important;border-color:color-mix(in srgb,var(--derbi-local) 55%,var(--derbi-visitante) 45%) !important;
+  box-shadow:0 14px 40px rgba(15,23,42,.18),0 0 0 1px color-mix(in srgb,var(--derbi-local) 50%,var(--derbi-visitante) 50%) !important;
+  animation:partidos-aparecer .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.derbi-gran .gran-derbi-cabecera {color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);isolation:isolate;}
+.gran-derbi-cabecera::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(112deg,color-mix(in srgb,var(--derbi-local) 78%,#0b1429 22%),color-mix(in srgb,var(--derbi-visitante) 78%,#0b1429 22%));
+}
+.gran-derbi-cabecera::after {
+  content:"";pointer-events:none;position:absolute;inset:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  animation:especial-luz-pasar 5.2s ease-in-out infinite;
+}
+.gran-derbi-cabecera h3 {animation:especial-titulo-entrada .8s cubic-bezier(.2,.8,.2,1) both;}
+.gran-derbi-ornamento {position:absolute;top:50%;font-size:23px;opacity:.7;transform:translateY(-50%);}
+.gran-derbi-ornamento:first-child {left:12px;}
+.gran-derbi-ornamento:last-child {right:12px;}
+.derbi-gran .partidos-escudo {border:1px solid rgba(17,24,39,.1);box-shadow:0 8px 26px rgba(15,23,42,.17);}
+.derbi-gran .partidos-marcador {border-width:2px;}
+.derbi-gran .derbi-hora-tarjeta {border-width:2px !important;}
+/* Gallego: horizontales celestes y azules, sensación de oleaje. */
+.gran-gallego .gran-derbi-cabecera {border-radius:22px 6px 22px 6px;background:linear-gradient(120deg,#7ed0f0,#0e4b98);}
+.gran-gallego .gran-derbi-cabecera::before {background:repeating-linear-gradient(165deg,rgba(255,255,255,.11) 0 5px,transparent 5px 24px),linear-gradient(125deg,#2c9ec9,#1145a4);}
+.gran-gallego .partidos-marcador {background:linear-gradient(180deg,#e1f7ff,#fff 50%,#e7efff)!important;}
+/* Madrileño: duelo diagonal blanco-rojo con acento de medianoche. */
+.gran-madrileno .gran-derbi-cabecera {background:#0b1530;border:1px solid #d5d9e2;border-radius:4px 24px 4px 24px;}
+.gran-madrileno .gran-derbi-cabecera::before {background:linear-gradient(120deg,#f8f8f7 0 8%,#111d36 9% 67%,#d71c31 68% 100%);}
+.gran-madrileno .partidos-marcador {background:linear-gradient(110deg,#fff,#f8f7fa 50%,#fff0f2)!important;}
+/* Sevillano: bandas rojo / blanco / verde bien visibles. */
+.gran-sevillano .gran-derbi-cabecera {border-radius:6px;border:2px solid #fff;}
+.gran-sevillano .gran-derbi-cabecera::before {background:linear-gradient(90deg,#ba202e 0 43%,#fff 48% 52%,#0a854f 57% 100%);}
+.gran-sevillano .gran-derbi-cabecera h3 {background:rgba(4,17,28,.46);border-radius:7px;display:inline-block;padding:3px 12px;}
+.gran-sevillano .partidos-marcador {background:linear-gradient(110deg,#ffedf0,#fff 50%,#e9fff0)!important;}
+/* Vasco: rayas de camiseta y sección azul, blanco central. */
+.gran-vasco .gran-derbi-cabecera {border-radius:20px 20px 4px 4px;border-bottom:5px solid white;}
+.gran-vasco .gran-derbi-cabecera::before {background:linear-gradient(100deg,#d62035 0 16%,#fff 16% 25%,#d62035 25% 35%,#fff 35% 45%,#102b53 45% 60%,#fff 60% 65%,#1255a0 65% 100%);}
+.gran-vasco .gran-derbi-cabecera h3 {display:inline-block;background:rgba(6,23,46,.7);border-radius:7px;padding:3px 8px;}
+.gran-vasco .partidos-marcador {background:linear-gradient(110deg,#fff0f1,#fff 50%,#edf4ff)!important;}
+/* Barcelonés: barras azulgranas vs franja azul/blanca. */
+.gran-barcelones .gran-derbi-cabecera {border-radius:24px 4px 24px 4px;border-bottom:4px solid #eff6ff;}
+.gran-barcelones .gran-derbi-cabecera::before {background:linear-gradient(100deg,#92183f 0 13%,#143d80 13% 27%,#92183f 27% 40%,#143d80 40% 49%,#fff 49% 53%,#1260b5 53% 78%,#fff 78% 84%,#1260b5 84%);}
+.gran-barcelones .gran-derbi-cabecera h3 {display:inline-block;padding:3px 9px;border-radius:7px;background:rgba(6,18,40,.75);}
+.gran-barcelones .partidos-marcador {background:linear-gradient(110deg,#fff1f6,#fff 50%,#edf5ff)!important;}
+.gran-derbi-detalle-adornos {opacity:.85;animation:clasico-sello .7s 1.7s both;}
+.gran-derbi-linea {height:3px;background:linear-gradient(90deg,var(--derbi-local),#fff,var(--derbi-visitante));}
+.gran-derbi-emblema {font-size:30px;color:white;text-shadow:0 0 12px var(--derbi-visitante);}
+.gran-gallego .gran-derbi-emblema {color:#9ee5ff;}
+.gran-madrileno .gran-derbi-emblema {color:#f5f5f4;}
+.gran-sevillano .gran-derbi-emblema {color:#fff;}
+.gran-vasco .gran-derbi-emblema {color:#fff;}
+.gran-barcelones .gran-derbi-emblema {color:#badbff;}
+.gran-gallego.derbi-detalle .partido-detalle-marcador {border-radius:28px 8px 28px 8px;}
+.gran-madrileno.derbi-detalle .partido-detalle-marcador {border-radius:7px 30px 7px 30px;}
+.gran-sevillano.derbi-detalle .partido-detalle-marcador {border-radius:7px;border-width:2px;}
+.gran-vasco.derbi-detalle .partido-detalle-marcador {border-radius:28px 28px 8px 8px;}
+.gran-barcelones.derbi-detalle .partido-detalle-marcador {border-radius:25px 7px 25px 7px;}
+/* El Clásico: una tarjeta diferente a TODAS las demás. */
+.clasico-tarjeta {position:relative;border:2px solid #d6ba7d !important;box-shadow:0 24px 60px rgba(11,19,45,.28),0 0 0 1px rgba(215,186,121,.32)!important;background:linear-gradient(140deg,#f7f7f8,#ffffff 46%,#f2f2f7) !important;}
+.clasico-tarjeta::before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#f7f7f4,#d6ba7d,#a50044,#143e8d,#f7f7f4);background-size:200% 100%;animation:especial-trazo 5s linear infinite;}
+.clasico-tarjeta-cabecera {box-shadow:0 15px 40px rgba(12,21,44,.24);}
+.clasico-tarjeta-luces {background:radial-gradient(circle at 15% 50%,rgba(255,255,255,.28),transparent 38%),radial-gradient(circle at 86% 54%,rgba(165,0,68,.44),transparent 42%);}
+.clasico-tarjeta-cabecera::after {content:"";position:absolute;top:-35%;left:-30%;height:175%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);pointer-events:none;transform:skewX(-20deg);animation:especial-luz-pasar 5s 1s infinite;}
+.clasico-tarjeta-titulo {font-family:Georgia,serif;letter-spacing:.13em;animation:especial-titulo-entrada 1s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 4px 23px rgba(233,194,115,.35);}
+.clasico-tarjeta-division {background:linear-gradient(90deg,#fff,#d7b86d,#a50044,#123d90);}
+.clasico-franja {background:linear-gradient(90deg,#fff,#d7b86d,#a50044,#123d90)!important;}
+.clasico-marcador-tarjeta {background:linear-gradient(110deg,#fff,#f4f4f6 42%,#edf0fb 70%,#fff0f4)!important;border:1px solid #d9c399!important;}
+.clasico-hora-tarjeta {border:1px solid #d6b66e!important;box-shadow:0 7px 25px rgba(177,140,66,.2)!important;}
+.clasico-enlace {background:linear-gradient(95deg,#07152f,#0e2c62,#5c163a)!important;border:1px solid #d0ad71;}
+.clasico-enlace:hover {filter:brightness(1.15);}
+@media (prefers-reduced-motion: reduce){
+ .gran-derbi-cabecera h3,.gran-derbi-cabecera::after,.clasico-tarjeta::before,.clasico-tarjeta-cabecera::after,.clasico-tarjeta-titulo,.gran-derbi-detalle-adornos {animation:none!important;}
+}

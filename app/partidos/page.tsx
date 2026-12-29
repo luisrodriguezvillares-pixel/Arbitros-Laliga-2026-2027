@@ -185,7 +185,7 @@ export default function PartidosPage() {
                   if(!derby) return null;
                   return (
                     <Link key={partido.id} href={`/partidos/${partido.id}`}
-                      className={`derbi-catalogo group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg ${derby.conBlanco ? "derbi-con-blanco" : ""} ${derby.granDerbi ? "derbi-gran" : ""}`}
+                      className={`derbi-catalogo group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg ${derby.conBlanco ? "derbi-con-blanco" : ""} ${derby.granDerbi ? `derbi-gran gran-${derby.estilo}` : ""}`}
                       style={{"--derbi-local":derby.colorLocal,"--derbi-visitante":derby.colorVisitante} as React.CSSProperties}>
                       <div className="derbi-catalogo-franja h-1 w-full" />
                       <div className="flex min-w-0 items-center gap-3 px-3 py-3 sm:px-4">
@@ -234,11 +234,13 @@ export default function PartidosPage() {
             const homeTeam = getTeamData(match.homeTeam);
             const awayTeam = getTeamData(match.awayTeam);
             const derby = getDerby(match.homeTeam, match.awayTeam);
+            const clasico = (match.homeTeam === "Real Madrid" && match.awayTeam === "FC Barcelona") ||
+              (match.homeTeam === "FC Barcelona" && match.awayTeam === "Real Madrid");
 
             return (
               <article
                 key={match.id}
-                className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""}`}
+                className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? `derbi-gran gran-${derby.estilo}` : ""} ${clasico ? "clasico-tarjeta" : ""}`}
                 style={derby ? ({
                   animationDelay:`${Math.min(indice,12)*65}ms`,
                   "--derbi-local":derby.colorLocal,
@@ -247,9 +249,26 @@ export default function PartidosPage() {
               >
 
                 <div className="relative flex-1 p-4 sm:p-6">
-                  <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${derby ? "derbi-franja" : "bg-gradient-to-r from-blue-900 via-blue-500 to-blue-900"}`} />
+                  {(clasico || derby?.granDerbi) && <div aria-hidden="true" className="especial-marco-visual pointer-events-none absolute inset-0" />}
+                  {clasico && (
+                    <div className="clasico-tarjeta-cabecera relative z-10 mb-5 overflow-hidden rounded-2xl border border-[#d6bb82]/55 bg-[#071226] px-4 py-4 text-center text-white">
+                      <span className="clasico-tarjeta-luces pointer-events-none absolute inset-0" aria-hidden="true" />
+                      <p className="relative text-[10px] font-black uppercase tracking-[0.3em] text-[#edcf91]">LaLiga · Partido de máxima rivalidad</p>
+                      <h3 className="clasico-tarjeta-titulo relative mt-2 text-3xl font-black uppercase tracking-[0.14em] sm:text-4xl">EL CLÁSICO</h3>
+                      <div className="clasico-tarjeta-division relative mx-auto mt-3 h-1 max-w-[220px] rounded-full" />
+                    </div>
+                  )}
+                  {derby?.granDerbi && (
+                    <div className={`gran-derbi-cabecera gran-derbi-cabecera-${derby.estilo} relative z-10 mb-5 overflow-hidden rounded-2xl px-3 py-4 text-center`}>
+                      <span aria-hidden="true" className="gran-derbi-ornamento">✦</span>
+                      <p className="relative text-[10px] font-black uppercase tracking-[0.22em]">Gran acontecimiento</p>
+                      <h3 className="relative mt-1 text-xl font-black uppercase tracking-[0.12em] sm:text-2xl">{derby.nombre}</h3>
+                      <span aria-hidden="true" className="gran-derbi-ornamento">✦</span>
+                    </div>
+                  )}
+                  <div className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${clasico ? "clasico-franja" : derby ? "derbi-franja" : "bg-gradient-to-r from-blue-900 via-blue-500 to-blue-900"}`} />
 
-                  {derby && (
+                  {derby && !derby.granDerbi && (
                     <div className="derbi-cinta relative z-10 mb-4 flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 text-xs font-black uppercase tracking-[0.12em]">
                       <span aria-hidden="true">✦</span>
                       <span>{derby.granDerbi ? `GRAN DERBI · ${derby.nombre}` : derby.nombre}</span>
@@ -273,7 +292,7 @@ export default function PartidosPage() {
                   </div>
 
                   {/* EQUIPOS */}
-                  <div className={`partidos-marcador mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[20px] border border-slate-100 bg-gradient-to-b from-white to-blue-50/50 p-2.5 sm:gap-4 sm:p-4 ${derby ? "derbi-marcador-tarjeta" : ""}`}>
+                  <div className={`partidos-marcador mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[20px] border border-slate-100 bg-gradient-to-b from-white to-blue-50/50 p-2.5 sm:gap-4 sm:p-4 ${derby ? "derbi-marcador-tarjeta" : ""} ${clasico ? "clasico-marcador-tarjeta" : ""}`}>
 
                     {/* LOCAL */}
                     <div className="flex min-w-0 flex-col items-center text-center">
@@ -305,7 +324,7 @@ export default function PartidosPage() {
                     </div>
 
                     {/* HORA */}
-                    <div className={`partidos-hora min-w-[66px] self-center rounded-xl border border-blue-100 bg-white px-2 py-3 text-center shadow-sm sm:min-w-[100px] sm:px-3 ${derby ? "derbi-hora-tarjeta" : ""}`}>
+                    <div className={`partidos-hora min-w-[66px] self-center rounded-xl border border-blue-100 bg-white px-2 py-3 text-center shadow-sm sm:min-w-[100px] sm:px-3 ${derby ? "derbi-hora-tarjeta" : ""} ${clasico ? "clasico-hora-tarjeta" : ""}`}>
                       <p className="text-xl font-black tabular-nums tracking-tight text-blue-950 sm:text-3xl">
                         {match.kickoffTime ?? "—"}
                       </p>
@@ -374,7 +393,7 @@ export default function PartidosPage() {
 
                   <Link
   href={`/partidos/${match.id}`}
-  className={`partidos-enlace block w-full rounded-xl bg-blue-950 px-5 py-3 text-center text-sm font-black tracking-wide text-white transition group-hover:bg-blue-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400 ${derby ? "derbi-enlace" : ""}`}
+  className={`partidos-enlace block w-full rounded-xl bg-blue-950 px-5 py-3 text-center text-sm font-black tracking-wide text-white transition group-hover:bg-blue-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400 ${derby ? "derbi-enlace" : ""} ${clasico ? "clasico-enlace" : ""}`}
 >
   Ver partido
 </Link> 
