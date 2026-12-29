@@ -34,9 +34,9 @@ function calcularEstado(partido: Pick<Match,"scheduledDate"|"kickoffTime"|"statu
 }
 
 const estilo: Record<Estado,string> = {
-  scheduled:"border-blue-600 bg-blue-600 text-white shadow-[0_3px_15px_rgba(37,99,235,0.3)]",
-  live:"border-green-500 bg-green-500 text-white shadow-[0_3px_15px_rgba(34,197,94,0.35)]",
-  finished:"border-red-600 bg-red-600 text-white shadow-[0_3px_15px_rgba(220,38,38,0.3)]",
+  scheduled:"border-blue-700 bg-blue-700 text-white shadow-[0_3px_15px_rgba(37,99,235,0.3)]",
+  live:"border-green-700 bg-green-700 text-white shadow-[0_3px_15px_rgba(34,197,94,0.35)]",
+  finished:"border-red-700 bg-red-700 text-white shadow-[0_3px_15px_rgba(220,38,38,0.3)]",
   postponed:"border-amber-300 bg-amber-100 text-amber-900",
 };
 const etiqueta: Record<Estado,string> = {
