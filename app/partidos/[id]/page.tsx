@@ -141,7 +141,7 @@ export default function MatchDetailPage() {
 
   return (
     <main
-      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""}`}
+      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""}`}
       style={derby ? ({
         "--derbi-local":derby.colorLocal,
         "--derbi-visitante":derby.colorVisitante,

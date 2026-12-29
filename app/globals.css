@@ -330,3 +330,53 @@ body {
 @media (prefers-reduced-motion: reduce) {
  .derbi-franja,.derbi-cinta,.derbi-identidad,.derbi-estrella,.derbi-detalle .partido-detalle-vs {animation:none !important;}
 }
+
+/* Sevilla–Betis y Athletic–Real Sociedad: el blanco forma parte del diseño
+   de ambos equipos; se intercala sin sustituir sus colores propios. */
+.derbi-con-blanco .derbi-franja {
+  background:linear-gradient(90deg,
+    var(--derbi-local) 0%, var(--derbi-local) 22%,
+    #ffffff 35%, #ffffff 43%,
+    var(--derbi-visitante) 58%, var(--derbi-visitante) 75%,
+    #ffffff 86%,var(--derbi-local) 100%);
+  background-size:200% 100%;
+}
+.derbi-con-blanco .derbi-cinta {
+  background:linear-gradient(110deg,
+    color-mix(in srgb,var(--derbi-local) 80%,#091424 20%) 0%,
+    color-mix(in srgb,var(--derbi-local) 75%,#091424 25%) 37%,
+    #ffffff 49%, #ffffff 51%,
+    color-mix(in srgb,var(--derbi-visitante) 80%,#091424 20%) 63%,
+    color-mix(in srgb,var(--derbi-visitante) 80%,#091424 20%) 100%);
+}
+.derbi-con-blanco .derbi-enlace {
+  background:linear-gradient(105deg,
+    color-mix(in srgb,var(--derbi-local) 75%,#091424 25%) 0%,
+    color-mix(in srgb,var(--derbi-local) 75%,#091424 25%) 46%,
+    #ffffff 49%,#ffffff 51%,
+    color-mix(in srgb,var(--derbi-visitante) 75%,#091424 25%) 54%);
+}
+.derbi-con-blanco .derbi-marcador-tarjeta {
+  background:linear-gradient(110deg,
+    color-mix(in srgb,var(--derbi-local) 15%,#ffffff 85%),
+    #ffffff 45%,#ffffff 55%,
+    color-mix(in srgb,var(--derbi-visitante) 15%,#ffffff 85%)) !important;
+}
+.derbi-con-blanco .derbi-intro {
+  background:linear-gradient(115deg,
+    color-mix(in srgb,var(--derbi-local) 58%,#061329 42%) 0%,
+    color-mix(in srgb,var(--derbi-local) 44%,#061329 56%) 42%,
+    #ffffff 50%,
+    color-mix(in srgb,var(--derbi-visitante) 44%,#061329 56%) 58%,
+    color-mix(in srgb,var(--derbi-visitante) 58%,#061329 42%) 100%) !important;
+}
+.derbi-con-blanco .derbi-barra-intro,
+.derbi-con-blanco .partido-detalle-marcador::after {
+  background:linear-gradient(90deg,var(--derbi-local),#ffffff,var(--derbi-visitante)) !important;
+}
+.derbi-con-blanco .partido-detalle-marcador {
+  background:linear-gradient(120deg,
+    color-mix(in srgb,var(--derbi-local) 25%,#071426 75%),
+    color-mix(in srgb,#ffffff 9%,#071426 91%) 50%,
+    color-mix(in srgb,var(--derbi-visitante) 25%,#071426 75%)) !important;
+}

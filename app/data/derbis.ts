@@ -74,7 +74,7 @@ const COLORES: Record<string,string> = {
   "villarreal cf":"#F3D416",
   "elche cf":"#168953",
 };
-export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string};
+export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string;conBlanco:boolean};
 export function getDerby(local: string, visitante: string): DerbyConfig | null {
   const a=normalizar(local), b=normalizar(visitante);
   if(a===b) return null;
@@ -86,5 +86,9 @@ export function getDerby(local: string, visitante: string): DerbyConfig | null {
     nombre:hallado.nombre,
     colorLocal:COLORES[a] ?? "#1D4ED8",
     colorVisitante:COLORES[b] ?? "#1D4ED8",
+    conBlanco: (
+      (a==="sevilla fc" && b==="real betis") || (a==="real betis" && b==="sevilla fc") ||
+      (a==="athletic club" && b==="real sociedad") || (a==="real sociedad" && b==="athletic club")
+    ),
   } : null;
 }
