@@ -74,7 +74,15 @@ const COLORES: Record<string,string> = {
   "villarreal cf":"#F3D416",
   "elche cf":"#168953",
 };
-export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string;conBlanco:boolean};
+// Solo estos cinco enfrentamientos tienen categoría de GRAN DERBI.
+const GRANDES_DERBIS: ReadonlyArray<readonly [string,string]> = [
+  ["rc celta","rc deportivo"],
+  ["real madrid","atletico de madrid"],
+  ["sevilla fc","real betis"],
+  ["athletic club","real sociedad"],
+  ["fc barcelona","rcd espanyol de barcelona"],
+];
+export type DerbyConfig = {nombre:string;colorLocal:string;colorVisitante:string;conBlanco:boolean;granDerbi:boolean};
 export function getDerby(local: string, visitante: string): DerbyConfig | null {
   const a=normalizar(local), b=normalizar(visitante);
   if(a===b) return null;
@@ -84,6 +92,7 @@ export function getDerby(local: string, visitante: string): DerbyConfig | null {
   });
   return hallado ? {
     nombre:hallado.nombre,
+    granDerbi: GRANDES_DERBIS.some(([x,y]) => (a===x && b===y) || (a===y && b===x)),
     colorLocal:COLORES[a] ?? "#1D4ED8",
     colorVisitante:COLORES[b] ?? "#1D4ED8",
     conBlanco: (

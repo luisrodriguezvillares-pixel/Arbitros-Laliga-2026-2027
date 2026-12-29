@@ -141,7 +141,7 @@ export default function MatchDetailPage() {
 
   return (
     <main
-      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""}`}
+      className={`min-h-screen min-w-0 overflow-x-hidden bg-slate-950 text-white ${derby ? "derbi-detalle" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""}`}
       style={derby ? ({
         "--derbi-local":derby.colorLocal,
         "--derbi-visitante":derby.colorVisitante,
@@ -154,7 +154,7 @@ export default function MatchDetailPage() {
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
             <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{derby ? derby.nombre : "LaLiga EA Sports"}</span>
-            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? derby.nombre.toUpperCase() : "EL PARTIDO"}</span>
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? (derby.granDerbi ? "GRAN DERBI" : "DERBI") : "EL PARTIDO"}</span>
             <span className={`h-[3px] w-32 rounded-full ${derby ? "derbi-barra-intro" : "bg-blue-400"}`} />
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function MatchDetailPage() {
           {derby && (
             <div className="derbi-identidad relative mt-7 flex flex-wrap items-center justify-center gap-3 text-center">
               <span className="derbi-estrella" aria-hidden="true">✦</span>
-              <span className="text-xs font-black uppercase tracking-[0.26em] sm:text-base">{derby.nombre}</span>
+              <span className="text-xs font-black uppercase tracking-[0.26em] sm:text-base">{derby.granDerbi ? `GRAN DERBI · ${derby.nombre}` : derby.nombre}</span>
               <span className="derbi-estrella" aria-hidden="true">✦</span>
             </div>
           )}

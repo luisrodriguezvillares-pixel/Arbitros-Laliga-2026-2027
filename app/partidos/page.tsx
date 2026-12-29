@@ -185,7 +185,7 @@ export default function PartidosPage() {
                   if(!derby) return null;
                   return (
                     <Link key={partido.id} href={`/partidos/${partido.id}`}
-                      className={`derbi-catalogo group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg ${derby.conBlanco ? "derbi-con-blanco" : ""}`}
+                      className={`derbi-catalogo group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg ${derby.conBlanco ? "derbi-con-blanco" : ""} ${derby.granDerbi ? "derbi-gran" : ""}`}
                       style={{"--derbi-local":derby.colorLocal,"--derbi-visitante":derby.colorVisitante} as React.CSSProperties}>
                       <div className="derbi-catalogo-franja h-1 w-full" />
                       <div className="flex min-w-0 items-center gap-3 px-3 py-3 sm:px-4">
@@ -194,7 +194,7 @@ export default function PartidosPage() {
                           <span className="mt-1 text-[10px] font-medium text-slate-500">{partido.kickoffTime ?? "—"}</span>
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-700">{derby.nombre}</span>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-700">{derby.granDerbi ? "GRAN DERBI · " : ""}{derby.nombre}</span>
                           <span className="mt-1 block text-sm font-black leading-snug text-slate-900">{partido.homeTeam} – {partido.awayTeam}</span>
                           <span className="mt-1 block text-xs font-semibold capitalize text-slate-500">{formatMatchDate(partido.scheduledDate)}</span>
                         </span>
@@ -238,7 +238,7 @@ export default function PartidosPage() {
             return (
               <article
                 key={match.id}
-                className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""}`}
+                className={`partidos-card-entrada group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)] ${derby ? "derbi-tarjeta" : ""} ${derby?.conBlanco ? "derbi-con-blanco" : ""} ${derby?.granDerbi ? "derbi-gran" : ""}`}
                 style={derby ? ({
                   animationDelay:`${Math.min(indice,12)*65}ms`,
                   "--derbi-local":derby.colorLocal,
@@ -252,8 +252,8 @@ export default function PartidosPage() {
                   {derby && (
                     <div className="derbi-cinta relative z-10 mb-4 flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 text-xs font-black uppercase tracking-[0.12em]">
                       <span aria-hidden="true">✦</span>
-                      <span>{derby.nombre}</span>
-                      <span className="ml-auto text-[10px] tracking-[0.2em]">DERBI</span>
+                      <span>{derby.granDerbi ? `GRAN DERBI · ${derby.nombre}` : derby.nombre}</span>
+                      <span className="ml-auto text-[10px] tracking-[0.2em]">{derby.granDerbi ? "★" : "DERBI"}</span>
                     </div>
                   )}
                   {/* JORNADA + ESTADO */}

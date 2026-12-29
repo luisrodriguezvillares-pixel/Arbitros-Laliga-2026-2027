@@ -388,3 +388,18 @@ body {
 .derbi-catalogo.derbi-con-blanco .derbi-catalogo-franja {
  background:linear-gradient(90deg,var(--derbi-local) 0%,var(--derbi-local) 32%,white 43%,white 57%,var(--derbi-visitante) 68%);
 }
+
+/* Categoría Gran Derbi: solo cinco enfrentamientos históricos seleccionados. */
+@keyframes gran-derbi-resplandor {
+  0%,100% {box-shadow:0 12px 40px rgba(15,23,42,.14),0 0 0 1px color-mix(in srgb,var(--derbi-local) 45%,var(--derbi-visitante) 55%);}
+  50% {box-shadow:0 15px 48px rgba(15,23,42,.22),0 0 0 3px color-mix(in srgb,var(--derbi-local) 35%,var(--derbi-visitante) 65%);}
+}
+.derbi-gran.derbi-tarjeta {animation:partidos-aparecer .58s cubic-bezier(.2,.8,.2,1) both, gran-derbi-resplandor 4.5s ease-in-out 1s infinite;}
+.derbi-gran.derbi-detalle .derbi-intro {background-size:140% 140% !important;}
+.derbi-gran.derbi-detalle .derbi-barra-intro {height:4px;}
+.derbi-gran .derbi-cinta {font-size:.77rem;letter-spacing:.13em;}
+.derbi-gran .derbi-identidad {font-size:1.04rem;letter-spacing:.22em;}
+.derbi-gran .derbi-catalogo-franja {height:6px;}
+@media (prefers-reduced-motion: reduce) {
+  .derbi-gran.derbi-tarjeta {animation:none !important;}
+}
