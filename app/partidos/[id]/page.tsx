@@ -282,7 +282,16 @@ export default function MatchDetailPage() {
           </div>
 
           {/* ÁRBITRO Y VAR */}
-          <div className="mx-auto mt-10 grid max-w-3xl min-w-0 grid-cols-2 gap-3 sm:mt-12 sm:gap-10">
+          <div className="partido-arbitraje-seccion mx-auto mt-10 max-w-5xl min-w-0 sm:mt-12">
+            <div className="partido-arbitraje-titulo mb-5 flex items-center justify-center gap-3 sm:mb-8">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/30" />
+              <div className="text-center">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-200 sm:text-xs">Designación oficial registrada</p>
+                <h2 className="mt-1 text-lg font-black uppercase tracking-[0.15em] text-white sm:text-2xl">Equipo arbitral</h2>
+              </div>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/30" />
+            </div>
+            <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-7">
             {/* ÁRBITRO PRINCIPAL */}
             <button
               type="button"
@@ -319,25 +328,27 @@ export default function MatchDetailPage() {
     setArbitroSeleccionado(data);
   }
 }}
-              className="partido-detalle-arbitro partido-detalle-foto group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-arbitro partido-detalle-foto arbitro-card arbitro-card-principal group relative flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border border-blue-400/40 bg-gradient-to-b from-blue-950/85 via-slate-950/95 to-slate-950 px-2 py-5 text-center shadow-[0_24px_70px_rgba(0,0,0,.4)] transition sm:rounded-[30px] sm:px-6 sm:py-7 disabled:cursor-default"
             >
-              <p className="rounded-lg bg-blue-700 px-2.5 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
+              <span aria-hidden="true" className="arbitro-card-numero pointer-events-none absolute right-3 top-2 text-5xl font-black text-white/[0.065] sm:text-8xl">01</span>
+              <div className="arbitro-card-rol relative z-10 rounded-xl border border-blue-300/40 bg-blue-700 px-3 py-2 text-[10px] font-black uppercase tracking-[0.09em] text-white sm:px-6 sm:py-3 sm:text-sm">
                 Árbitro principal
-              </p>
+              </div>
 
               {referee ? (
                 <>
-                  <div className="partido-detalle-retrato mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-blue-400 bg-blue-950/50 shadow-2xl transition group-hover:-translate-y-1">
+                  <div className="partido-detalle-retrato arbitro-card-imagen relative z-10 mt-5 w-full max-w-[290px] overflow-hidden rounded-[20px] border-2 border-blue-400/70 bg-white shadow-2xl sm:mt-7 sm:rounded-[24px]">
                     <img
                       src={`/referees/principales/${referee.id}.png`}
                       alt={referee.name}
-                      className="h-28 w-auto max-w-full object-contain sm:h-52 sm:max-w-[240px]"
+                      className="mx-auto h-36 w-full object-contain sm:h-64"
                     />
                   </div>
 
-                  <p className="mt-4 max-w-[260px] break-words text-sm font-black leading-tight sm:text-xl">
+                  <p className="arbitro-card-nombre relative z-10 mt-5 max-w-full break-words text-sm font-black leading-tight text-white sm:mt-6 sm:text-2xl">
                     {referee.name}
                   </p>
+                  <span className="arbitro-card-ver relative z-10 mt-auto pt-5 text-[10px] font-black uppercase tracking-[0.17em] text-blue-200 sm:text-xs">Ver ficha arbitral <span aria-hidden="true">↗</span></span>
                 </>
               ) : (
                 <p className="mt-6 text-sm font-bold text-slate-400">
@@ -378,25 +389,27 @@ export default function MatchDetailPage() {
     setVarSeleccionado(data);
   }
 }}
-              className="partido-detalle-var partido-detalle-foto group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-var partido-detalle-foto arbitro-card arbitro-card-var group relative flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border border-emerald-400/40 bg-gradient-to-b from-emerald-950/85 via-slate-950/95 to-slate-950 px-2 py-5 text-center shadow-[0_24px_70px_rgba(0,0,0,.4)] transition sm:rounded-[30px] sm:px-6 sm:py-7 disabled:cursor-default"
             >
-              <p className="rounded-lg bg-emerald-600 px-3 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
+              <span aria-hidden="true" className="arbitro-card-numero pointer-events-none absolute right-3 top-2 text-5xl font-black text-white/[0.065] sm:text-8xl">02</span>
+              <div className="arbitro-card-rol relative z-10 rounded-xl border border-emerald-300/40 bg-emerald-600 px-3 py-2 text-[10px] font-black uppercase tracking-[0.09em] text-white sm:px-6 sm:py-3 sm:text-sm">
                 VAR
-              </p>
+              </div>
 
               {varReferee ? (
                 <>
-                  <div className="partido-detalle-retrato mt-4 w-fit overflow-hidden rounded-[28px] border-2 border-emerald-400 bg-emerald-950/50 shadow-2xl transition group-hover:-translate-y-1">
+                  <div className="partido-detalle-retrato arbitro-card-imagen relative z-10 mt-5 w-full max-w-[290px] overflow-hidden rounded-[20px] border-2 border-emerald-400/70 bg-white shadow-2xl sm:mt-7 sm:rounded-[24px]">
                     <img
                       src={`/referees/var/${varReferee.id}.png`}
                       alt={varReferee.name}
-                      className="h-28 w-auto max-w-full object-contain sm:h-52 sm:max-w-[240px]"
+                      className="mx-auto h-36 w-full object-contain sm:h-64"
                     />
                   </div>
 
-                  <p className="mt-4 max-w-[260px] break-words text-sm font-black leading-tight sm:text-xl">
+                  <p className="arbitro-card-nombre relative z-10 mt-5 max-w-full break-words text-sm font-black leading-tight text-white sm:mt-6 sm:text-2xl">
                     {varReferee.name}
                   </p>
+                  <span className="arbitro-card-ver relative z-10 mt-auto pt-5 text-[10px] font-black uppercase tracking-[0.17em] text-emerald-200 sm:text-xs">Ver ficha VAR <span aria-hidden="true">↗</span></span>
                 </>
               ) : (
                 <p className="mt-6 text-sm font-bold text-slate-400">
@@ -404,6 +417,7 @@ export default function MatchDetailPage() {
                 </p>
               )}
             </button>
+            </div>
           </div>
         </div>
       </section>
