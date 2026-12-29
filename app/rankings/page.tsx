@@ -898,7 +898,7 @@ async function eliminarValoracion(
               </div>
               <p className="text-sm font-bold text-slate-300">{orden === "media" ? "Clasificación por nota media" : "Clasificación por puntos acumulados"}</p>
             </div>
-            <div className="relative z-10 mt-8 grid items-end gap-4 sm:grid-cols-3">
+            <div className="relative z-10 mx-auto mt-8 grid max-w-[980px] items-end gap-4 sm:grid-cols-3">
               {([1,0,2] as const).map(pos => {
                 const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
                 if (!f) return <div key={pos} className="hidden sm:block" />;
