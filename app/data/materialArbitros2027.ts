@@ -16,7 +16,7 @@ export const datosSilbatos2027: Record<string, string> = {
   "jose-maria-sanchez-martinez": "Silbato FOX-40 Classic negro unido por su arandela a una cuerda negra con bola de metal ajustable",
   "juan-martinez-munuera": "Silbato FOX-40 Classic negro unido por su arandela a una cuerda negra",
   "luis-bestard-servera": "Silbato Molten Valkeen con una arandela grande",
-  "manuel-jesus-orellana-cid": "Silbato FOX-40 Classic amarillo, negro o neón",
+  "manuel-jesus-orellana-cid": "Silbato FOX-40 Classic negro o neón",
   "mateo-busquets-ferrer": "Silbato Molten Valkeen unido por sus arandelas a un agarre para los dedos negro",
   "miguel-angel-ortiz-arias": "Silbato Molten Valkeen",
   "miguel-sesma-espinosa": "Silbato Molten Valkeen unido por sus arandelas a un agarre para los dedos negro",

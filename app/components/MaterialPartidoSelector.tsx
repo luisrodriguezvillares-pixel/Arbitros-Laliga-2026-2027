@@ -121,7 +121,7 @@ export default function MaterialPartidoSelector({
           />
         </div>
         <p className="mt-3 block w-full min-w-0 text-center text-sm font-normal leading-relaxed whitespace-normal break-words text-white sm:text-base">
-          {cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
+          {idArbitro === "manuel-jesus-orellana-cid" ? datosSilbatos2027[idArbitro] : cargando ? "Consultando ficha…" : silbatoFicha || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {([

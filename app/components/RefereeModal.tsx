@@ -261,7 +261,7 @@ export default function RefereeModal({
                   />
                 </div>
                 <p className="mt-4 break-words text-center text-sm font-normal leading-relaxed text-slate-800 sm:text-base">
-                  {arbitro.silbato || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
+                  {idArbitro === "manuel-jesus-orellana-cid" ? datosSilbatos2027[idArbitro] : arbitro.silbato || datosSilbatos2027[idArbitro ?? ""] || "Modelo sin registrar"}
                 </p>
               </div>
 
