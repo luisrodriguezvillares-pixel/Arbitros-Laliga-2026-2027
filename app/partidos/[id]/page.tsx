@@ -148,8 +148,8 @@ export default function MatchDetailPage() {
           <div className="partido-intro-luz absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-blue-300/15 to-transparent" />
           <div className="partido-intro-contenido relative flex flex-col items-center gap-3 text-center">
             <span className="text-[11px] font-black uppercase tracking-[0.42em] text-blue-300">{derby ? derby.nombre : "LaLiga EA Sports"}</span>
-            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? "NOCHE DE DERBI" : "EL PARTIDO"}</span>
-            <span className={`h-[3px] w-32 rounded-full ${derby ? "bg-amber-400" : "bg-blue-400"}`} />
+            <span className="text-4xl font-black uppercase tracking-[0.16em] text-white sm:text-6xl">{derby ? "GRAN DERBI" : "EL PARTIDO"}</span>
+            <span className={`h-[3px] w-32 rounded-full ${derby ? "bg-cyan-300" : "bg-blue-400"}`} />
           </div>
         </div>
         {homeTeam?.stadiumImage && (
@@ -160,8 +160,8 @@ export default function MatchDetailPage() {
           />
         )}
 
-        <div className={`absolute inset-0 ${derby ? "bg-[#160b19]/75" : "bg-slate-950/70"}`} />
-        <div className={`absolute inset-0 bg-gradient-to-t ${derby ? "from-[#1b0b1c] via-[#381623]/45 to-[#4a1f16]/25" : "from-slate-950 via-slate-950/40 to-slate-950/20"}`} />
+        <div className={`absolute inset-0 ${derby ? "bg-[#061931]/75" : "bg-slate-950/70"}`} />
+        <div className={`absolute inset-0 bg-gradient-to-t ${derby ? "from-[#04162d] via-[#0b3e6e]/45 to-[#164d83]/25" : "from-slate-950 via-slate-950/40 to-slate-950/20"}`} />
 
         <div className="relative z-10 mx-auto max-w-6xl px-3 py-7 sm:px-6 sm:py-10">
           <Link
