@@ -786,3 +786,97 @@ body {
   height:100dvh;
   width:100vw;
 }
+
+/* Ranking: escenario de premiación con iluminación realzada y entradas escalonadas.
+   Sólo decoración: jamás se alteran puestos ni valores. */
+@keyframes ranking-entrega {
+  0% { opacity:0; transform:translateY(100px) scale(.85); filter:blur(9px); }
+  62% { opacity:1; transform:translateY(-8px) scale(1.015); filter:blur(0); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes ranking-foco-barrido {
+  0%,100% {transform:rotate(-17deg);opacity:.34;}
+  50% {transform:rotate(15deg);opacity:.64;}
+}
+@keyframes ranking-foco-central-pulso {
+  0%,100% {opacity:.55;transform:scaleX(.88);}
+  50% {opacity:.92;transform:scaleX(1.14);}
+}
+@keyframes ranking-brillo-metal {
+  0%,48% {transform:translateX(-150%) skewX(-20deg);}
+  80%,100% {transform:translateX(300%) skewX(-20deg);}
+}
+@keyframes ranking-medalla-pulso {
+  0%,100% {box-shadow:0 0 0 3px rgba(251,191,36,.12),0 0 16px rgba(245,158,11,.3);}
+  50% {box-shadow:0 0 0 7px rgba(251,191,36,.06),0 0 38px rgba(251,191,36,.55);}
+}
+@keyframes ranking-corona-descender {
+  from {opacity:0;transform:translateY(-35px) rotate(-12deg);}
+  to {opacity:1;transform:translateY(0) rotate(0);}
+}
+.ranking-ceremonia {isolation:isolate;}
+.ranking-escenario-luces {z-index:0;}
+.ranking-foco {
+  position:absolute;top:-85px;height:480px;width:40%;pointer-events:none;
+  clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+  transform-origin:50% 0;
+  filter:blur(17px);
+  opacity:.45;
+}
+.ranking-foco-izquierdo {
+  left:-5%;background:linear-gradient(to bottom,rgba(217,232,255,.26),rgba(176,197,225,.10),transparent);
+  animation:ranking-foco-barrido 9s ease-in-out infinite alternate;
+}
+.ranking-foco-central {
+  left:30%;top:-90px;width:40%;height:520px;
+  background:linear-gradient(to bottom,rgba(255,215,119,.4),rgba(255,196,64,.1),transparent);
+  animation:ranking-foco-central-pulso 6.5s ease-in-out infinite;
+}
+.ranking-foco-derecho {
+  right:-5%;background:linear-gradient(to bottom,rgba(255,187,129,.28),rgba(198,107,48,.09),transparent);
+  animation:ranking-foco-barrido 10s 1.4s ease-in-out infinite alternate-reverse;
+}
+.ranking-luz-suelo {
+  position:absolute;bottom:2rem;left:8%;width:84%;height:90px;
+  border-radius:50%;filter:blur(45px);
+  background:radial-gradient(ellipse,rgba(96,165,250,.27),rgba(251,191,36,.11) 38%,transparent 75%);
+}
+.ranking-particulas {
+  position:absolute;inset:0;opacity:.38;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#fcd67d 1px,transparent 1.6px);
+  background-size:103px 91px,157px 123px;background-position:22px 19px,75px 36px;
+  mask-image:linear-gradient(to bottom,white,transparent 92%);
+}
+.ranking-podio-puesto {
+  isolation:isolate;
+  animation:ranking-entrega .9s cubic-bezier(.16,.88,.25,1) both;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.ranking-podio-bronce {animation-delay:.06s;box-shadow:0 12px 35px rgba(187,103,54,.12);}
+.ranking-podio-plata {animation-delay:.31s;box-shadow:0 14px 40px rgba(202,221,245,.14);}
+.ranking-podio-oro {animation-delay:.65s;box-shadow:0 0 55px rgba(250,193,65,.2),0 22px 55px rgba(0,0,0,.32);border-width:2px;}
+.ranking-podio-puesto:hover {transform:translateY(-9px) !important;}
+.ranking-podio-oro:hover {box-shadow:0 0 85px rgba(251,191,36,.32),0 30px 60px rgba(0,0,0,.4);}
+.ranking-puesto-reflejo {z-index:-1;background:radial-gradient(circle at 50% -14%,rgba(255,255,255,.13),transparent 52%);}
+.ranking-podio-oro .ranking-puesto-reflejo {background:radial-gradient(circle at 50% -10%,rgba(255,229,150,.27),transparent 58%);}
+.ranking-retrato-podio {transition:transform .45s ease,box-shadow .45s ease;}
+.ranking-podio-puesto:hover .ranking-retrato-podio {transform:translateY(-5px) scale(1.035);box-shadow:0 22px 48px rgba(0,0,0,.35);}
+.ranking-retrato-podio::after {
+  content:"";position:absolute;inset:0 auto 0 -45%;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  pointer-events:none;animation:ranking-brillo-metal 7s ease-in-out infinite;
+}
+.ranking-podio-oro .ranking-retrato-podio {border:2px solid rgba(255,227,153,.82);box-shadow:0 0 30px rgba(251,191,36,.2);}
+.ranking-medalla-podio {box-shadow:0 0 20px rgba(255,255,255,.13);}
+.ranking-podio-oro .ranking-medalla-podio {animation:ranking-medalla-pulso 3s ease-in-out infinite;}
+.ranking-corona {animation:ranking-corona-descender .8s 1.25s both;text-shadow:0 0 30px rgba(253,217,129,.65);}
+.ranking-base-podio {background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);}
+.ranking-podio-oro .ranking-base-podio {background:linear-gradient(90deg,transparent,#f4c761,transparent);box-shadow:0 0 19px rgba(251,191,36,.5);}
+.ranking-podio-plata .ranking-base-podio {background:linear-gradient(90deg,transparent,#cbd5e1,transparent);}
+.ranking-podio-bronce .ranking-base-podio {background:linear-gradient(90deg,transparent,#e6a16c,transparent);}
+.ranking-estrella-titulo {display:inline-block;color:#facc15;text-shadow:0 0 18px rgba(250,204,21,.55);}
+@media (prefers-reduced-motion:reduce) {
+  .ranking-foco,.ranking-podio-puesto,.ranking-retrato-podio::after,.ranking-medalla-podio,.ranking-corona {animation:none!important;}
+  .ranking-podio-puesto:hover,.ranking-podio-puesto:hover .ranking-retrato-podio {transform:none!important;}
+  .ranking-retrato-podio {transition:none!important;}
+}

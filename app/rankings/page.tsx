@@ -883,23 +883,32 @@ async function eliminarValoracion(
 
         {/* PODIO DE LA CLASIFICACIÓN: solo árbitros con partidos valorados */}
         {!cargando && !errorCarga && filas.some(f => f.partidosArbitrados > 0) && (
-          <section aria-label="Podio de los tres primeros clasificados" className="mt-8 rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950/85 via-slate-950 to-slate-900 p-5 shadow-[0_25px_70px_rgba(2,6,23,0.28)] sm:p-8">
-            <div className="flex flex-wrap items-end justify-between gap-3">
+          <section key={vista+"-"+orden} aria-label="Podio de los tres primeros clasificados" className="ranking-ceremonia relative mt-8 overflow-hidden rounded-[30px] border border-blue-400/20 bg-gradient-to-br from-blue-950/85 via-slate-950 to-slate-900 p-5 shadow-[0_25px_70px_rgba(2,6,23,0.28)] sm:p-8">
+            <div className="ranking-escenario-luces pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <div className="ranking-foco ranking-foco-izquierdo" />
+              <div className="ranking-foco ranking-foco-central" />
+              <div className="ranking-foco ranking-foco-derecho" />
+              <div className="ranking-luz-suelo" />
+              <div className="ranking-particulas" />
+            </div>
+            <div className="relative z-10 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-300">Temporada 2026/27</p>
-                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Podio de árbitros</h2>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-300">Temporada 2026/27 · Gala del ranking</p>
+                <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">Podio de árbitros <span aria-hidden="true" className="ranking-estrella-titulo">✦</span></h2>
               </div>
               <p className="text-sm font-bold text-slate-300">{orden === "media" ? "Clasificación por nota media" : "Clasificación por puntos acumulados"}</p>
             </div>
-            <div className="mt-8 grid items-end gap-5 sm:grid-cols-3">
+            <div className="relative z-10 mt-10 grid items-end gap-5 sm:grid-cols-3">
               {([1,0,2] as const).map(pos => {
                 const f = filas.filter(x => x.partidosArbitrados > 0)[pos];
                 if (!f) return <div key={pos} className="hidden sm:block" />;
                 const primero = pos === 0;
                 const segundo = pos === 1;
-                return <article key={f.refereeId} className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/70 bg-gradient-to-b from-amber-300/20 via-amber-500/10 to-slate-950 shadow-[0_18px_48px_rgba(245,158,11,0.2)] sm:pb-10" : segundo ? "border-slate-300/40 bg-gradient-to-b from-slate-300/15 to-slate-950" : "border-orange-400/35 bg-gradient-to-b from-orange-300/15 to-slate-950"}`}>
-                  <div className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-base font-black ${primero ? "border-amber-300 bg-amber-300 text-slate-950" : segundo ? "border-slate-300 bg-slate-200 text-slate-900" : "border-orange-300 bg-orange-300 text-slate-950"}`}>{pos+1}º</div>
-                  <div className={`mx-auto mt-5 w-full overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_12px_28px_rgba(2,6,23,0.22)] ${primero ? "max-w-[260px]" : "max-w-[220px]"}`}>
+                return <article key={f.refereeId} className={`ranking-podio-puesto ${primero ? "ranking-podio-oro" : segundo ? "ranking-podio-plata" : "ranking-podio-bronce"} relative overflow-hidden rounded-[24px] border p-5 text-center transition hover:-translate-y-1 ${primero ? "border-amber-300/70 bg-gradient-to-b from-amber-300/20 via-amber-500/10 to-slate-950 shadow-[0_18px_48px_rgba(245,158,11,0.2)] sm:pb-10" : segundo ? "border-slate-300/40 bg-gradient-to-b from-slate-300/15 to-slate-950" : "border-orange-400/35 bg-gradient-to-b from-orange-300/15 to-slate-950"}`}>
+                  <span aria-hidden="true" className="ranking-puesto-reflejo absolute inset-0 pointer-events-none" />
+                  {primero && <div aria-hidden="true" className="ranking-corona relative mx-auto mb-2 text-4xl text-amber-200">♛</div>}
+                  <div className={`ranking-medalla-podio relative mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-base font-black ${primero ? "border-amber-300 bg-amber-300 text-slate-950" : segundo ? "border-slate-300 bg-slate-200 text-slate-900" : "border-orange-300 bg-orange-300 text-slate-950"}`}>{pos+1}º</div>
+                  <div className={`ranking-retrato-podio relative mx-auto mt-5 w-full overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_12px_28px_rgba(2,6,23,0.22)] ${primero ? "max-w-[260px]" : "max-w-[220px]"}`}>
                     <img
                       src={`/referees/principales/${f.refereeId}.png`}
                       alt={f.nombre}
@@ -910,11 +919,12 @@ async function eliminarValoracion(
                   <p className={`mt-3 text-3xl font-black tabular-nums ${primero ? "text-amber-200" : "text-blue-200"}`}>{orden === "media" ? formatoNota(f.media) : formatoNota(f.puntos)}</p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">{orden === "media" ? "Nota media" : "Puntos"}</p>
                   <p className="mt-3 text-xs text-slate-300">{f.partidosArbitrados} partidos valorados</p>
+                  <div className="ranking-base-podio pointer-events-none mx-auto mt-5 h-2 w-3/4 rounded-full" aria-hidden="true" />
                   <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-300">Mejor nota: <strong className="text-white">{formatoNota(Math.max(...f.partidos.map(p=>p.nota)))}</strong></div>
                 </article>;
               })}
             </div>
-            <p className="mt-5 text-center text-xs text-slate-400">El podio cambia automáticamente según el valorador y la clasificación seleccionada.</p>
+            <p className="relative z-10 mt-7 text-center text-xs text-slate-400">El podio cambia automáticamente según el valorador y la clasificación seleccionada.</p>
           </section>
         )}
 
