@@ -6,6 +6,7 @@ import { matches } from "../../data/matches";
 import { teams } from "../../data/teams";
 import { getRefereeById } from "../../data/referees";
 import EquipoArbitralAmpliado from "../../components/EquipoArbitralAmpliado";
+import EstadoPartido from "../../components/EstadoPartido";
 import { supabase } from "../../../lib/supabase";
 import { useEffect, useState } from "react";
 import RefereeModal from "../../components/RefereeModal";
@@ -171,9 +172,7 @@ export default function MatchDetailPage() {
               </p>
             </div>
 
-            <span className="w-fit rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm font-black uppercase tracking-wide backdrop-blur">
-              No empezado
-            </span>
+            <EstadoPartido partido={match} oscuro />
           </div>
 
           {/* EQUIPOS */}

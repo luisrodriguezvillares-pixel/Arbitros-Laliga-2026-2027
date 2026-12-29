@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { matches } from "../data/matches";
 import { teams } from "../data/teams";
+import EstadoPartido from "../components/EstadoPartido";
 
 const teamSlugByMatchName: Record<string, string> = {
   "Deportivo Alavés": "deportivo-alaves",
@@ -198,9 +199,7 @@ export default function PartidosPage() {
                       </p>
                     </div>
 
-                    <span className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-[11px] font-black uppercase tracking-wide text-blue-800">
-                      {match.status === "finished" ? "Finalizado" : match.status === "postponed" ? "Aplazado" : match.status === "live" ? "En juego" : "Programado"}
-                    </span>
+                    <EstadoPartido partido={match} />
                   </div>
 
                   {/* EQUIPOS */}
