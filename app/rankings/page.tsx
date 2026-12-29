@@ -900,7 +900,7 @@ async function eliminarValoracion(
                 const segundo = pos === 1;
                 const acento = primero ? "text-amber-300" : segundo ? "text-slate-200" : "text-orange-300";
                 return (
-                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-colors duration-200 ${primero ? "border-amber-300/45 shadow-[0_18px_48px_rgba(245,158,11,0.10)]" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
+                  <article key={f.refereeId} className={`group relative overflow-hidden rounded-[22px] border bg-slate-900/80 transition-colors duration-200 ${primero ? "sm:relative sm:-top-8 border-2 border-amber-300/75 bg-gradient-to-b from-amber-300/25 via-amber-500/10 to-slate-900 shadow-[0_18px_48px_rgba(245,158,11,0.22)]" : segundo ? "border-slate-400/25" : "border-orange-400/25"}`}>
                     <div className={`h-1 w-full ${primero ? "bg-amber-300" : segundo ? "bg-slate-300" : "bg-orange-400"}`} />
                     <div className="relative flex items-center justify-between px-5 pt-5">
                       <span className={`text-5xl font-black leading-none tracking-tighter ${acento}`}>{pos + 1}<span className="align-top text-lg">º</span></span>
