@@ -330,7 +330,6 @@ export default function MatchDetailPage() {
 }}
               className="partido-detalle-arbitro partido-detalle-foto arbitro-card arbitro-card-principal group relative flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border border-blue-400/40 bg-gradient-to-b from-blue-950/85 via-slate-950/95 to-slate-950 px-2 py-5 text-center shadow-[0_24px_70px_rgba(0,0,0,.4)] transition sm:rounded-[30px] sm:px-6 sm:py-7 disabled:cursor-default"
             >
-              <span aria-hidden="true" className="arbitro-card-numero pointer-events-none absolute right-3 top-2 text-5xl font-black text-white/[0.065] sm:text-8xl">01</span>
               <div className="arbitro-card-rol relative z-10 rounded-xl border border-blue-300/40 bg-blue-700 px-3 py-2 text-[10px] font-black uppercase tracking-[0.09em] text-white sm:px-6 sm:py-3 sm:text-sm">
                 Árbitro principal
               </div>
@@ -391,7 +390,6 @@ export default function MatchDetailPage() {
 }}
               className="partido-detalle-var partido-detalle-foto arbitro-card arbitro-card-var group relative flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border border-emerald-400/40 bg-gradient-to-b from-emerald-950/85 via-slate-950/95 to-slate-950 px-2 py-5 text-center shadow-[0_24px_70px_rgba(0,0,0,.4)] transition sm:rounded-[30px] sm:px-6 sm:py-7 disabled:cursor-default"
             >
-              <span aria-hidden="true" className="arbitro-card-numero pointer-events-none absolute right-3 top-2 text-5xl font-black text-white/[0.065] sm:text-8xl">02</span>
               <div className="arbitro-card-rol relative z-10 rounded-xl border border-emerald-300/40 bg-emerald-600 px-3 py-2 text-[10px] font-black uppercase tracking-[0.09em] text-white sm:px-6 sm:py-3 sm:text-sm">
                 VAR
               </div>
