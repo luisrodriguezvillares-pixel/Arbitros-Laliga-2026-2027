@@ -88,8 +88,8 @@ export default function PartidosPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-white to-slate-100 px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-white to-blue-50/50 px-3 py-7 sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-7xl">
 
         {/* CABECERA */}
         <header className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 px-6 py-9 text-white shadow-[0_20px_55px_rgba(15,23,42,0.18)] sm:px-10">
@@ -108,7 +108,7 @@ export default function PartidosPage() {
         </header>
 
         {/* SELECTOR DE JORNADAS */}
-        <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_10px_35px_rgba(15,23,42,0.09)]">
+        <section className="mt-7 rounded-[24px] border border-blue-100 bg-white p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:p-4">
           <div className="flex items-center gap-3">
 
             <button
@@ -152,7 +152,7 @@ export default function PartidosPage() {
         </section>
 
         {/* INFORMACIÓN DE JORNADA */}
-        <section className="mt-8 flex items-end justify-between gap-4">
+        <section className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-700">
               Jornada seleccionada
@@ -171,7 +171,7 @@ export default function PartidosPage() {
         {/* PARTIDOS */}
         <section
           key={currentMatchday}
-          className="mt-6 grid gap-6 md:grid-cols-2"
+          className="mt-6 grid min-w-0 items-stretch gap-5 md:grid-cols-2 xl:gap-6"
         >
           {currentMatches.map((match) => {
             const homeTeam = getTeamData(match.homeTeam);
@@ -180,39 +180,40 @@ export default function PartidosPage() {
             return (
               <article
                 key={match.id}
-                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_10px_35px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_22px_55px_rgba(37,99,235,0.15)]"
+                className="group flex min-w-0 h-full flex-col overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:shadow-[0_24px_58px_rgba(37,99,235,0.16)]"
               >
 
-                <div className="p-6">
+                <div className="relative flex-1 p-4 sm:p-6">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-900 via-blue-500 to-blue-900" />
 
                   {/* JORNADA + ESTADO */}
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
                         Jornada {match.matchday}
                       </p>
 
-                      <p className="mt-2 text-sm font-bold capitalize text-slate-600">
+                      <p className="mt-2 text-sm font-bold capitalize text-slate-700">
                         {formatMatchDate(match.scheduledDate)}
                       </p>
                     </div>
 
-                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-slate-700">
-                      No empezado
+                    <span className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-[11px] font-black uppercase tracking-wide text-blue-800">
+                      {match.status === "finished" ? "Finalizado" : match.status === "postponed" ? "Aplazado" : match.status === "live" ? "En juego" : "Programado"}
                     </span>
                   </div>
 
                   {/* EQUIPOS */}
-                  <div className="mt-7 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
+                  <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[20px] border border-slate-100 bg-gradient-to-b from-white to-blue-50/50 p-2.5 sm:gap-4 sm:p-4">
 
                     {/* LOCAL */}
                     <div className="flex min-w-0 flex-col items-center text-center">
 
-                      <p className="min-h-12 text-sm font-black leading-tight text-slate-950 sm:text-lg">
+                      <p className="flex min-h-[44px] w-full items-center justify-center break-words text-center text-xs font-black leading-tight text-slate-950 sm:min-h-12 sm:text-base xl:text-lg">
                         {match.homeTeam}
                       </p>
 
-                      <div className="mt-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 p-2 ring-1 ring-slate-100 sm:h-28 sm:w-28">
+                      <div className="mt-3 flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200 sm:h-28 sm:w-28">
 
                         {homeTeam?.crest ? (
                           <img
@@ -235,20 +236,20 @@ export default function PartidosPage() {
                     </div>
 
                     {/* HORA */}
-                    <div className="min-w-16 text-center sm:min-w-24">
-                      <p className="text-2xl font-black tabular-nums tracking-tight text-blue-950 sm:text-3xl">
-                        {match.kickoffTime ?? ""}
+                    <div className="min-w-[66px] self-center rounded-xl border border-blue-100 bg-white px-2 py-3 text-center shadow-sm sm:min-w-[100px] sm:px-3">
+                      <p className="text-xl font-black tabular-nums tracking-tight text-blue-950 sm:text-3xl">
+                        {match.kickoffTime ?? "—"}
                       </p>
                     </div>
 
                     {/* VISITANTE */}
                     <div className="flex min-w-0 flex-col items-center text-center">
 
-                      <p className="min-h-12 text-sm font-black leading-tight text-slate-950 sm:text-lg">
+                      <p className="flex min-h-[44px] w-full items-center justify-center break-words text-center text-xs font-black leading-tight text-slate-950 sm:min-h-12 sm:text-base xl:text-lg">
                         {match.awayTeam}
                       </p>
 
-                      <div className="mt-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 p-2 ring-1 ring-slate-100 sm:h-28 sm:w-28">
+                      <div className="mt-3 flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-sm ring-1 ring-slate-200 sm:h-28 sm:w-28">
 
                         {awayTeam?.crest ? (
                           <img
@@ -273,13 +274,13 @@ export default function PartidosPage() {
                   </div>
 
                   {/* ESTADIO */}
-                  <div className="mt-7 border-t border-slate-100 pt-5 text-center">
+                  <div className="mt-5 border-t border-slate-100 pt-4 text-center">
 
                     <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
                       Estadio
                     </p>
 
-                    <p className="mt-1 font-bold text-slate-700">
+                    <p className="mt-1 break-words text-sm font-bold text-slate-700 sm:text-base">
                       {homeTeam?.stadium ?? "Estadio pendiente"}
                     </p>
 
@@ -288,23 +289,23 @@ export default function PartidosPage() {
 
                 {/* FOTO DEL ESTADIO COMPLETA */}
                 {homeTeam?.stadiumImage && (
-                  <div className="border-t border-slate-100 bg-slate-100 p-3">
+                  <div className="relative border-t border-slate-100 bg-gradient-to-b from-slate-100 to-slate-50 p-3">
 
                     <img
                       src={homeTeam.stadiumImage}
                       alt={homeTeam.stadium}
-                      className="mx-auto max-h-72 w-full object-contain"
+                      className="mx-auto block max-h-56 w-full rounded-xl object-contain sm:max-h-64"
                     />
 
                   </div>
                 )}
 
                 {/* BOTÓN */}
-                <div className="p-6 pt-5">
+                <div className="mt-auto border-t border-slate-100 bg-white p-4 sm:p-5">
 
                   <Link
   href={`/partidos/${match.id}`}
-  className="block w-full rounded-xl bg-slate-950 px-5 py-3 text-center text-sm font-black text-white transition group-hover:bg-blue-700"
+  className="block w-full rounded-xl bg-blue-950 px-5 py-3 text-center text-sm font-black tracking-wide text-white transition group-hover:bg-blue-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-blue-400"
 >
   Ver partido
 </Link> 
