@@ -145,7 +145,7 @@ export default function MatchDetailPage() {
           <img
             src={homeTeam.stadiumImage}
             alt={homeTeam.stadium}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="partido-detalle-estadio absolute inset-0 h-full w-full object-cover"
           />
         )}
 
@@ -155,13 +155,13 @@ export default function MatchDetailPage() {
         <div className="relative z-10 mx-auto max-w-6xl px-3 py-7 sm:px-6 sm:py-10">
           <Link
             href="/partidos"
-            className="inline-flex items-center rounded-xl border border-white/15 bg-black/25 px-4 py-2 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+            className="partido-detalle-entrada inline-flex items-center rounded-xl border border-white/15 bg-black/25 px-4 py-2 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
           >
             ← Volver a partidos
           </Link>
 
           {/* JORNADA Y FECHA */}
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="partido-detalle-entrada mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-300">
                 LaLiga EA Sports · Jornada {match.matchday}
@@ -176,10 +176,10 @@ export default function MatchDetailPage() {
           </div>
 
           {/* EQUIPOS */}
-          <div className="mt-10 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[28px] border border-white/15 bg-slate-950/45 p-3 shadow-2xl backdrop-blur-md sm:mt-12 sm:gap-5 sm:p-8">
+          <div className="partido-detalle-marcador mt-10 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-[28px] border border-white/15 bg-slate-950/45 p-3 shadow-2xl backdrop-blur-md sm:mt-12 sm:gap-5 sm:p-8">
             {/* LOCAL */}
-            <div className="flex flex-col items-center text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-2xl sm:h-36 sm:w-36 sm:rounded-3xl sm:p-4 lg:h-40 lg:w-40">
+            <div className="partido-detalle-equipo partido-detalle-local flex min-w-0 flex-col items-center text-center">
+              <div className="partido-detalle-escudo flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-2xl sm:h-36 sm:w-36 sm:rounded-3xl sm:p-4 lg:h-40 lg:w-40">
                 {homeTeam?.crest && (
                   <img
                     src={homeTeam.crest}
@@ -195,7 +195,7 @@ export default function MatchDetailPage() {
             </div>
 
             {/* HORA */}
-            <div className="min-w-[67px] rounded-xl border border-blue-300/20 bg-blue-950/70 px-2 py-4 text-center sm:min-w-[155px] sm:rounded-2xl sm:px-5 sm:py-5">
+            <div className="partido-detalle-hora min-w-[67px] rounded-xl border border-blue-300/20 bg-blue-950/70 px-2 py-4 text-center sm:min-w-[155px] sm:rounded-2xl sm:px-5 sm:py-5">
               <p className="text-lg font-black tabular-nums tracking-tight sm:text-5xl lg:text-6xl">
                 {match.kickoffTime ?? "—"}
               </p>
@@ -206,8 +206,8 @@ export default function MatchDetailPage() {
             </div>
 
             {/* VISITANTE */}
-            <div className="flex flex-col items-center text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-2xl sm:h-36 sm:w-36 sm:rounded-3xl sm:p-4 lg:h-40 lg:w-40">
+            <div className="partido-detalle-equipo partido-detalle-visitante flex min-w-0 flex-col items-center text-center">
+              <div className="partido-detalle-escudo flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 p-3 shadow-2xl sm:h-36 sm:w-36 sm:rounded-3xl sm:p-4 lg:h-40 lg:w-40">
                 {awayTeam?.crest && (
                   <img
                     src={awayTeam.crest}
@@ -224,7 +224,7 @@ export default function MatchDetailPage() {
           </div>
 
           {/* ESTADIO */}
-          <div className="mt-9 text-center sm:mt-12">
+          <div className="partido-detalle-estadio-nombre mt-9 text-center sm:mt-12">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-300">
               Estadio
             </p>
@@ -272,7 +272,7 @@ export default function MatchDetailPage() {
     setArbitroSeleccionado(data);
   }
 }}
-              className="group flex flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-arbitro group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
             >
               <p className="rounded-lg bg-blue-700 px-2.5 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
                 Árbitro principal
@@ -331,7 +331,7 @@ export default function MatchDetailPage() {
     setVarSeleccionado(data);
   }
 }}
-              className="group flex flex-col items-center text-center disabled:cursor-default"
+              className="partido-detalle-var group flex min-w-0 flex-col items-center text-center disabled:cursor-default"
             >
               <p className="rounded-lg bg-emerald-600 px-3 py-2 text-[10px] font-black uppercase tracking-wide text-white sm:px-5 sm:text-xs">
                 VAR
@@ -361,7 +361,7 @@ export default function MatchDetailPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 px-3 pb-6 sm:px-6">
+      <section className="partido-detalle-equipo-arbitral bg-slate-950 px-3 pb-6 sm:px-6">
         <EquipoArbitralAmpliado matchId={match.id} />
       </section>
 
@@ -370,7 +370,7 @@ export default function MatchDetailPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <Link
             href={`/valoraciones?partido=${encodeURIComponent(match.id)}`}
-            className="group min-w-0 rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-950/60 to-slate-900 p-5 shadow-lg transition hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/10 sm:p-8"
+            className="partido-detalle-opcion group min-w-0 rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-950/60 to-slate-900 p-5 shadow-lg transition hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/10 sm:p-8"
           >
             <p className="text-sm font-black uppercase tracking-[0.18em] text-blue-300">
               Análisis arbitral
@@ -391,7 +391,7 @@ export default function MatchDetailPage() {
 
           <Link
             href={`/kit-selector?partido=${encodeURIComponent(match.id)}`}
-            className="group min-w-0 rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-950/60 to-slate-900 p-5 shadow-lg transition hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/10 sm:p-8"
+            className="partido-detalle-opcion group min-w-0 rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-950/60 to-slate-900 p-5 shadow-lg transition hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/10 sm:p-8"
           >
             <p className="text-sm font-black uppercase tracking-[0.18em] text-blue-300">
               Equipaciones

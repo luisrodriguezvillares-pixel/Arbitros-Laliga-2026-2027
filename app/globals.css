@@ -98,3 +98,60 @@ body {
   .partidos-card-entrada:hover .partidos-estadio,
   .partidos-jornada-boton:hover { transform: none !important; }
 }
+
+/* Animaciones de la ficha individual de partido, sin alterar sus datos. */
+@keyframes partido-detalle-zoom {
+  from { transform: scale(1.075); filter: saturate(.75); }
+  to { transform: scale(1); filter: saturate(1); }
+}
+@keyframes partido-detalle-subir {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes partido-detalle-izquierda {
+  from { opacity: 0; transform: translateX(-36px) scale(.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes partido-detalle-derecha {
+  from { opacity: 0; transform: translateX(36px) scale(.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes partido-detalle-centro {
+  from { opacity: 0; transform: scale(.72); }
+  65% { opacity: 1; transform: scale(1.055); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes partido-detalle-linea {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.partido-detalle-estadio { animation: partido-detalle-zoom 1.8s ease-out both; }
+.partido-detalle-entrada { animation: partido-detalle-subir .55s ease-out both; }
+.partido-detalle-marcador { position: relative; animation: partido-detalle-subir .65s .15s ease-out both; }
+.partido-detalle-marcador::after {
+  content: ""; pointer-events: none; position: absolute; bottom: 0; left: 12%;
+  width: 76%; height: 2px; background: linear-gradient(90deg,transparent,#60a5fa,transparent);
+  transform-origin: center; animation: partido-detalle-linea .9s .85s ease-out both;
+}
+.partido-detalle-local { animation: partido-detalle-izquierda .7s .28s ease-out both; }
+.partido-detalle-visitante { animation: partido-detalle-derecha .7s .38s ease-out both; }
+.partido-detalle-hora { animation: partido-detalle-centro .65s .53s ease-out both; }
+.partido-detalle-escudo {
+  transition: transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease;
+}
+.partido-detalle-equipo:hover .partido-detalle-escudo { transform: translateY(-4px) scale(1.045); box-shadow: 0 16px 35px rgba(37,99,235,.25); }
+.partido-detalle-estadio-nombre { animation: partido-detalle-subir .65s .72s ease-out both; }
+.partido-detalle-arbitro { animation: partido-detalle-izquierda .65s .85s ease-out both; }
+.partido-detalle-var { animation: partido-detalle-derecha .65s .98s ease-out both; }
+.partido-detalle-equipo-arbitral { animation: partido-detalle-subir .7s 1.08s ease-out both; }
+.partido-detalle-opcion { animation: partido-detalle-subir .65s 1.12s ease-out both; }
+.partido-detalle-opcion:nth-child(2) { animation-delay: 1.22s; }
+@media (prefers-reduced-motion: reduce) {
+  .partido-detalle-estadio,.partido-detalle-entrada,.partido-detalle-marcador,
+  .partido-detalle-local,.partido-detalle-visitante,.partido-detalle-hora,
+  .partido-detalle-estadio-nombre,.partido-detalle-arbitro,.partido-detalle-var,
+  .partido-detalle-equipo-arbitral,.partido-detalle-opcion,
+  .partido-detalle-marcador::after { animation: none !important; }
+  .partido-detalle-escudo { transition: none !important; }
+  .partido-detalle-equipo:hover .partido-detalle-escudo { transform: none !important; }
+}
