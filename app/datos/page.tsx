@@ -14,7 +14,7 @@ type Valoracion = {
   criterios: Record<string, number> | null;
 };
 type Metricas = { amarillas: number; rojas: number; penaltis: number };
-type Orden = "partidos" | "amarillas" | "mediaAmarillas" | "rojas" | "mediaRojas" | "penaltis" | "mediaPenaltis";
+type Orden = "partidos" | "valorados" | "amarillas" | "mediaAmarillas" | "rojas" | "mediaRojas" | "penaltis" | "mediaPenaltis";
 
 const principales = [
   "adrian-cordero-vega", "alejandro-hernandez-hernandez", "alejandro-quintero-gonzalez",
@@ -48,7 +48,7 @@ export default function DatosPage() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [orden, setOrden] = useState<Orden>("partidos");
-   const [pestana, setPestana] = useState<"general" | Exclude<Orden, "partidos">>("general");
+   const [pestana, setPestana] = useState<"general" | "amarillas" | "rojas" | "mediaAmarillas" | "mediaRojas" | "penaltis" | "mediaPenaltis">("general");
   const [seleccionado, setSeleccionado] = useState<string>(principales[0]);
   const [busqueda, setBusqueda] = useState("");
 
@@ -114,13 +114,16 @@ export default function DatosPage() {
   const ordenados = useMemo(() => [...filas]
     .filter(f => f.nombre.toLocaleLowerCase("es").includes(busqueda.toLocaleLowerCase("es")))
     .sort((a, b) => {
-      const av = orden === "partidos" ? a.pasados.length : (a[orden] ?? -1);
-      const bv = orden === "partidos" ? b.pasados.length : (b[orden] ?? -1);
+      const av = orden === "partidos" ? a.pasados.length : orden === "valorados" ? a.evaluados : (a[orden] ?? -1);
+      const bv = orden === "partidos" ? b.pasados.length : orden === "valorados" ? b.evaluados : (b[orden] ?? -1);
       return bv - av || a.nombre.localeCompare(b.nombre, "es");
     }), [filas, orden, busqueda]);
   const actual = filas.find(f => f.id === seleccionado);
+  const totalAsignadosPasados = filas.reduce((s,f) => s+f.pasados.length, 0);
+  const totalValorados = filas.reduce((s,f) => s+f.evaluados, 0);
   const columnas: { key: Orden; label: string }[] = [
-    { key: "partidos", label: "Partidos" },
+    { key: "partidos", label: "Partidos con fecha pasada" },
+    { key: "valorados", label: "Partidos valorados" },
     { key: "amarillas", label: "Tarjetas Amarillas" },
     { key: "rojas", label: "Tarjetas Rojas" },
     { key: "mediaAmarillas", label: "Media Amarillas" },
@@ -133,8 +136,28 @@ export default function DatosPage() {
     <div className="mx-auto max-w-7xl">
       <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-300">LaLiga EA Sports · 2026/2027</p>
       <h1 className="mt-2 text-4xl font-black sm:text-5xl">Datos arbitrales</h1>
-      <p className="mt-4 max-w-3xl text-slate-300">Rankings por tarjetas, penaltis y partidos asignados. Selecciona un árbitro para ver sus jornadas y todos sus encuentros.</p>
+      <p className="mt-4 max-w-3xl text-slate-300">Partidos asignados con fecha pasada, encuentros valorados y estadísticas de tarjetas y penaltis. Selecciona un árbitro para consultar cada detalle.</p>
       {cargando ? <p className="mt-10">Cargando estadísticas…</p> : error ? <div role="alert" className="mt-8 rounded-xl border border-red-500 p-5 text-red-200">No se han podido cargar los datos: {error}</div> : <>
+        <section aria-label="Resumen de seguimiento" className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-[22px] border border-blue-400/20 bg-gradient-to-br from-blue-500/15 to-slate-900 p-5 shadow-lg">
+            <p className="text-xs font-black uppercase tracking-wider text-blue-200">Designaciones con fecha pasada</p>
+            <p className="mt-2 text-4xl font-black tabular-nums text-white">{totalAsignadosPasados}</p>
+            <p className="mt-1 text-xs text-slate-400">Pendientes de confirmación como disputadas</p>
+          </div>
+          <div className="rounded-[22px] border border-emerald-400/20 bg-gradient-to-br from-emerald-500/15 to-slate-900 p-5 shadow-lg">
+            <p className="text-xs font-black uppercase tracking-wider text-emerald-200">Partidos que hemos valorado</p>
+            <p className="mt-2 text-4xl font-black tabular-nums text-white">{totalValorados}</p>
+            <p className="mt-1 text-xs text-slate-400">Cada partido cuenta una sola vez, aunque valoren ambos</p>
+          </div>
+          <div className="rounded-[22px] border border-white/15 bg-white/5 p-5 shadow-lg">
+            <p className="text-xs font-black uppercase tracking-wider text-slate-300">Seguimiento</p>
+            <p className="mt-2 text-4xl font-black tabular-nums text-white">{totalAsignadosPasados > 0 ? Math.min(100,Math.round(totalValorados/totalAsignadosPasados*100))+" %" : "—"}</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400" style={{width:`${totalAsignadosPasados > 0 ? Math.min(100,totalValorados/totalAsignadosPasados*100) : 0}%`}} />
+            </div>
+            <p className="mt-2 text-xs text-slate-400">Valorados respecto a designaciones pasadas</p>
+          </div>
+        </section>
         <div className="mt-10 rounded-2xl border border-white/10 bg-white/5 p-5">
           <div className="flex flex-wrap items-end gap-5">
             <label className="flex min-w-52 flex-1 flex-col gap-2 text-sm font-bold">Buscar árbitro<input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Nombre del árbitro" className="rounded-xl border border-white/20 bg-slate-900 p-3 text-white" /></label>
@@ -159,8 +182,8 @@ export default function DatosPage() {
                </button>
              ))}
            </nav>
-           <style>{pestana === "general" ? "" : `#tabla-datos-pestanas th:not(:first-child):not(:nth-child(${({ amarillas: 3, rojas: 4, mediaAmarillas: 5, mediaRojas: 6, penaltis: 7, mediaPenaltis: 8 } as const)[pestana]})), #tabla-datos-pestanas td:not(:first-child):not(:nth-child(${({ amarillas: 3, rojas: 4, mediaAmarillas: 5, mediaRojas: 6, penaltis: 7, mediaPenaltis: 8 } as const)[pestana]})) { display: none; }`}</style>
-           <div className="mt-5 overflow-x-auto"><table id="tabla-datos-pestanas" className="min-w-[860px] w-full text-left text-sm"><thead><tr className="border-b border-white/15 text-slate-300"><th className="p-3">Árbitro</th>{columnas.map(c => <th className="p-3 text-right" key={c.key}><button type="button" onClick={() => setOrden(c.key)} aria-label={`Ordenar por ${c.label}`} aria-pressed={orden === c.key} className={`whitespace-normal text-right font-extrabold transition hover:brightness-125 hover:no-underline ${c.key === "amarillas" || c.key === "mediaAmarillas" ? "text-amber-300" : c.key === "rojas" || c.key === "mediaRojas" ? "text-rose-400" : c.key === "penaltis" || c.key === "mediaPenaltis" ? "text-white" : "text-cyan-200"} ${orden === c.key ? "font-black" : ""}`}>{c.key === "partidos" ? "Partidos" : c.key === "amarillas" ? <>Tarjetas<br />Amarillas</> : c.key === "rojas" ? <>Tarjetas<br />Rojas</> : c.key === "mediaAmarillas" ? <>Media<br />Amarillas</> : c.key === "mediaRojas" ? <>Media<br />Rojas</> : c.key === "penaltis" ? "Penaltis" : <>Media<br />Penaltis</>}</button></th>)}</tr></thead><tbody>{ordenados.map(f => {
+           <style>{pestana === "general" ? "" : `#tabla-datos-pestanas th:not(:first-child):not(:nth-child(${({ amarillas: 4, rojas: 5, mediaAmarillas: 6, mediaRojas: 7, penaltis: 8, mediaPenaltis: 9 } as const)[pestana]})), #tabla-datos-pestanas td:not(:first-child):not(:nth-child(${({ amarillas: 4, rojas: 5, mediaAmarillas: 6, mediaRojas: 7, penaltis: 8, mediaPenaltis: 9 } as const)[pestana]})) { display: none; }`}</style>
+           <div className="mt-5 overflow-x-auto"><table id="tabla-datos-pestanas" className="min-w-[1020px] w-full text-left text-sm"><thead><tr className="border-b border-white/15 text-slate-300"><th className="p-3">Árbitro</th>{columnas.map(c => <th className="p-3 text-right" key={c.key}><button type="button" onClick={() => setOrden(c.key)} aria-label={`Ordenar por ${c.label}`} aria-pressed={orden === c.key} className={`whitespace-normal text-right font-extrabold transition hover:brightness-125 hover:no-underline ${c.key === "amarillas" || c.key === "mediaAmarillas" ? "text-amber-300" : c.key === "rojas" || c.key === "mediaRojas" ? "text-rose-400" : c.key === "penaltis" || c.key === "mediaPenaltis" ? "text-white" : "text-cyan-200"} ${orden === c.key ? "font-black" : ""}`}>{c.key === "partidos" ? <>Partidos<br/>pasados*</> : c.key === "valorados" ? <>Partidos<br/>valorados</> : c.key === "amarillas" ? <>Tarjetas<br />Amarillas</> : c.key === "rojas" ? <>Tarjetas<br />Rojas</> : c.key === "mediaAmarillas" ? <>Media<br />Amarillas</> : c.key === "mediaRojas" ? <>Media<br />Rojas</> : c.key === "penaltis" ? "Penaltis" : <>Media<br />Penaltis</>}</button></th>)}</tr></thead><tbody>{ordenados.map(f => {
             // Evita presentar como estadísticas reales el registro vacío de De Burgos.
             // No altera ni elimina ningún registro en Supabase.
             const sinDatosDeBurgos = f.id === "ricardo-de-burgos-bengoetxea" &&
@@ -168,7 +191,8 @@ export default function DatosPage() {
             const conDatos = f.evaluados > 0 && !sinDatosDeBurgos;
             return <tr key={f.id} className={`border-b border-white/10 transition-colors ${seleccionado === f.id ? "bg-sky-400/20 ring-1 ring-inset ring-sky-300/40" : "hover:bg-white/5"}`}>
               <td className="p-3"><button type="button" className={`text-left font-bold transition hover:no-underline ${seleccionado === f.id ? "text-sky-200" : "text-cyan-200 hover:text-cyan-100"}`} onClick={() => { setSeleccionado(f.id); document.getElementById("ficha-arbitro")?.scrollIntoView({ behavior: "smooth" }); }}>{f.nombre}</button></td>
-              <td className="p-3 text-right font-semibold text-slate-200">{f.pasados.length}</td>
+              <td className="p-3 text-right font-semibold tabular-nums text-slate-200">{f.pasados.length}</td>
+              <td className="p-3 text-right font-black tabular-nums text-emerald-300">{f.evaluados}</td>
               <td className="p-3 text-right font-bold text-amber-300">{formato(conDatos ? f.amarillas : null)}</td>
               <td className="p-3 text-right font-bold text-rose-400">{formato(conDatos ? f.rojas : null)}</td>
               <td className="p-3 text-right font-bold text-amber-300">{formato(conDatos ? f.mediaAmarillas : null)}</td>
@@ -177,10 +201,21 @@ export default function DatosPage() {
               <td className="p-3 text-right font-bold text-white">{formato(conDatos ? f.mediaPenaltis : null)}</td>
             </tr>;
           })}</tbody></table></div>
-          <p className="mt-4 text-xs leading-6 text-slate-400">Partidos: designaciones cuya fecha ya pasó (pendientes de verificar como disputados). Tarjetas y penaltis: promedios de los registros de Luis y Rodrigo por partido; no se duplican si ambos valoran. Las medias se calculan por partido valorado, no por todas las designaciones. «—» significa que no hay datos. Si las valoraciones registran decisiones correctas/incorrectas, esas cifras reflejan acciones anotadas, no necesariamente todas las tarjetas o penaltis reales.</p>
+          <p className="mt-4 text-xs leading-6 text-slate-400">* Partidos pasados: designaciones cuya fecha ya pasó (no están verificados como disputados). Partidos valorados: encuentros distintos registrados por Luis o Hilla; cada partido cuenta una sola vez. Tarjetas y penaltis: promedios de los registros de Luis y Rodrigo por partido; no se duplican si ambos valoran. Las medias se calculan por partido valorado, no por todas las designaciones. «—» significa que no hay datos. Si las valoraciones registran decisiones correctas/incorrectas, esas cifras reflejan acciones anotadas, no necesariamente todas las tarjetas o penaltis reales.</p>
         </div>
         <section id="ficha-arbitro" className="mt-8 scroll-mt-5 rounded-2xl border border-blue-500/25 bg-white/5 p-6">
           <h2 className="text-2xl font-black">{actual?.nombre ?? "Árbitro"}</h2>
+          {actual && <div className="mt-5 rounded-2xl border border-blue-400/20 bg-slate-950/60 p-4">
+            <div className="flex flex-wrap justify-between gap-3 text-sm font-bold">
+              <span className="text-slate-200">Seguimiento de los encuentros</span>
+              <span className="tabular-nums text-emerald-300">{actual.evaluados} valorados de {actual.pasados.length} designaciones pasadas</span>
+            </div>
+            <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"
+                style={{width:`${actual.pasados.length ? Math.min(100,actual.evaluados/actual.pasados.length*100) : 0}%`}} />
+            </div>
+            <p className="mt-2 text-xs text-slate-400">Las designaciones pasadas no garantizan que el partido se haya disputado.</p>
+          </div>}
           {actual && <>
             <div className="mt-5 grid gap-4 sm:grid-cols-3"><div className="rounded-xl bg-slate-900 p-4"><p className="text-slate-400">Partidos asignados con fecha pasada</p><p className="mt-1 text-3xl font-black">{actual.pasados.length}</p></div><div className="rounded-xl bg-slate-900 p-4"><p className="text-slate-400">Designaciones próximas</p><p className="mt-1 text-3xl font-black">{actual.futuros.length}</p></div><div className="rounded-xl bg-slate-900 p-4"><p className="text-slate-400">Partidos con valoración</p><p className="mt-1 text-3xl font-black">{actual.evaluados}</p></div></div>
             <h3 className="mt-8 text-xl font-black">Jornadas y partidos con fecha pasada</h3>
