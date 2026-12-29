@@ -63,6 +63,6 @@ export default function EstadoPartido({ partido, oscuro=false }: { partido: Pick
     title={resultado.estimado ? "Estado estimado según la hora programada. No confirmado en directo." : "Estado registrado en el calendario"}
     className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-black uppercase tracking-wide ${oscuro ? "border-white/20 bg-slate-950/75 text-white" : estilo[resultado.estado]}`}>
     {resultado.estado==="live" && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />}
-    {etiqueta[resultado.estado]}{resultado.estimado ? " · Est." : ""}
+    {etiqueta[resultado.estado]}
   </span>;
 }
