@@ -855,12 +855,12 @@ body {
 .ranking-podio-bronce {animation-delay:.06s;box-shadow:0 12px 35px rgba(187,103,54,.12);}
 .ranking-podio-plata {animation-delay:.31s;box-shadow:0 14px 40px rgba(202,221,245,.14);}
 .ranking-podio-oro {animation-delay:.65s;box-shadow:0 0 55px rgba(250,193,65,.2),0 22px 55px rgba(0,0,0,.32);border-width:2px;}
-.ranking-podio-puesto:hover {transform:translateY(-9px) !important;}
+.ranking-podio-puesto:hover {transform:none !important;}
 .ranking-podio-oro:hover {box-shadow:0 0 85px rgba(251,191,36,.32),0 30px 60px rgba(0,0,0,.4);}
 .ranking-puesto-reflejo {z-index:-1;background:radial-gradient(circle at 50% -14%,rgba(255,255,255,.13),transparent 52%);}
 .ranking-podio-oro .ranking-puesto-reflejo {background:radial-gradient(circle at 50% -10%,rgba(255,229,150,.27),transparent 58%);}
 .ranking-retrato-podio {transition:transform .45s ease,box-shadow .45s ease;}
-.ranking-podio-puesto:hover .ranking-retrato-podio {transform:translateY(-5px) scale(1.035);box-shadow:0 22px 48px rgba(0,0,0,.35);}
+.ranking-podio-puesto:hover .ranking-retrato-podio {transform:none;}
 .ranking-retrato-podio::after {
   content:"";position:absolute;inset:0 auto 0 -45%;width:38%;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
