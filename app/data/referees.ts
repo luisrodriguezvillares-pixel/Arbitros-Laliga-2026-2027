@@ -162,7 +162,7 @@ export const referees: Referee[] = [
   },
   {
     id: "ricardo-de-burgos-bengoetxea",
-    name: "Ricardo de Burgos Bengoetxea",
+    name: "Ricardo de Burgos Bengoechea",
     photo: "/referees/ricardo-de-burgos-bengoetxea.png",
   },
   {
