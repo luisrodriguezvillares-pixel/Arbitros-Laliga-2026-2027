@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { matches } from "../data/matches";
+import { usePartidosOficiales } from "../data/horarios-compartidos";
 import { teams } from "../data/teams";
 import EstadoPartido from "../components/EstadoPartido";
 import { getDerby } from "../data/derbis";
@@ -65,6 +65,8 @@ function formatMatchDate(date: string) {
 }
 
 export default function PartidosPage() {
+  const matches = usePartidosOficiales();
+
   const [currentMatchday, setCurrentMatchday] = useState(1);
   const [mostrarTodosDerbis, setMostrarTodosDerbis] = useState(false);
 

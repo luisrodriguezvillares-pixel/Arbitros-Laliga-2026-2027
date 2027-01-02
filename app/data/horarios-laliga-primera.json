@@ -1,0 +1,810 @@
+{
+  "j01-01-deportivo-alaves-getafe-cf": {
+    "fecha": "2026-08-15",
+    "hora": "19:30"
+  },
+  "j01-09-sevilla-fc-rayo-vallecano": {
+    "fecha": "2026-08-15",
+    "hora": "21:30"
+  },
+  "j01-07-r-racing-club-villarreal-cf": {
+    "fecha": "2026-08-16",
+    "hora": "17:00"
+  },
+  "j01-05-rcd-espanyol-de-barcelona-levante-ud": {
+    "fecha": "2026-08-16",
+    "hora": "19:00"
+  },
+  "j01-03-rc-celta-ca-osasuna": {
+    "fecha": "2026-08-27",
+    "hora": "20:30"
+  },
+  "j01-04-rc-deportivo-elche-cf": {
+    "fecha": "2026-08-17",
+    "hora": "21:00"
+  },
+  "j01-02-atletico-de-madrid-malaga-cf": {
+    "fecha": "2026-08-19",
+    "hora": "21:00"
+  },
+  "j01-10-valencia-cf-real-betis": {
+    "fecha": "2026-08-25",
+    "hora": "21:00"
+  },
+  "j01-08-real-madrid-real-sociedad": {
+    "fecha": "2026-08-26",
+    "hora": "21:00"
+  },
+  "j01-06-fc-barcelona-athletic-club": {
+    "fecha": "2026-08-27",
+    "hora": "21:00"
+  },
+  "j02-09-rayo-vallecano-deportivo-alaves": {
+    "fecha": "2026-08-20",
+    "hora": "21:00"
+  },
+  "j02-03-real-betis-real-sociedad": {
+    "fecha": "2026-08-21",
+    "hora": "21:00"
+  },
+  "j02-01-athletic-club-sevilla-fc": {
+    "fecha": "2026-08-22",
+    "hora": "17:00"
+  },
+  "j02-10-valencia-cf-rc-celta": {
+    "fecha": "2026-08-22",
+    "hora": "19:30"
+  },
+  "j02-05-rcd-espanyol-de-barcelona-real-madrid": {
+    "fecha": "2026-08-22",
+    "hora": "21:30"
+  },
+  "j02-02-atletico-de-madrid-villarreal-cf": {
+    "fecha": "2026-08-23",
+    "hora": "17:00"
+  },
+  "j02-06-getafe-cf-r-racing-club": {
+    "fecha": "2026-08-23",
+    "hora": "19:30"
+  },
+  "j02-04-elche-cf-fc-barcelona": {
+    "fecha": "2026-08-23",
+    "hora": "21:30"
+  },
+  "j02-08-ca-osasuna-levante-ud": {
+    "fecha": "2026-08-24",
+    "hora": "19:30"
+  },
+  "j02-07-malaga-cf-rc-deportivo": {
+    "fecha": "2026-08-24",
+    "hora": "21:30"
+  },
+  "j03-07-r-racing-club-elche-cf": {
+    "fecha": "2026-08-28",
+    "hora": "19:00"
+  },
+  "j03-01-deportivo-alaves-villarreal-cf": {
+    "fecha": "2026-08-28",
+    "hora": "21:30"
+  },
+  "j03-05-levante-ud-real-betis": {
+    "fecha": "2026-08-29",
+    "hora": "17:00"
+  },
+  "j03-09-real-sociedad-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-08-29",
+    "hora": "19:00"
+  },
+  "j03-10-sevilla-fc-atletico-de-madrid": {
+    "fecha": "2026-08-29",
+    "hora": "21:30"
+  },
+  "j03-08-real-madrid-malaga-cf": {
+    "fecha": "2026-08-30",
+    "hora": "17:00"
+  },
+  "j03-03-rc-deportivo-valencia-cf": {
+    "fecha": "2026-08-30",
+    "hora": "19:30"
+  },
+  "j03-02-rc-celta-athletic-club": {
+    "fecha": "2026-08-30",
+    "hora": "21:30"
+  },
+  "j03-06-ca-osasuna-getafe-cf": {
+    "fecha": "2026-08-31",
+    "hora": "19:30"
+  },
+  "j03-04-fc-barcelona-rayo-vallecano": {
+    "fecha": "2026-08-31",
+    "hora": "21:30"
+  },
+  "j04-03-real-betis-real-madrid": {
+    "fecha": "2026-09-04",
+    "hora": "21:00"
+  },
+  "j04-02-athletic-club-atletico-de-madrid": {
+    "fecha": "2026-09-05",
+    "hora": "16:15"
+  },
+  "j04-08-rayo-vallecano-r-racing-club": {
+    "fecha": "2026-09-05",
+    "hora": "18:30"
+  },
+  "j04-10-villarreal-cf-rc-deportivo": {
+    "fecha": "2026-09-05",
+    "hora": "21:00"
+  },
+  "j04-09-valencia-cf-fc-barcelona": {
+    "fecha": "2026-09-06",
+    "hora": "16:15"
+  },
+  "j04-01-deportivo-alaves-ca-osasuna": {
+    "fecha": "2026-09-06",
+    "hora": "18:30"
+  },
+  "j04-07-malaga-cf-levante-ud": {
+    "fecha": "2026-09-06",
+    "hora": "18:30"
+  },
+  "j04-05-rcd-espanyol-de-barcelona-sevilla-fc": {
+    "fecha": "2026-09-06",
+    "hora": "21:00"
+  },
+  "j04-06-getafe-cf-rc-celta": {
+    "fecha": "2026-09-07",
+    "hora": "19:00"
+  },
+  "j04-04-elche-cf-real-sociedad": {
+    "fecha": "2026-09-07",
+    "hora": "21:30"
+  },
+  "j05-01-athletic-club-elche-cf": {
+    "fecha": "2026-09-12",
+    "hora": "18:30"
+  },
+  "j05-02-rc-celta-malaga-cf": {
+    "fecha": "2026-09-13",
+    "hora": "14:00"
+  },
+  "j05-03-getafe-cf-rc-deportivo": {
+    "fecha": "2026-09-13",
+    "hora": "18:30"
+  },
+  "j05-04-levante-ud-fc-barcelona": {
+    "fecha": "2026-09-13",
+    "hora": "16:15"
+  },
+  "j05-05-ca-osasuna-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-09-12",
+    "hora": "16:15"
+  },
+  "j05-06-r-racing-club-deportivo-alaves": {
+    "fecha": "2026-09-12",
+    "hora": "14:00"
+  },
+  "j05-07-real-madrid-rayo-vallecano": {
+    "fecha": "2026-09-12",
+    "hora": "21:00"
+  },
+  "j05-08-real-sociedad-atletico-de-madrid": {
+    "fecha": "2026-09-13",
+    "hora": "21:00"
+  },
+  "j05-09-sevilla-fc-valencia-cf": {
+    "fecha": "2026-09-11",
+    "hora": "21:00"
+  },
+  "j05-10-villarreal-cf-real-betis": {
+    "fecha": "2026-09-14",
+    "hora": "21:00"
+  },
+  "j06-10-real-sociedad-rc-celta": {
+    "fecha": "2026-09-03",
+    "hora": "21:00"
+  },
+  "j06-01-deportivo-alaves-valencia-cf": {
+    "fecha": "2026-09-15",
+    "hora": "20:00"
+  },
+  "j06-02-atletico-de-madrid-ca-osasuna": {
+    "fecha": "2026-09-16",
+    "hora": "19:00"
+  },
+  "j06-03-real-betis-getafe-cf": {
+    "fecha": "2026-09-17",
+    "hora": "19:00"
+  },
+  "j06-04-rc-deportivo-sevilla-fc": {
+    "fecha": "2026-09-16",
+    "hora": "19:00"
+  },
+  "j06-05-elche-cf-real-madrid": {
+    "fecha": "2026-09-15",
+    "hora": "21:30"
+  },
+  "j06-06-fc-barcelona-r-racing-club": {
+    "fecha": "2026-09-16",
+    "hora": "21:30"
+  },
+  "j06-07-levante-ud-athletic-club": {
+    "fecha": "2026-10-21",
+    "hora": "20:00"
+  },
+  "j06-08-malaga-cf-villarreal-cf": {
+    "fecha": "2026-09-17",
+    "hora": "21:30"
+  },
+  "j06-09-rayo-vallecano-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-09-15",
+    "hora": "19:00"
+  },
+  "j07-01-athletic-club-deportivo-alaves": {
+    "fecha": "2026-09-19",
+    "hora": "16:15"
+  },
+  "j07-02-atletico-de-madrid-real-madrid": {
+    "fecha": "2026-09-20",
+    "hora": "16:15"
+  },
+  "j07-03-rc-celta-r-racing-club": {
+    "fecha": "2026-09-19",
+    "hora": "18:30"
+  },
+  "j07-04-rc-deportivo-real-betis": {
+    "fecha": "2026-09-20",
+    "hora": "18:30"
+  },
+  "j07-05-rcd-espanyol-de-barcelona-elche-cf": {
+    "fecha": "2026-09-18",
+    "hora": "21:00"
+  },
+  "j07-06-getafe-cf-malaga-cf": {
+    "fecha": "2026-09-20",
+    "hora": "14:00"
+  },
+  "j07-07-ca-osasuna-rayo-vallecano": {
+    "fecha": "2026-09-19",
+    "hora": "14:00"
+  },
+  "j07-08-sevilla-fc-fc-barcelona": {
+    "fecha": "2026-09-19",
+    "hora": "21:00"
+  },
+  "j07-09-valencia-cf-real-sociedad": {
+    "fecha": "2026-09-20",
+    "hora": "21:00"
+  },
+  "j07-10-villarreal-cf-levante-ud": {
+    "fecha": "2026-09-20",
+    "hora": "18:30"
+  },
+  "j08-01-deportivo-alaves-atletico-de-madrid": {
+    "fecha": "2026-10-10",
+    "hora": "16:15"
+  },
+  "j08-02-real-betis-ca-osasuna": {
+    "fecha": "2026-10-11",
+    "hora": "18:30"
+  },
+  "j08-03-elche-cf-rc-celta": {
+    "fecha": "2026-10-11",
+    "hora": "14:00"
+  },
+  "j08-04-fc-barcelona-getafe-cf": {
+    "fecha": "2026-10-10",
+    "hora": "18:30"
+  },
+  "j08-05-levante-ud-sevilla-fc": {
+    "fecha": "2026-10-12",
+    "hora": "21:00"
+  },
+  "j08-06-malaga-cf-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-10-09",
+    "hora": "21:00"
+  },
+  "j08-07-r-racing-club-valencia-cf": {
+    "fecha": "2026-10-11",
+    "hora": "21:00"
+  },
+  "j08-08-rayo-vallecano-athletic-club": {
+    "fecha": "2026-12-09",
+    "hora": "20:00"
+  },
+  "j08-09-real-madrid-villarreal-cf": {
+    "fecha": "2026-10-10",
+    "hora": "21:00"
+  },
+  "j08-10-real-sociedad-rc-deportivo": {
+    "fecha": "2026-10-11",
+    "hora": "16:15"
+  },
+  "j09-01-real-betis-fc-barcelona": {
+    "fecha": "2026-10-17",
+    "hora": "18:30"
+  },
+  "j09-02-rc-celta-deportivo-alaves": {
+    "fecha": "2026-10-18",
+    "hora": "16:15"
+  },
+  "j09-03-rc-deportivo-levante-ud": {
+    "fecha": "2026-10-16",
+    "hora": "21:00"
+  },
+  "j09-04-rcd-espanyol-de-barcelona-atletico-de-madrid": {
+    "fecha": "2026-10-17",
+    "hora": "14:00"
+  },
+  "j09-05-getafe-cf-rayo-vallecano": {
+    "fecha": "2026-10-19",
+    "hora": "21:00"
+  },
+  "j09-06-malaga-cf-real-sociedad": {
+    "fecha": "2026-10-18",
+    "hora": "18:30"
+  },
+  "j09-07-ca-osasuna-r-racing-club": {
+    "fecha": "2026-10-18",
+    "hora": "14:00"
+  },
+  "j09-08-real-madrid-sevilla-fc": {
+    "fecha": "2026-10-18",
+    "hora": "21:00"
+  },
+  "j09-09-valencia-cf-athletic-club": {
+    "fecha": "2026-10-17",
+    "hora": "21:00"
+  },
+  "j09-10-villarreal-cf-elche-cf": {
+    "fecha": "2026-10-17",
+    "hora": "16:15"
+  },
+  "j10-01-deportivo-alaves-malaga-cf": {
+    "fecha": "2026-10-23",
+    "hora": "21:00"
+  },
+  "j10-02-athletic-club-getafe-cf": {
+    "fecha": "2026-10-25",
+    "hora": "14:00"
+  },
+  "j10-03-atletico-de-madrid-rc-deportivo": {
+    "fecha": "2026-10-24",
+    "hora": "21:00"
+  },
+  "j10-04-rc-celta-real-betis": {
+    "fecha": "2026-10-25",
+    "hora": "16:15"
+  },
+  "j10-05-fc-barcelona-real-madrid": {
+    "fecha": "2026-10-25",
+    "hora": "21:00"
+  },
+  "j10-06-r-racing-club-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-10-24",
+    "hora": "16:15"
+  },
+  "j10-07-rayo-vallecano-elche-cf": {
+    "fecha": "2026-10-24",
+    "hora": "14:00"
+  },
+  "j10-08-real-sociedad-levante-ud": {
+    "fecha": "2026-10-25",
+    "hora": "18:30"
+  },
+  "j10-09-sevilla-fc-ca-osasuna": {
+    "fecha": "2026-10-26",
+    "hora": "21:00"
+  },
+  "j10-10-valencia-cf-villarreal-cf": {
+    "fecha": "2026-10-24",
+    "hora": "18:30"
+  },
+  "j11-01-athletic-club-real-sociedad": {
+    "fecha": "2026-11-01",
+    "hora": "21:00"
+  },
+  "j11-02-real-betis-malaga-cf": {
+    "fecha": "2026-10-31",
+    "hora": "18:30"
+  },
+  "j11-03-rc-deportivo-ca-osasuna": {
+    "fecha": "2026-11-02",
+    "hora": "21:00"
+  },
+  "j11-04-elche-cf-valencia-cf": {
+    "fecha": "2026-11-01",
+    "hora": "18:30"
+  },
+  "j11-05-fc-barcelona-deportivo-alaves": {
+    "fecha": "2026-10-31",
+    "hora": "21:00"
+  },
+  "j11-06-getafe-cf-sevilla-fc": {
+    "fecha": "2026-11-01",
+    "hora": "14:00"
+  },
+  "j11-07-levante-ud-atletico-de-madrid": {
+    "fecha": "2026-10-31",
+    "hora": "14:00"
+  },
+  "j11-08-r-racing-club-real-madrid": {
+    "fecha": "2026-11-01",
+    "hora": "16:15"
+  },
+  "j11-09-rayo-vallecano-rc-celta": {
+    "fecha": "2026-10-31",
+    "hora": "16:15"
+  },
+  "j11-10-villarreal-cf-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-10-30",
+    "hora": "21:00"
+  },
+  "j12-01-atletico-de-madrid-fc-barcelona": {
+    "fecha": "2026-11-08",
+    "hora": "21:00"
+  },
+  "j12-02-rc-celta-levante-ud": {
+    "fecha": "2026-11-08",
+    "hora": "18:30"
+  },
+  "j12-03-elche-cf-real-betis": {
+    "fecha": "2026-11-08",
+    "hora": "14:00"
+  },
+  "j12-04-rcd-espanyol-de-barcelona-rc-deportivo": {
+    "fecha": "2026-11-07",
+    "hora": "16:15"
+  },
+  "j12-05-malaga-cf-r-racing-club": {
+    "fecha": "2026-11-07",
+    "hora": "14:00"
+  },
+  "j12-06-ca-osasuna-athletic-club": {
+    "fecha": "2026-11-07",
+    "hora": "18:30"
+  },
+  "j12-07-real-sociedad-rayo-vallecano": {
+    "fecha": "2026-11-08",
+    "hora": "16:15"
+  },
+  "j12-08-sevilla-fc-deportivo-alaves": {
+    "fecha": "2026-11-06",
+    "hora": "21:00"
+  },
+  "j12-09-valencia-cf-real-madrid": {
+    "fecha": "2026-11-07",
+    "hora": "21:00"
+  },
+  "j12-10-villarreal-cf-getafe-cf": {
+    "fecha": "2026-11-08",
+    "hora": "18:30"
+  },
+  "j13-02-athletic-club-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-11-20",
+    "hora": "21:00"
+  },
+  "j13-01-deportivo-alaves-rc-deportivo": {
+    "fecha": "2026-11-21",
+    "hora": "14:00"
+  },
+  "j13-08-rayo-vallecano-valencia-cf": {
+    "fecha": "2026-11-21",
+    "hora": "16:15"
+  },
+  "j13-10-sevilla-fc-real-betis": {
+    "fecha": "2026-11-21",
+    "hora": "18:30"
+  },
+  "j13-09-real-madrid-rc-celta": {
+    "fecha": "2026-11-21",
+    "hora": "21:00"
+  },
+  "j13-03-fc-barcelona-villarreal-cf": {
+    "fecha": "2026-11-22",
+    "hora": "14:00"
+  },
+  "j13-07-r-racing-club-real-sociedad": {
+    "fecha": "2026-11-22",
+    "hora": "16:15"
+  },
+  "j13-06-ca-osasuna-malaga-cf": {
+    "fecha": "2026-11-22",
+    "hora": "18:30"
+  },
+  "j13-04-getafe-cf-atletico-de-madrid": {
+    "fecha": "2026-11-22",
+    "hora": "21:00"
+  },
+  "j13-05-levante-ud-elche-cf": {
+    "fecha": "2026-11-23",
+    "hora": "21:00"
+  },
+  "j14-06-levante-ud-r-racing-club": {
+    "fecha": "2026-11-27",
+    "hora": "21:00"
+  },
+  "j14-01-real-betis-rayo-vallecano": {
+    "fecha": "2026-11-28",
+    "hora": "14:00"
+  },
+  "j14-07-malaga-cf-athletic-club": {
+    "fecha": "2026-11-28",
+    "hora": "16:15"
+  },
+  "j14-04-elche-cf-atletico-de-madrid": {
+    "fecha": "2026-11-28",
+    "hora": "18:30"
+  },
+  "j14-08-real-madrid-deportivo-alaves": {
+    "fecha": "2026-11-28",
+    "hora": "21:00"
+  },
+  "j14-10-valencia-cf-ca-osasuna": {
+    "fecha": "2026-11-29",
+    "hora": "14:00"
+  },
+  "j14-03-rc-deportivo-fc-barcelona": {
+    "fecha": "2026-11-29",
+    "hora": "16:15"
+  },
+  "j14-02-rc-celta-villarreal-cf": {
+    "fecha": "2026-11-29",
+    "hora": "18:30"
+  },
+  "j14-09-real-sociedad-sevilla-fc": {
+    "fecha": "2026-11-29",
+    "hora": "21:00"
+  },
+  "j14-05-rcd-espanyol-de-barcelona-getafe-cf": {
+    "fecha": "2026-11-30",
+    "hora": "21:00"
+  },
+  "j15-01-deportivo-alaves-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-12-04",
+    "hora": "21:00"
+  },
+  "j15-07-r-racing-club-rc-deportivo": {
+    "fecha": "2026-12-05",
+    "hora": "14:00"
+  },
+  "j15-08-rayo-vallecano-levante-ud": {
+    "fecha": "2026-12-05",
+    "hora": "16:15"
+  },
+  "j15-10-villarreal-cf-real-sociedad": {
+    "fecha": "2026-12-05",
+    "hora": "18:30"
+  },
+  "j15-04-fc-barcelona-rc-celta": {
+    "fecha": "2026-12-05",
+    "hora": "21:00"
+  },
+  "j15-06-ca-osasuna-elche-cf": {
+    "fecha": "2026-12-06",
+    "hora": "14:00"
+  },
+  "j15-02-athletic-club-real-madrid": {
+    "fecha": "2026-12-06",
+    "hora": "16:15"
+  },
+  "j15-05-getafe-cf-valencia-cf": {
+    "fecha": "2026-12-06",
+    "hora": "18:30"
+  },
+  "j15-03-atletico-de-madrid-real-betis": {
+    "fecha": "2026-12-06",
+    "hora": "21:00"
+  },
+  "j15-09-sevilla-fc-malaga-cf": {
+    "fecha": "2026-12-07",
+    "hora": "21:00"
+  },
+  "j16-04-elche-cf-sevilla-fc": {
+    "fecha": "2026-12-11",
+    "hora": "21:00"
+  },
+  "j16-06-levante-ud-deportivo-alaves": {
+    "fecha": "2026-12-12",
+    "hora": "14:00"
+  },
+  "j16-10-villarreal-cf-rayo-vallecano": {
+    "fecha": "2026-12-12",
+    "hora": "16:15"
+  },
+  "j16-07-malaga-cf-fc-barcelona": {
+    "fecha": "2026-12-12",
+    "hora": "18:30"
+  },
+  "j16-02-real-betis-r-racing-club": {
+    "fecha": "2026-12-12",
+    "hora": "21:00"
+  },
+  "j16-01-atletico-de-madrid-valencia-cf": {
+    "fecha": "2026-12-13",
+    "hora": "14:00"
+  },
+  "j16-03-rc-deportivo-athletic-club": {
+    "fecha": "2026-12-13",
+    "hora": "16:15"
+  },
+  "j16-09-real-sociedad-getafe-cf": {
+    "fecha": "2026-12-13",
+    "hora": "18:30"
+  },
+  "j16-08-real-madrid-ca-osasuna": {
+    "fecha": "2026-12-13",
+    "hora": "21:00"
+  },
+  "j16-05-rcd-espanyol-de-barcelona-rc-celta": {
+    "fecha": "2026-12-14",
+    "hora": "21:00"
+  },
+  "j17-09-sevilla-fc-r-racing-club": {
+    "fecha": "2026-12-19",
+    "hora": "14:00"
+  },
+  "j17-10-valencia-cf-rcd-espanyol-de-barcelona": {
+    "fecha": "2026-12-19",
+    "hora": "16:15"
+  },
+  "j17-07-ca-osasuna-villarreal-cf": {
+    "fecha": "2026-12-19",
+    "hora": "18:30"
+  },
+  "j17-05-fc-barcelona-real-sociedad": {
+    "fecha": "2026-12-19",
+    "hora": "21:00"
+  },
+  "j17-08-rayo-vallecano-malaga-cf": {
+    "fecha": "2026-12-20",
+    "hora": "14:00"
+  },
+  "j17-03-rc-celta-atletico-de-madrid": {
+    "fecha": "2026-12-20",
+    "hora": "16:15"
+  },
+  "j17-01-deportivo-alaves-elche-cf": {
+    "fecha": "2026-12-20",
+    "hora": "18:30"
+  },
+  "j17-06-getafe-cf-levante-ud": {
+    "fecha": "2026-12-20",
+    "hora": "18:30"
+  },
+  "j17-04-rc-deportivo-real-madrid": {
+    "fecha": "2026-12-20",
+    "hora": "21:00"
+  },
+  "j17-02-athletic-club-real-betis": {
+    "fecha": "2026-12-21",
+    "hora": "21:00"
+  },
+  "j18-07-rayo-vallecano-atletico-de-madrid": {
+    "fecha": "2027-01-02",
+    "hora": "14:00"
+  },
+  "j18-04-levante-ud-valencia-cf": {
+    "fecha": "2027-01-02",
+    "hora": "16:15"
+  },
+  "j18-09-real-sociedad-ca-osasuna": {
+    "fecha": "2027-01-02",
+    "hora": "18:30"
+  },
+  "j18-03-rcd-espanyol-de-barcelona-fc-barcelona": {
+    "fecha": "2027-01-02",
+    "hora": "21:00"
+  },
+  "j18-10-villarreal-cf-sevilla-fc": {
+    "fecha": "2027-01-03",
+    "hora": "14:00"
+  },
+  "j18-08-real-madrid-getafe-cf": {
+    "fecha": "2027-01-03",
+    "hora": "16:15"
+  },
+  "j18-05-malaga-cf-elche-cf": {
+    "fecha": "2027-01-03",
+    "hora": "18:30"
+  },
+  "j18-06-r-racing-club-athletic-club": {
+    "fecha": "2027-01-03",
+    "hora": "18:30"
+  },
+  "j18-02-rc-celta-rc-deportivo": {
+    "fecha": "2027-01-03",
+    "hora": "21:00"
+  },
+  "j18-01-real-betis-deportivo-alaves": {
+    "fecha": "2027-01-04",
+    "hora": "21:00"
+  },
+  "j19-01-deportivo-alaves-real-sociedad": {
+    "fecha": "2027-01-10",
+    "hora": "14:00"
+  },
+  "j19-02-athletic-club-villarreal-cf": {
+    "fecha": "2027-01-10",
+    "hora": "18:30"
+  },
+  "j19-03-atletico-de-madrid-r-racing-club": {
+    "fecha": "2027-01-09",
+    "hora": "14:00"
+  },
+  "j19-04-rc-deportivo-rayo-vallecano": {
+    "fecha": "2027-01-09",
+    "hora": "16:15"
+  },
+  "j19-05-elche-cf-getafe-cf": {
+    "fecha": "2027-01-08",
+    "hora": "21:00"
+  },
+  "j19-06-rcd-espanyol-de-barcelona-real-betis": {
+    "fecha": "2027-01-10",
+    "hora": "16:15"
+  },
+  "j19-07-ca-osasuna-fc-barcelona": {
+    "fecha": "2027-01-10",
+    "hora": "21:00"
+  },
+  "j19-08-real-madrid-levante-ud": {
+    "fecha": "2027-01-09",
+    "hora": "21:00"
+  },
+  "j19-09-sevilla-fc-rc-celta": {
+    "fecha": "2027-01-11",
+    "hora": "21:00"
+  },
+  "j19-10-valencia-cf-malaga-cf": {
+    "fecha": "2027-01-10",
+    "hora": "16:15"
+  },
+  "j20-01-atletico-de-madrid-real-sociedad": {
+    "fecha": "2027-01-16",
+    "hora": "16:15"
+  },
+  "j20-02-real-betis-rc-deportivo": {
+    "fecha": "2027-01-16",
+    "hora": "18:30"
+  },
+  "j20-03-rc-celta-valencia-cf": {
+    "fecha": "2027-01-17",
+    "hora": "21:00"
+  },
+  "j20-04-fc-barcelona-elche-cf": {
+    "fecha": "2027-01-17",
+    "hora": "16:15"
+  },
+  "j20-05-getafe-cf-athletic-club": {
+    "fecha": "2027-01-17",
+    "hora": "14:00"
+  },
+  "j20-06-levante-ud-rcd-espanyol-de-barcelona": {
+    "fecha": "2027-01-15",
+    "hora": "21:00"
+  },
+  "j20-07-malaga-cf-real-madrid": {
+    "fecha": "2027-01-16",
+    "hora": "21:00"
+  },
+  "j20-08-r-racing-club-ca-osasuna": {
+    "fecha": "2027-01-18",
+    "hora": "21:00"
+  },
+  "j20-09-rayo-vallecano-sevilla-fc": {
+    "fecha": "2027-01-17",
+    "hora": "18:30"
+  },
+  "j20-10-villarreal-cf-deportivo-alaves": {
+    "fecha": "2027-01-16",
+    "hora": "14:00"
+  },
+  "j23-07-fc-barcelona-atletico-de-madrid": {
+    "fecha": "2026-12-02",
+    "hora": "21:30"
+  },
+  "j23-09-real-sociedad-real-madrid": {
+    "fecha": "2026-12-02",
+    "hora": "19:00"
+  }
+}

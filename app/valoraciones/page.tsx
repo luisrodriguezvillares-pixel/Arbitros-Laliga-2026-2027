@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { matches } from "../data/matches";
+import { usePartidosOficiales } from "../data/horarios-compartidos";
 import { teams } from "../data/teams";
 import { getRefereeById } from "../data/referees";
 import { Suspense, useEffect, useState } from "react";
@@ -98,6 +98,8 @@ function ContadorCompacto({
 }
 
 function ValoracionesContent() {
+  const matches = usePartidosOficiales();
+
   const searchParams = useSearchParams();
   const router = useRouter();
   const [alturaKit, setAlturaKit] = useState(900);

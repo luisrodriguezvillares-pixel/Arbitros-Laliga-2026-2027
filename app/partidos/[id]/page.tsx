@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { matches } from "../../data/matches";
+import { usePartidosOficiales } from "../../data/horarios-compartidos";
 import { teams } from "../../data/teams";
 import { getRefereeById } from "../../data/referees";
 import EquipoArbitralAmpliado from "../../components/EquipoArbitralAmpliado";
@@ -82,6 +82,8 @@ type ArbitroVar = {
 };
 
 export default function MatchDetailPage() {
+  const matches = usePartidosOficiales();
+
   const params = useParams<{ id: string }>();
 
   const match = matches.find((item) => item.id === params.id);

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { matches } from "../../data/matches";
+import { usePartidosOficiales } from "../../data/horarios-compartidos";
 import { referees } from "../../data/referees";
 import { equipoInicial, type EquipoAmpliado, type Asistente } from "../../data/equipoArbitral";
 import { asistentesPrimera } from "../../data/asistentesPrimera";
@@ -198,6 +198,8 @@ function SearchableRefereeSelect({
 }
 
 export default function AdminDesignacionesPage() {
+  const matches = usePartidosOficiales();
+
   const [designaciones, setDesignaciones] = useState<
     Record<string, Designacion>
   >({});

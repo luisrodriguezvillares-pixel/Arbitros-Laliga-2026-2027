@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabase";
-import { matches } from "../data/matches";
+import { usePartidosOficiales } from "../data/horarios-compartidos";
 import { teams } from "../data/teams";
 
 const slugsPorNombre: Record<string,string> = {
@@ -38,6 +38,8 @@ const STORAGE_URL =
   "https://iuchjgobckaedpsubral.supabase.co/storage/v1/object/public/designaciones";
 
 export default function DesignacionesPage() {
+  const matches = usePartidosOficiales();
+
   const [designaciones, setDesignaciones] = useState<Designacion[]>([]);
   const [numeroJornada, setNumeroJornada] = useState(1);
   const [fechaSeleccionada, setFechaSeleccionada] = useState<string | null>(null);

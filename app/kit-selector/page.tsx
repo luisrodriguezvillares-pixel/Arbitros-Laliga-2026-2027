@@ -5,7 +5,7 @@ import KitArbitroFlechas, { type SeleccionArbitro } from "../components/KitArbit
 import { supabase } from "../../lib/supabase";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { matches } from "../data/matches";
+import { usePartidosOficiales } from "../data/horarios-compartidos";
 import { teams } from "../data/teams";
 import { imagenKit2027, variantesKit2027 } from "../data/kits2027";
 import { getRefereeById } from "../data/referees";
@@ -421,6 +421,8 @@ function KitPartesSelector({
 }
 
 function KitSelectorContent() {
+  const matches = usePartidosOficiales();
+
   const searchParams = useSearchParams();
   const matchId = searchParams.get("partido");
   // EQUIPACIONES INTEGRADAS CON GUARDADO
@@ -857,6 +859,7 @@ function KitSelectorContent() {
   );
 }
 export default function KitSelectorPage() {
+
   return (
     <Suspense fallback={<div>Cargando Kit Selector...</div>}>
       <KitSelectorContent />
